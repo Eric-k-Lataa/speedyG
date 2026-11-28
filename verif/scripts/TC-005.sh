@@ -514,9 +514,9 @@ if [[ -s "$EVENTS_SRC" ]]; then
     check "cancel <inexistente> registra request_rejected de 99999 (NotFound) con request_id" \
         "$(rejected_ok 99999 NotFound && echo 0 || echo 1)"
     check "cancel sin ID registra request_rejected (falta argumento) con request_id" \
-        "$(rejected_nojob_ok "falta argumento" && echo 0 || echo 1)"
+        "$(rejected_nojob_ok "cancel requiere un ID" && echo 0 || echo 1)"
     check "cancel abc registra request_rejected (ID inválido) con request_id" \
-        "$(rejected_nojob_ok "ID inv" && echo 0 || echo 1)"
+        "$(rejected_nojob_ok "ID debe ser un entero" && echo 0 || echo 1)"
 
     # Orden temporal por trabajo (orden en el archivo estricto; marcas de tiempo no decrecientes)
     check "Orden temporal de A: job_queued < job_started < job_canceled < job_canceled_completed" \
