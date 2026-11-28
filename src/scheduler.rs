@@ -42,6 +42,7 @@ impl Scheduler {
             queue_cap: crate::config::DEFAULT_QUEUE_CAP,
         }
     }
+
     pub fn set_queue_cap(&mut self, capacity: usize) {
         self.queue_cap = capacity;
     }
@@ -50,7 +51,6 @@ impl Scheduler {
         self.queue_cap
     }
 
-    // Primer intento de filtro para status
     pub fn filter_jobs_by_state(&self, state_str: &str) -> Vec<&Job> {
         let target = state_str.to_lowercase();
         self.queue
@@ -68,6 +68,27 @@ impl Scheduler {
             .collect()
     }
 
+    /// Asigna el request_id original a un trabajo (RNF-22)
+    pub fn set_job_request_id(&mut self, id: u32, request_id: String) -> bool {
+        if let Some(job) = self
+            .queue
+            .iter_mut()
+            .chain(self.history.iter_mut())
+            .find(|j| j.get_id() == id)
+        {
+            job.set_request_id(Some(request_id));
+            true
+        } else {
+            false
+        }
+    }
+
+    /// Obtiene el request_id original asociado a un trabajo (RNF-22)
+    pub fn get_job_request_id(&self, id: u32) -> Option<String> {
+        self.get_job(id)
+            .and_then(|j| j.get_request_id().map(ToString::to_string))
+    }
+
     /// Asigna el PID del sistema operativo a un trabajo en ejecución
     pub fn set_job_pid(&mut self, id: u32, pid: u32) -> bool {
         if let Some(job) = self.queue.iter_mut().find(|j| j.get_id() == id) {
@@ -81,7 +102,7 @@ impl Scheduler {
         }
     }
 
-    ///Reconstruye scheduler con datos leidos del disco para la persistencia.
+    /// Reconstruye scheduler con datos leidos del disco para la persistencia.
     pub fn from_parts(next_id: u32, queue: VecDeque<Job>, history: Vec<Job>) -> Self {
         Self {
             next_id,
@@ -91,7 +112,7 @@ impl Scheduler {
         }
     }
 
-    ///Siguiente ID asignado para no reutilizar tras el reinicio.
+    /// Siguiente ID asignado para no reutilizar tras el reinicio.
     pub fn next_id(&self) -> u32 {
         self.next_id
     }
@@ -124,15 +145,12 @@ impl Scheduler {
     }
 
     /// Cancela un Job si aún está en la cola o ejecución.
-    /// Devuelve `true` solo si esta llamada efectuó la cancelación.
     pub fn cancel_job(&mut self, id: u32) -> bool {
         let (outcome, _pid) = self.try_cancel(id);
         outcome == CancelOutcome::Canceled
     }
 
     /// Cancela un Job e informa el motivo cuando no es posible (RF-10, RF-26, RNF-21).
-    /// Las llamadas se serializan con el lock del Scheduler: solo la primera
-    /// obtiene `Canceled`; las siguientes obtienen `AlreadyCanceled`.
     pub fn try_cancel(&mut self, id: u32) -> (CancelOutcome, Option<u32>) {
         if self.queue.iter().all(|j| j.get_id() != id) {
             let outcome = match self.history.iter().find(|j| j.get_id() == id) {
@@ -160,7 +178,8 @@ impl Scheduler {
             (CancelOutcome::NotFound, None)
         }
     }
-    /// Marca un proceso como running (para cuando se llaman asincronos mas que nada)
+
+    /// Marca un proceso como running
     pub fn start_job(&mut self, id: u32) -> bool {
         if let Some(job) = self.queue.iter_mut().find(|j| j.get_id() == id) {
             job.transition(JobEvent::CapacityAvailable);
@@ -170,8 +189,17 @@ impl Scheduler {
         }
     }
 
-    ///Inicia el siguiente trabajo si hay capacidad disponible
+    /// Inicia el siguiente trabajo si hay capacidad disponible
     pub fn start_next_job(&mut self, max_current: usize) -> Option<(u32, String)> {
+        self.start_next_job_with_req(max_current)
+            .map(|(id, cmd, _req_id)| (id, cmd))
+    }
+
+    /// Inicia el siguiente trabajo devolviendo también su `request_id` original (RNF-22)
+    pub fn start_next_job_with_req(
+        &mut self,
+        max_current: usize,
+    ) -> Option<(u32, String, Option<String>)> {
         let running = self
             .queue
             .iter()
@@ -187,11 +215,13 @@ impl Scheduler {
             .find(|job| matches!(job.get_state(), JobState::Queued))?;
         let id = job.get_id();
         let command = job.get_command_line();
+        let req_id = job.get_request_id().map(ToString::to_string);
 
         job.transition(JobEvent::CapacityAvailable);
 
-        Some((id, command))
+        Some((id, command, req_id))
     }
+
     /// Completa la ejecución de un trabajo y actualiza la FSM
     pub fn complete_job(
         &mut self,
@@ -205,10 +235,7 @@ impl Scheduler {
         if let Some(pos) = self.queue.iter().position(|j| j.get_id() == id) {
             let mut job = self.queue.remove(pos).unwrap();
 
-            // Solo enviamos Completed, el Job ya pasó a Running mediante start_job
             job.transition(JobEvent::Completed(exit_code));
-
-            // Asignamos las salidas capturadas
             job.set_output(stdout, stderr, output_truncated);
 
             self.history.push(job);
@@ -234,17 +261,14 @@ impl Scheduler {
         }
     }
 
-    /// Retorna una lista de referencias con las tareas actualmente en cola
     pub fn pending_jobs(&self) -> Vec<&Job> {
         self.queue.iter().collect()
     }
 
-    /// Retorna una lista de referencias con el historial de tareas finalizadas
     pub fn history_jobs(&self) -> Vec<&Job> {
         self.history.iter().collect()
     }
 
-    ///Recuperacion
     pub fn recuperar_tras_reinicio(&mut self) -> Vec<u32> {
         let mut por_relanzar = Vec::new();
         let mut restantes = VecDeque::new();
