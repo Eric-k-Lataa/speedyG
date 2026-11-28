@@ -93,7 +93,7 @@ if [[ $HAS_PROC -eq 0 ]]; then
 fi
 
 # ── Iniciar daemon ────────────────────────────────────────────────────────────
-start_daemon --max-current 4 --queue-cap 120
+start_daemon --max-current 4 --queue-cap 120 --max-concurrent-clients 128
 require_daemon_config "max_current=4" "queue_cap=120"
 
 # ═══════════════════════════════════════════════════════════════════════════════
