@@ -1,0 +1,8 @@
+R1 transporte=unix ms=29
+  respuesta: Job #7 encolado correctamente 
+R2 transporte=tcp ms=69
+  respuesta:  
+R3 transporte=unix ms=21
+  respuesta: Job #8 encolado correctamente 
+R4 transporte=tcp ms=69
+  respuesta:  
