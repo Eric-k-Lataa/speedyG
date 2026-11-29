@@ -1,0 +1,10 @@
+== health tras los rechazos ==
+status=active
+service_version=1.0.0-rc1
+uptime_seconds=1
+running=0
+queued=0
+queue_capacity=3
+== v=1.0|echo recuperado ==
+Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+rechazos_en_daemon_log=10 (esperados: 8)
