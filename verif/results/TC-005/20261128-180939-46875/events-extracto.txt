@@ -1,0 +1,19 @@
+# Extracto de bitácora TC-005 (A=1 running->cancelado, B=2 queued->cancelado, C=3 succeeded)
+{"timestamp":"2026-11-29T00:09:40.484221470+00:00","level":"INFO","event":"request_received","request_id":"req-2","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:40.485996244+00:00","level":"INFO","event":"job_queued","request_id":"req-2","job_id":1,"message":"Trabajo #1 encolado (programa: sleep)"}
+{"timestamp":"2026-11-29T00:09:40.488041240+00:00","level":"INFO","event":"job_started","request_id":"req-2","job_id":1,"message":"Iniciando ejecución de trabajo #1"}
+{"timestamp":"2026-11-29T00:09:40.497964832+00:00","level":"INFO","event":"request_received","request_id":"req-3","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:40.499177249+00:00","level":"INFO","event":"job_queued","request_id":"req-3","job_id":2,"message":"Trabajo #2 encolado (programa: sleep)"}
+{"timestamp":"2026-11-29T00:09:40.506732222+00:00","level":"INFO","event":"request_received","request_id":"req-4","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:40.507813569+00:00","level":"INFO","event":"job_queued","request_id":"req-4","job_id":3,"message":"Trabajo #3 encolado (programa: echo)"}
+{"timestamp":"2026-11-29T00:09:41.096155429+00:00","level":"INFO","event":"request_received","request_id":"req-12","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:41.097213428+00:00","level":"INFO","event":"job_canceled","request_id":"req-12","job_id":2,"message":"Cancelación solicitada para trabajo #2"}
+{"timestamp":"2026-11-29T00:09:41.192461375+00:00","level":"INFO","event":"request_received","request_id":"req-17","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:41.193499009+00:00","level":"INFO","event":"job_canceled","request_id":"req-17","job_id":1,"message":"Cancelación solicitada para trabajo #1"}
+{"timestamp":"2026-11-29T00:09:41.194817379+00:00","level":"INFO","event":"job_started","request_id":"req-4","job_id":3,"message":"Iniciando ejecución de trabajo #3"}
+{"timestamp":"2026-11-29T00:09:41.195260580+00:00","level":"INFO","event":"job_canceled_completed","request_id":"req-2","job_id":1,"message":"Ciclo cerrado: trabajo #1 finalizado tras cancelación (exit_code=143)"}
+{"timestamp":"2026-11-29T00:09:41.197287964+00:00","level":"INFO","event":"job_finished","request_id":"req-4","job_id":3,"message":"Trabajo #3 finalizado con exit_code=0"}
+{"timestamp":"2026-11-29T00:09:44.419194829+00:00","level":"INFO","event":"request_received","request_id":"req-48","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:44.419616986+00:00","level":"WARN","event":"request_rejected","request_id":"req-48","job_id":3,"message":"Cancelación rechazada para trabajo #3: ya terminó en estado Succeeded (AlreadyFinished)"}
+{"timestamp":"2026-11-29T00:09:44.428257549+00:00","level":"INFO","event":"request_received","request_id":"req-49","message":"Solicitud recibida"}
+{"timestamp":"2026-11-29T00:09:44.428628607+00:00","level":"WARN","event":"request_rejected","request_id":"req-49","job_id":1,"message":"Cancelación rechazada para trabajo #1: ya estaba cancelado (AlreadyCanceled)"}
