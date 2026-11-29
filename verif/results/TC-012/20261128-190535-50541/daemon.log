@@ -1,0 +1,34 @@
+[2m2026-11-29T01:05:35.236675Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-012-20261128-190535-50541-EmrBK6.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m7878 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-012-20261128-190535-50541-data-WCzfnu
+[2m2026-11-29T01:05:35.236838Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-012-20261128-190535-50541-EmrBK6.sock
+[2m2026-11-29T01:05:35.236884Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:7878
+[2m2026-11-29T01:05:35.236912Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-11-29T01:05:35.236927Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-11-29T01:05:36.281330Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.379641Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.480028Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.557200Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.629758Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.831056Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.910926Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.911022Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:36.911103Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:39.058575Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:39.131111Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:39.203256Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:41.283488Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: el mensaje supera el tamanio maximo permitido.
+[2m2026-11-29T01:05:41.325709Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: mensaje rechazado por formato UTF-8 invalido. Envia texto valido.
+[2m2026-11-29T01:05:41.386236Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: sleep 30
+[2m2026-11-29T01:05:41.905288Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:41.905722Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T01:05:41.965022Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)
+[2m2026-11-29T01:05:41.965095Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T01:05:41.985425Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: echo final
+[2m2026-11-29T01:05:41.987206Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 terminó con código 0
+[2m2026-11-29T01:05:41.991550Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 cancelado
+[2m2026-11-29T01:05:41.991633Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m50733 [3mpgid[0m[2m=[0m-50733 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-11-29T01:05:41.992017Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-11-29T01:05:41.997335Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-11-29T01:05:41.997379Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-11-29T01:05:42.017559Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m50733 [3mpgid[0m[2m=[0m-50733
+[2m2026-11-29T01:05:42.100688Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-012-20261128-190535-50541-EmrBK6.sock eliminado correctamente.
+[2m2026-11-29T01:05:42.101036Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.
