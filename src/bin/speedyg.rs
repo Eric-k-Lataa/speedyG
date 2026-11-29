@@ -109,9 +109,21 @@ fn resolve_cli_config(raw_args: &[String]) -> (TransportConfig, Duration, Vec<St
     let mut cli_socket_explicit = false;
     let mut command_args: Vec<String> = Vec::new();
 
+    // Las opciones del cliente solo se interpretan ANTES del comando. Desde el
+    // primer argumento que no es opción (o tras `--`), todo es parte del comando
+    // y se envía tal cual, para no alterar su semántica (p. ej. `speedyg ls -h`).
     let mut i = 0;
     while i < raw_args.len() {
+        if !command_args.is_empty() {
+            command_args.push(raw_args[i].clone());
+            i += 1;
+            continue;
+        }
         match raw_args[i].as_str() {
+            "--" => {
+                command_args.extend(raw_args[i + 1..].iter().cloned());
+                break;
+            }
             "-h" | "--help" => {
                 print_help();
                 process::exit(EXIT_OK);
@@ -238,18 +250,24 @@ where
     }
 }
 
+// Clasifica la respuesta del servidor. Solo se examina la PRIMERA línea: los
+// rechazos del servidor siempre inician con ella, mientras que la salida de un
+// trabajo (stdout/stderr) aparece en líneas posteriores y no debe confundirse
+// con un error.
 fn classify_server_response(response: &str) -> i32 {
-    let trimmed = response.trim();
-    if trimmed.is_empty() {
+    let first_line = response.trim().lines().next().unwrap_or("").trim();
+    if first_line.is_empty() {
         return EXIT_CONNECTION;
     }
-    if trimmed.contains("Versión") && trimmed.contains("incompatible")
-        || trimmed.contains("Versión menor de protocolo no soportada")
-        || trimmed.starts_with("Error de protocolo:")
-    {
-        return EXIT_PROTOCOL_VERSION;
+    // Solo los rechazos por versión (mayor/menor/formato de versión) son código 5.
+    // Un encabezado ausente o mal formado es un rechazo normal (código 4).
+    if let Some(detail) = first_line.strip_prefix("Error de protocolo: ") {
+        if detail.starts_with("Versión") {
+            return EXIT_PROTOCOL_VERSION;
+        }
+        return EXIT_SERVER_REJECTED;
     }
-    if trimmed.starts_with("Error") {
+    if first_line.starts_with("Error") || first_line.starts_with("Uso:") {
         return EXIT_SERVER_REJECTED;
     }
     EXIT_OK
@@ -337,4 +355,58 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     print!("{}", response);
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn flags_after_command_belong_to_command() {
+        let (_, _, cmd) = resolve_cli_config(&args(&["ls", "-h"]));
+        assert_eq!(cmd, vec!["ls", "-h"]);
+        let (_, _, cmd) = resolve_cli_config(&args(&["echo", "--port", "1"]));
+        assert_eq!(cmd, vec!["echo", "--port", "1"]);
+    }
+
+    #[test]
+    fn flags_before_command_are_consumed() {
+        let (t, d, cmd) =
+            resolve_cli_config(&args(&["--host", "10.0.0.2", "--port", "9", "--timeout-ms", "250", "health"]));
+        assert_eq!(cmd, vec!["health"]);
+        assert_eq!(d, Duration::from_millis(250));
+        assert!(matches!(t, TransportConfig::Tcp { ref host, port } if host == "10.0.0.2" && port == 9));
+    }
+
+    #[test]
+    fn double_dash_ends_options() {
+        let (_, _, cmd) = resolve_cli_config(&args(&["--", "--host", "x"]));
+        assert_eq!(cmd, vec!["--host", "x"]);
+    }
+
+    #[test]
+    fn classify_exit_codes() {
+        assert_eq!(classify_server_response(""), EXIT_CONNECTION);
+        assert_eq!(classify_server_response("Job #1 encolado correctamente\n"), EXIT_OK);
+        assert_eq!(classify_server_response("Job #1: echo [Succeeded]\nError: algo\n"), EXIT_OK);
+        assert_eq!(classify_server_response("Error: Job #9 no encontrado\n"), EXIT_SERVER_REJECTED);
+        assert_eq!(classify_server_response("Error de sintaxis: x\n"), EXIT_SERVER_REJECTED);
+        assert_eq!(classify_server_response("Uso: cancel <id>\n"), EXIT_SERVER_REJECTED);
+        assert_eq!(
+            classify_server_response("Error de protocolo: Encabezado de protocolo ausente o mal formado\n"),
+            EXIT_SERVER_REJECTED
+        );
+        assert_eq!(
+            classify_server_response("Error de protocolo: Versión mayor de protocolo incompatible (2.0).\n"),
+            EXIT_PROTOCOL_VERSION
+        );
+        assert_eq!(
+            classify_server_response("Error de protocolo: Versión menor de protocolo no soportada (1.9).\n"),
+            EXIT_PROTOCOL_VERSION
+        );
+    }
 }

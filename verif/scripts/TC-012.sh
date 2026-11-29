@@ -20,8 +20,8 @@
 #   - RNF-24: el protocolo funciona con mensajes fragmentados y múltiples
 #             solicitudes secuenciales.
 #
-# Delimitador de mensajes: docs/technical-guide/protocol.md §3.2 define el salto
-# de línea (\n). Se toma de TC012_DELIM (por defecto, \n).
+# Delimitador de mensajes: el ADR-06 define el salto de línea (\n). Se toma de
+# TC012_DELIM (por defecto, \n).
 #
 # BLOCKED: las comprobaciones que dependen de los PR de A3-04 (framing) y
 # A3-05 (validación) se registran como FAIL. Con TC012_PENDING_PRS=1 se
@@ -81,14 +81,22 @@ expect() {
 # ¿La respuesta identifica el mensaje como error?
 is_rejection() { grep -qiE 'error|rechaz' "$1"; }
 
+# Encabezado de versión que antecede a cada comando (el cliente oficial lo
+# adjunta solo; las sondas de red lo necesitan explícito).
+if ! WIRE="$(wire_prefix)"; then
+    block "no se pudo leer la versión del protocolo de src/protocol.rs"
+    finish_run
+fi
+echo "wire_prefix=$WIRE" >> "$RUN_DIR/environment.txt"
+
 start_daemon
 
 # ══ A. Mensaje fragmentado (RF-21, RNF-24) ═══════════════════════════════════
 echo "" | tee -a "$LOG"
 echo "[A] Mensaje fragmentado" | tee -a "$LOG"
 
-printf 'health' > "$PAYLOADS/health.bin"
-printf 'echo fragmentado' > "$PAYLOADS/echo.bin"
+printf '%shealth' "$WIRE" > "$PAYLOADS/health.bin"
+printf '%secho fragmentado' "$WIRE" > "$PAYLOADS/echo.bin"
 
 probe frag-whole-health "$PAYLOADS/health.bin" whole --eof
 check "[A0] Referencia: 'health' en un solo envío recibe OK" \
@@ -112,7 +120,7 @@ check "[A3] 'echo fragmentado' enviado byte a byte se acepta como un único trab
 echo "" | tee -a "$LOG"
 echo "[B] Solicitudes secuenciales en una conexión" | tee -a "$LOG"
 
-printf "health${DELIM}health${DELIM}health${DELIM}" > "$PAYLOADS/seq.bin"
+printf "%shealth${DELIM}%shealth${DELIM}%shealth${DELIM}" "$WIRE" "$WIRE" "$WIRE" > "$PAYLOADS/seq.bin"
 
 probe seq-whole "$PAYLOADS/seq.bin" whole
 SEQ_OK="$(grep -c '^status=active$' "$PROBE_RESP" || true)"
@@ -128,14 +136,14 @@ expect "[B2] Las mismas 3 solicitudes enviadas byte a byte reciben 3 respuestas 
 echo "" | tee -a "$LOG"
 echo "[C] Mensajes inválidos" | tee -a "$LOG"
 
-{ printf 'echo '; head -c "$OVERSIZE_BYTES" /dev/zero | tr '\0' 'a'; } > "$PAYLOADS/oversize.bin"
+{ printf '%secho ' "$WIRE"; head -c "$OVERSIZE_BYTES" /dev/zero | tr '\0' 'a'; } > "$PAYLOADS/oversize.bin"
 probe invalid-oversize "$PAYLOADS/oversize.bin" whole --eof --idle 5
 expect "[C1] Mensaje de $OVERSIZE_BYTES bytes identificado como error (RNF-14, longitud)" \
     "$(is_rejection "$PROBE_RESP" && echo 0 || echo 1)"
 check "[C1] El protocolo se recupera: la siguiente solicitud válida responde OK" \
     "$(service_alive && echo 0 || echo 1)"
 
-printf 'echo \xff\xfe\xfd' > "$PAYLOADS/utf8.bin"
+printf '%secho \xff\xfe\xfd' "$WIRE" > "$PAYLOADS/utf8.bin"
 probe invalid-utf8 "$PAYLOADS/utf8.bin" whole --eof
 expect "[C2] UTF-8 inválido identificado como error (RNF-14, formato)" \
     "$(is_rejection "$PROBE_RESP" && echo 0 || echo 1)"
@@ -143,7 +151,7 @@ check "[C2] El protocolo se recupera: la siguiente solicitud válida responde OK
     "$(service_alive && echo 0 || echo 1)"
 
 # Mensaje vacío = línea vacía (solo "\n"). Una conexión sin bytes no es un mensaje:
-# el daemon la cierra sin responder (protocol.md §6.5) y se cubre en D1.
+# no hay mensaje que rechazar, y se cubre en D1.
 printf '\n' > "$PAYLOADS/empty.bin"
 probe invalid-empty "$PAYLOADS/empty.bin" whole --eof
 expect "[C3] Mensaje vacío (solo salto de línea) identificado como error (RNF-14, formato)" \
