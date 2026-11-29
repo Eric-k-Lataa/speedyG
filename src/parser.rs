@@ -110,7 +110,9 @@ pub fn validate_command(program: &str, args: &[String]) -> Result<(), String> {
             }
             if let Some(stream) = args.get(1) {
                 if !matches!(stream.as_str(), "stdout" | "stderr") {
-                    return Err("El segundo argumento de output debe ser 'stdout' o 'stderr'".to_string());
+                    return Err(
+                        "El segundo argumento de output debe ser 'stdout' o 'stderr'".to_string(),
+                    );
                 }
             }
         }
