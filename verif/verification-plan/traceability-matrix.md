@@ -15,7 +15,7 @@
 | RF-11 | Capturar y consultar stdout y stderr por separado | Alta | Prueba | TC-006 | resultado + log | PASS | N/A |
 | RF-12 | Conservar metadatos tras reiniciar | Alta | Prueba | TC-007 | resultado + log | PASS | N/A |
 | RF-13 | Recuperar historial y marcar interrumpidos al arrancar | Alta | Prueba | TC-007 | resultado + log | PASS | N/A |
-| RF-14 | Bitácora de eventos con marca temporal e ID de trabajo | Alta | Prueba/Inspección | TC-020 (propuesto) | daemon.log | Pendiente | Esperando a Paola |
+| RF-14 | Bitácora de eventos con marca temporal e ID de trabajo | Alta | Prueba/Inspección | TC-005 | `events.jsonl` + `events-extracto.txt` (run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
 | RF-15 | Inicio y cierre controlados, sin aceptar trabajos al cerrar | Alta | Prueba | TC-009 | resultado + log | Pendiente | Esperando a Uriel |
 | RF-16 | Configuración: directorio de datos, límite, interfaz y puerto | Alta | Prueba/Inspección | TC-013 | log de arranque + stderr con `SPEEDYG_QUEUE_CAP=0` | Pendiente | — |
 | RF-17 | Ayuda de uso y códigos de salida del cliente | Alta | Prueba/Inspección | TC-015 | salida de `help` + códigos | Pendiente | — |
@@ -24,7 +24,7 @@
 | RF-20 | Solo LAN/VPN autorizada | Crítica | Prueba/Análisis | TC-011 | configuración + intento | Pendiente | — |
 | RF-21 | Protocolo delimitado, tolera lecturas/escrituras parciales | Alta | Prueba | TC-012 | resultado + log | Pendiente | — |
 | RF-22 | Desconexión de cliente sin afectar servicio ni trabajos | Alta | Prueba | TC-012, TC-019 | resultado + log | Pendiente | — |
-| RF-23 | Rechazar y registrar solicitudes que excedan límites | Crítica | Prueba | TC-016 | rejection.txt + daemon.log | PASS | N/A |
+| RF-23 | Rechazar y registrar solicitudes que excedan límites | Crítica | Prueba | TC-016, TC-005 | rejection.txt + daemon.log; `events.jsonl` (`request_rejected`, run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
 | RF-24 | Resumen de salud: activo, en ejecución, en cola, errores | Alta | Prueba | TC-013 | salida de `health` | Pendiente | — |
 | RF-25 | Rechazo explícito con cola llena, sin bloquear ni perder trabajos | Crítica | Prueba | TC-016 | rejection.txt + status antes/después | PASS | N/A |
 | RF-26 | Cancelaciones concurrentes con estado final coherente | Crítica | Prueba | TC-017 | respuestas + estado final | PASS | N/A |
@@ -51,14 +51,14 @@
 | RNF-12 | No escuchar en interfaces públicas por defecto | Crítica | Prueba/Inspección | TC-011 | `ss -ltn` + configuración | Pendiente | — |
 | RNF-13 | Acceso remoto limitado a localhost, subred privada o VPN | Crítica | Prueba | TC-011 | configuración + intento | Pendiente | — |
 | RNF-14 | Validar longitud y formato de mensajes de red | Alta | Prueba | TC-012 | resultado + log | Pendiente | — |
-| RNF-15 | Registros sin secretos | Alta | Inspección | revisión de `daemon.log` y código (propuesto) | grep + revisión | Pendiente | — |
+| RNF-15 | Registros sin secretos | Alta | Inspección | TC-005 (`events.jsonl`); revisión de `daemon.log` y código (propuesto) | grep + revisión documentada en TC-005 §9 (run `20261128-180939-46875`, 2026-11-28) | PASS (parcial) | `events.jsonl` revisado; faltan `daemon.log`, código y confirmación humana |
 | RNF-16 | Mínimo privilegio y modelo de amenazas básico | Alta | Inspección | documento de amenazas (propuesto) | documento | Pendiente | — |
 | RNF-17 | Módulos con responsabilidades identificables | Alta | Inspección | revisión de `src/` | estructura del repositorio | PASS | N/A |
 | RNF-18 | Interfaces públicas y decisiones documentadas | Alta | Inspección | ADR + guías | documentos | PASS | N/A |
 | RNF-19 | Compilar sin advertencias nuevas | Alta | Prueba | TC-014 | `build.log`, `warnings.txt`, `clippy.log` | PASS | N/A |
 | RNF-20 | Pruebas con un único comando documentado | Alta | Prueba | TC-014 | `commands.txt` (`make verify` definido y documentado) + `test.log` | PASS | N/A |
 | RNF-21 | Errores con operación, causa y acción sugerida | Alta | Prueba | TC-015, TC-016 | mensajes capturados | BLOCKED | Falta TC-015 |
-| RNF-22 | Bitácora que correlaciona solicitud con trabajo | Alta | Prueba | TC-020 (propuesto) | daemon.log | Pendiente | — |
+| RNF-22 | Bitácora que correlaciona solicitud con trabajo | Alta | Prueba | TC-005 | `events.jsonl` + `events-extracto.txt` (run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
 | RNF-23 | Guía de usuario suficiente sin asistencia | Alta | Prueba/Demo | TC-015 | prueba con un usuario ajeno | Pendiente | — |
 | RNF-24 | Protocolo con mensajes fragmentados y solicitudes secuenciales | Alta | Prueba | TC-012 | resultado + log | Pendiente | — |
 | RNF-25 | Liberar sockets y procesos hijos al cerrar | Alta | Prueba | TC-009 | ps + ss + log | Pendiente | — |
@@ -80,7 +80,7 @@
 | TC-002 | Cola y límite de concurrencia | RF-03, RF-05, RNF-04, RNF-07 | `TC-002.sh` | PASS |
 | TC-003 | Estados y tiempos | RF-06, RF-07 | `TC-003.sh` | PASS |
 | TC-004 | Consultar y listar | RF-08, RF-09, RNF-05 | `TC-004.sh` | PASS |
-| TC-005 | Cancelar en cola y ejecución | RF-10, RNF-21, RNF-30 | `TC-005.sh` | PASS |
+| TC-005 | Cancelar en cola y ejecución | RF-10, RNF-21, RNF-30, RF-14, RF-23, RNF-15, RNF-22 | `TC-005.sh` | PASS |
 | TC-006 | Capturar stdout/stderr y código | RF-11, RF-07 | `TC-006.sh` | PASS |
 | TC-007 | Reinicio y recuperación | RF-12, RF-13, RNF-06, RNF-10, RNF-11, RNF-31 | `TC-007.sh` | PASS |
 | TC-008 | Aislamiento de fallo | RNF-08, RNF-09 | `TC-008.sh` | Pendiente |
@@ -102,7 +102,7 @@ Los TC-010 a TC-013, TC-015 y TC-019 aparecen en la matriz pero aún no tienen a
 ## Decisiones pendientes
 
 1. **RNF-06** (500 registros): el plan oficial no define caso. Se propone cubrirlo dentro de TC-007.
-2. **RF-14, RNF-22** (bitácora): el plan oficial no define caso. Se propone evaluar `daemon.log` dentro de TC-016 y TC-020.
-3. **RNF-15, RNF-16, RNF-17, RNF-18, RNF-34**: son de inspección documental; falta decidir qué documento sirve de evidencia.
+2. **RF-14, RNF-22** (bitácora): el plan oficial no define caso. Se evalúan `events.jsonl` dentro de TC-005 (PASS, 2026-11-28).
+3. **RNF-15** se evalúa en TC-005 sobre `events.jsonl`; faltan `daemon.log`, el código y la confirmación humana de la revisión. **RNF-16, RNF-17, RNF-18, RNF-34**: son de inspección documental; falta decidir qué documento sirve de evidencia.
 4. **RNF-19, RNF-20**: se cubren con TC-014 (`make build`, `make clippy`, `make test`; `make verify` definido y documentado).
 5. **TC-019** no tiene redactor asignado.

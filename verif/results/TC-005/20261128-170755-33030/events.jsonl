@@ -1,0 +1,77 @@
+{"timestamp":"2026-11-28T23:07:55.314276807+00:00","level":"INFO","event":"service_started","message":"Demonio speedyG iniciado"}
+{"timestamp":"2026-11-28T23:07:56.385137032+00:00","level":"INFO","event":"request_received","request_id":"req-1","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.389581675+00:00","level":"INFO","event":"request_received","request_id":"req-2","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.395278324+00:00","level":"INFO","event":"job_queued","request_id":"req-2","job_id":1,"message":"Trabajo #1 encolado (programa: sleep)"}
+{"timestamp":"2026-11-28T23:07:56.400870650+00:00","level":"INFO","event":"job_started","request_id":"req-2","job_id":1,"message":"Iniciando ejecución de trabajo #1"}
+{"timestamp":"2026-11-28T23:07:56.427162298+00:00","level":"INFO","event":"request_received","request_id":"req-3","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.430952744+00:00","level":"INFO","event":"job_queued","request_id":"req-3","job_id":2,"message":"Trabajo #2 encolado (programa: sleep)"}
+{"timestamp":"2026-11-28T23:07:56.460816722+00:00","level":"INFO","event":"request_received","request_id":"req-4","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.464863976+00:00","level":"INFO","event":"job_queued","request_id":"req-4","job_id":3,"message":"Trabajo #3 encolado (programa: echo)"}
+{"timestamp":"2026-11-28T23:07:56.518697140+00:00","level":"INFO","event":"request_received","request_id":"req-5","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.652464151+00:00","level":"INFO","event":"request_received","request_id":"req-6","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.787624306+00:00","level":"INFO","event":"request_received","request_id":"req-7","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:56.926836522+00:00","level":"INFO","event":"request_received","request_id":"req-8","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.025414987+00:00","level":"INFO","event":"request_received","request_id":"req-9","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.038440185+00:00","level":"INFO","event":"request_received","request_id":"req-10","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.051235026+00:00","level":"INFO","event":"request_received","request_id":"req-11","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.074602747+00:00","level":"INFO","event":"request_received","request_id":"req-12","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.149595760+00:00","level":"INFO","event":"request_received","request_id":"req-13","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.153402258+00:00","level":"INFO","event":"job_canceled","request_id":"req-13","job_id":2,"message":"Cancelación solicitada para trabajo #2"}
+{"timestamp":"2026-11-28T23:07:57.187106773+00:00","level":"INFO","event":"request_received","request_id":"req-14","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.196853536+00:00","level":"INFO","event":"request_received","request_id":"req-15","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.207460781+00:00","level":"INFO","event":"request_received","request_id":"req-16","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.217309933+00:00","level":"INFO","event":"request_received","request_id":"req-17","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.347031815+00:00","level":"INFO","event":"request_received","request_id":"req-18","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.485358895+00:00","level":"INFO","event":"request_received","request_id":"req-19","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.538340596+00:00","level":"INFO","event":"request_received","request_id":"req-20","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.543995594+00:00","level":"INFO","event":"job_canceled","request_id":"req-20","job_id":1,"message":"Cancelación solicitada para trabajo #1"}
+{"timestamp":"2026-11-28T23:07:57.550161555+00:00","level":"INFO","event":"job_started","request_id":"req-4","job_id":3,"message":"Iniciando ejecución de trabajo #3"}
+{"timestamp":"2026-11-28T23:07:57.553523166+00:00","level":"INFO","event":"job_canceled_completed","request_id":"req-2","job_id":1,"message":"Ciclo cerrado: trabajo #1 finalizado tras cancelación (exit_code=143)"}
+{"timestamp":"2026-11-28T23:07:57.560025772+00:00","level":"INFO","event":"job_finished","request_id":"req-4","job_id":3,"message":"Trabajo #3 finalizado con exit_code=0"}
+{"timestamp":"2026-11-28T23:07:57.588418277+00:00","level":"INFO","event":"request_received","request_id":"req-21","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.628468588+00:00","level":"INFO","event":"request_received","request_id":"req-22","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.757947342+00:00","level":"INFO","event":"request_received","request_id":"req-23","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:57.900972138+00:00","level":"INFO","event":"request_received","request_id":"req-24","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.029765027+00:00","level":"INFO","event":"request_received","request_id":"req-25","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.160007588+00:00","level":"INFO","event":"request_received","request_id":"req-26","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.287285559+00:00","level":"INFO","event":"request_received","request_id":"req-27","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.418733776+00:00","level":"INFO","event":"request_received","request_id":"req-28","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.547598591+00:00","level":"INFO","event":"request_received","request_id":"req-29","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.678001437+00:00","level":"INFO","event":"request_received","request_id":"req-30","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.807982692+00:00","level":"INFO","event":"request_received","request_id":"req-31","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:58.938173233+00:00","level":"INFO","event":"request_received","request_id":"req-32","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.068917297+00:00","level":"INFO","event":"request_received","request_id":"req-33","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.201128524+00:00","level":"INFO","event":"request_received","request_id":"req-34","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.330935414+00:00","level":"INFO","event":"request_received","request_id":"req-35","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.460472555+00:00","level":"INFO","event":"request_received","request_id":"req-36","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.590931155+00:00","level":"INFO","event":"request_received","request_id":"req-37","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.720002495+00:00","level":"INFO","event":"request_received","request_id":"req-38","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.851438930+00:00","level":"INFO","event":"request_received","request_id":"req-39","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:07:59.982075498+00:00","level":"INFO","event":"request_received","request_id":"req-40","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.111449221+00:00","level":"INFO","event":"request_received","request_id":"req-41","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.240692494+00:00","level":"INFO","event":"request_received","request_id":"req-42","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.371394854+00:00","level":"INFO","event":"request_received","request_id":"req-43","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.501158125+00:00","level":"INFO","event":"request_received","request_id":"req-44","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.632154192+00:00","level":"INFO","event":"request_received","request_id":"req-45","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.762546476+00:00","level":"INFO","event":"request_received","request_id":"req-46","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.796351545+00:00","level":"INFO","event":"request_received","request_id":"req-47","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.805474182+00:00","level":"INFO","event":"request_received","request_id":"req-48","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.877904595+00:00","level":"INFO","event":"request_received","request_id":"req-49","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.893759677+00:00","level":"INFO","event":"request_received","request_id":"req-50","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:00.905840871+00:00","level":"INFO","event":"request_received","request_id":"req-51","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.040401067+00:00","level":"INFO","event":"request_received","request_id":"req-52","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.040922953+00:00","level":"WARN","event":"request_rejected","request_id":"req-52","job_id":3,"message":"Cancelación rechazada para trabajo #3: ya terminó en estado Succeeded (AlreadyFinished)"}
+{"timestamp":"2026-11-28T23:08:01.051597409+00:00","level":"INFO","event":"request_received","request_id":"req-53","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.051974431+00:00","level":"WARN","event":"request_rejected","request_id":"req-53","job_id":1,"message":"Cancelación rechazada para trabajo #1: ya estaba cancelado (AlreadyCanceled)"}
+{"timestamp":"2026-11-28T23:08:01.062587710+00:00","level":"INFO","event":"request_received","request_id":"req-54","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.062998879+00:00","level":"WARN","event":"request_rejected","request_id":"req-54","job_id":99999,"message":"Cancelación rechazada para trabajo #99999: no encontrado (NotFound)"}
+{"timestamp":"2026-11-28T23:08:01.071772530+00:00","level":"INFO","event":"request_received","request_id":"req-55","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.072126049+00:00","level":"WARN","event":"request_rejected","request_id":"req-55","message":"Error de sintaxis: cancel requiere un ID"}
+{"timestamp":"2026-11-28T23:08:01.080789041+00:00","level":"INFO","event":"request_received","request_id":"req-56","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.081130167+00:00","level":"WARN","event":"request_rejected","request_id":"req-56","message":"Error de sintaxis: El ID debe ser un entero"}
+{"timestamp":"2026-11-28T23:08:01.180410089+00:00","level":"INFO","event":"request_received","request_id":"req-57","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.190880252+00:00","level":"INFO","event":"request_received","request_id":"req-58","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.254315502+00:00","level":"INFO","event":"request_received","request_id":"req-59","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.265540115+00:00","level":"INFO","event":"request_received","request_id":"req-60","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.275178047+00:00","level":"INFO","event":"request_received","request_id":"req-61","message":"Solicitud recibida"}
+{"timestamp":"2026-11-28T23:08:01.393539423+00:00","level":"INFO","event":"request_received","request_id":"req-62","message":"Solicitud recibida"}
