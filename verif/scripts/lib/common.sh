@@ -345,6 +345,28 @@ health_is_ok() {
     grep -q '^status=active$' <<< "$1"
 }
 
+# ── proto_version ────────────────────────────────────────────────────────────
+# Imprime la versión del protocolo vigente (<major>.<minor>) leída de
+# src/protocol.rs, la misma que adjunta el cliente oficial. Devuelve 1 si no
+# se puede leer. Es el único lugar de los scripts que conoce el origen de la versión.
+proto_version() {
+    local maj min
+    maj="$(sed -nE 's/^pub const SERVER_MAJOR: u16 = ([0-9]+);.*/\1/p' "$REPO_ROOT/src/protocol.rs")"
+    min="$(sed -nE 's/^pub const SERVER_MINOR: u16 = ([0-9]+);.*/\1/p' "$REPO_ROOT/src/protocol.rs")"
+    [[ -n "$maj" && -n "$min" ]] || return 1
+    printf '%s.%s' "$maj" "$min"
+}
+
+# ── wire_prefix ──────────────────────────────────────────────────────────────
+# Imprime el encabezado de versión que antecede a cada comando en el cable
+# (hoy `v=<major>.<minor>|`). Uso: printf '%shealth' "$(wire_prefix)".
+# Si cambia el formato del encabezado, solo hay que cambiar esta función.
+wire_prefix() {
+    local ver
+    ver="$(proto_version)" || return 1
+    printf 'v=%s|' "$ver"
+}
+
 # ── block <descripción> ───────────────────────────────────────────────────────
 # Registra una comprobación que NO pudo evaluarse porque la funcionalidad que
 # necesita aún no existe (no es FAIL del sistema ni error de ambiente).

@@ -1,0 +1,14 @@
+frag-whole-health: chunk=whole sent=6/6 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+frag-byte-health: chunk=byte sent=6/6 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+frag-random-health-1: chunk=random sent=6/6 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+frag-random-health-2: chunk=random sent=6/6 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+frag-random-health-3: chunk=random sent=6/6 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+frag-byte-echo: chunk=byte sent=16/16 send_error=none closed_by_peer=1 read_error=none response_bytes=108 
+seq-whole: chunk=whole sent=21/21 send_error=none closed_by_peer=0 read_error=none response_bytes=324 
+seq-byte: chunk=byte sent=21/21 send_error=none closed_by_peer=0 read_error=none response_bytes=324 
+invalid-oversize: chunk=whole sent=1048581/1048581 send_error=none closed_by_peer=1 read_error=none response_bytes=54 
+invalid-utf8: chunk=whole sent=8/8 send_error=none closed_by_peer=1 read_error=none response_bytes=73 
+invalid-empty: chunk=whole sent=0/0 send_error=none closed_by_peer=1 read_error=none response_bytes=0 
+disc-before: chunk=whole sent=0/0 send_error=none closed_by_peer=0 read_error=none response_bytes=0 
+disc-half: chunk=whole sent=3/3 send_error=none closed_by_peer=0 read_error=none response_bytes=0 
+disc-waiting: chunk=whole sent=16/16 send_error=none closed_by_peer=0 read_error=none response_bytes=0 

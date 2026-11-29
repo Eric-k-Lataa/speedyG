@@ -14,6 +14,7 @@
 #   - RF-10: Cancelar trabajo en cola y en ejecución, reflejar resultado.
 #   - RNF-21: Mensajes de error claros en cancelaciones inválidas.
 #   - RNF-30: Sin procesos residuales tras cancelación.
+#   - RF-14, RF-23, RNF-15, RNF-22: Bitácora de eventos (paso 10).
 #
 # Resultados en:
 #   verif/results/TC-005/<AAAAMMDD-HHMMSS-PID>/
@@ -389,5 +390,148 @@ check "Sin procesos residuales de sleep 1002 en el sistema${REM_B:+ (PIDs:$REM_B
 
 echo "[INFO] File descriptors abiertos por daemon: $(count_open_fds)" | tee -a "$LOG"
 check_no_zombies
+
+# ── Paso 10: Bitácora de eventos (A2-12: RF-14, RF-23, RNF-15, RNF-22) ───────
+echo "" | tee -a "$LOG"
+echo "[10] Extrayendo y verificando la bitácora de eventos (events.jsonl)" | tee -a "$LOG"
+
+EVENTS_SRC="$DATA_DIR/events.jsonl"
+EVENTS_OUT="$RUN_DIR/events.jsonl"
+EVENTS_EXTRACT="$RUN_DIR/events-extracto.txt"
+
+# DATA_DIR se elimina al terminar la corrida: copiar antes de finish_run.
+check "La bitácora existe en el directorio de datos configurado ($EVENTS_SRC)" \
+    "$([[ -s "$EVENTS_SRC" ]] && echo 0 || echo 1)"
+
+if [[ -s "$EVENTS_SRC" ]]; then
+    cp "$EVENTS_SRC" "$EVENTS_OUT"
+
+    # Extracto del ciclo de vida: eventos de A, B y C y las solicitudes que los originaron.
+    REQ_IDS=$(grep -E "\"job_id\":($ID_A|$ID_B|$ID_C)[,}]" "$EVENTS_OUT" \
+        | grep -oE '"request_id":"req-[0-9]+"' | sort -u | cut -d'"' -f4 | paste -sd'|')
+    {
+        echo "# Extracto de bitácora TC-005 (A=$ID_A running->cancelado, B=$ID_B queued->cancelado, C=$ID_C succeeded)"
+        grep -E "\"job_id\":($ID_A|$ID_B|$ID_C)[,}]${REQ_IDS:+|\"request_id\":\"($REQ_IDS)\"}" "$EVENTS_OUT"
+    } > "$EVENTS_EXTRACT"
+    cat "$EVENTS_EXTRACT" | tee -a "$LOG"
+
+    ev() {   # ev <evento> <job_id> -> nº de líneas con ese evento y trabajo
+        grep -E "\"event\":\"$1\"" "$EVENTS_OUT" | grep -cE "\"job_id\":$2[,}]"
+    }
+
+    # Cada entrada: marca temporal, nivel, evento (RF-14)
+    BAD_LINES=0
+    while IFS= read -r line; do
+        grep -qE '"timestamp":"[0-9]{4}-[0-9]{2}-[0-9]{2}T[^"]+"' <<< "$line" \
+            && grep -qE '"level":"(INFO|WARN|ERROR)"' <<< "$line" \
+            && grep -qE '"event":"[a-z_]+"' <<< "$line" || BAD_LINES=$((BAD_LINES + 1))
+    done < "$EVENTS_OUT"
+    check "Cada entrada tiene timestamp, level y event (entradas inválidas: $BAD_LINES)" \
+        "$([[ "$BAD_LINES" -eq 0 ]] && echo 0 || echo 1)"
+
+    check "Se registra la recepción de solicitudes (request_received)" \
+        "$(grep -q '"event":"request_received"' "$EVENTS_OUT" && echo 0 || echo 1)"
+    check "Se registra el encolado de A, B y C (job_queued con job_id)" \
+        "$([[ "$(ev job_queued "$ID_A")" -ge 1 && "$(ev job_queued "$ID_B")" -ge 1 && "$(ev job_queued "$ID_C")" -ge 1 ]] && echo 0 || echo 1)"
+    check "Se registra el inicio de A y C (job_started)" \
+        "$([[ "$(ev job_started "$ID_A")" -ge 1 && "$(ev job_started "$ID_C")" -ge 1 ]] && echo 0 || echo 1)"
+    check "B nunca registra inicio (cancelado en cola)" \
+        "$([[ "$(ev job_started "$ID_B")" -eq 0 ]] && echo 0 || echo 1)"
+    check "Se registra la cancelación de A (en ejecución) y de B (en cola)" \
+        "$([[ "$(ev job_canceled "$ID_A")" -ge 1 && "$(ev job_canceled "$ID_B")" -ge 1 ]] && echo 0 || echo 1)"
+    check "Se registra el fin de C (job_finished)" \
+        "$([[ "$(ev job_finished "$ID_C")" -ge 1 ]] && echo 0 || echo 1)"
+
+    # Correlación solicitud <-> trabajo (RNF-22)
+    CORR_OK=0
+    for jid in "$ID_A" "$ID_B" "$ID_C"; do
+        grep -E '"event":"job_queued"' "$EVENTS_OUT" | grep -E "\"job_id\":$jid[,}]" \
+            | grep -qE '"request_id":"req-[0-9]+"' || CORR_OK=1
+    done
+    check "job_queued correlaciona request_id con job_id para A, B y C (RNF-22)" "$CORR_OK"
+
+    # Auxiliares de consulta sobre la bitácora (por evento y trabajo)
+    ev_line() {   # ev_line <evento> <job_id> -> nº de línea de la primera aparición
+        grep -nE "\"event\":\"$1\"" "$EVENTS_OUT" | grep -E "\"job_id\":$2[,}]" | head -1 | cut -d: -f1
+    }
+    ev_req() {    # ev_req <evento> <job_id> -> request_id de la primera aparición
+        grep -E "\"event\":\"$1\"" "$EVENTS_OUT" | grep -E "\"job_id\":$2[,}]" | head -1 \
+            | grep -oE '"request_id":"req-[0-9]+"' | cut -d'"' -f4
+    }
+    ev_ns() {     # ev_ns <nº de línea> -> marca temporal en ns desde epoch
+        local ts
+        ts=$(sed -n "${1}p" "$EVENTS_OUT" | grep -oE '"timestamp":"[^"]+"' | cut -d'"' -f4)
+        [[ -n "$ts" ]] && date -d "$ts" +%s%N 2>/dev/null
+    }
+    same_req() {  # same_req <evento> <job_id> -> 0 si comparte request_id con su job_queued
+        local rq re
+        rq=$(ev_req job_queued "$2"); re=$(ev_req "$1" "$2")
+        [[ -n "$rq" && "$rq" == "$re" ]]
+    }
+    order_ok() {  # order_ok <job_id> <ev1> <ev2> ... -> orden estricto en el archivo y marcas no decrecientes
+        local jid=$1 e l n prev_l=0 prev_n=0
+        shift
+        for e in "$@"; do
+            l=$(ev_line "$e" "$jid")
+            [[ -n "$l" && "$l" -gt "$prev_l" ]] || return 1
+            n=$(ev_ns "$l")
+            [[ -n "$n" && "$n" -ge "$prev_n" ]] || return 1
+            prev_l=$l; prev_n=$n
+        done
+    }
+    rejected_ok() {  # rejected_ok <job_id> <causa> -> un request_rejected con request_id recibido y causa
+        local cnt line rid
+        cnt=$(grep -E '"event":"request_rejected"' "$EVENTS_OUT" | grep -cE "\"job_id\":$1[,}]")
+        [[ "$cnt" -eq 1 ]] || return 1
+        line=$(grep -E '"event":"request_rejected"' "$EVENTS_OUT" | grep -E "\"job_id\":$1[,}]")
+        grep -qF "$2" <<< "$line" || return 1
+        rid=$(grep -oE '"request_id":"req-[0-9]+"' <<< "$line" | cut -d'"' -f4)
+        [[ -n "$rid" ]] && grep -E '"event":"request_received"' "$EVENTS_OUT" | grep -qF "\"request_id\":\"$rid\""
+    }
+    rejected_nojob_ok() {  # rejected_nojob_ok <texto> -> request_rejected sin job_id, con request_id y texto
+        local line rid
+        line=$(grep -E '"event":"request_rejected"' "$EVENTS_OUT" | grep -v '"job_id"' | grep -F "$1" | head -1)
+        [[ -n "$line" ]] || return 1
+        rid=$(grep -oE '"request_id":"req-[0-9]+"' <<< "$line" | cut -d'"' -f4)
+        [[ -n "$rid" ]]
+    }
+
+    # Mismo request_id que el job_queued del trabajo (RNF-22)
+    check "job_started de A y C comparte request_id con su job_queued" \
+        "$(same_req job_started "$ID_A" && same_req job_started "$ID_C" && echo 0 || echo 1)"
+    check "job_finished de C comparte request_id con su job_queued" \
+        "$(same_req job_finished "$ID_C" && echo 0 || echo 1)"
+
+    # Cierre de A tras la cancelación en ejecución
+    check "A registra el cierre del ciclo tras la cancelación (job_canceled_completed) con el request_id de su job_queued" \
+        "$(same_req job_canceled_completed "$ID_A" && echo 0 || echo 1)"
+
+    # Cancelaciones inválidas registradas como request_rejected (RF-14, RNF-22)
+    check "cancel <terminado> registra request_rejected de C (AlreadyFinished) con request_id" \
+        "$(rejected_ok "$ID_C" AlreadyFinished && echo 0 || echo 1)"
+    check "cancel <ya cancelado> registra request_rejected de A (AlreadyCanceled) con request_id" \
+        "$(rejected_ok "$ID_A" AlreadyCanceled && echo 0 || echo 1)"
+    check "cancel <inexistente> registra request_rejected de 99999 (NotFound) con request_id" \
+        "$(rejected_ok 99999 NotFound && echo 0 || echo 1)"
+    check "cancel sin ID registra request_rejected (falta argumento) con request_id" \
+        "$(rejected_nojob_ok "cancel requiere un ID" && echo 0 || echo 1)"
+    check "cancel abc registra request_rejected (ID inválido) con request_id" \
+        "$(rejected_nojob_ok "ID debe ser un entero" && echo 0 || echo 1)"
+
+    # Orden temporal por trabajo (orden en el archivo estricto; marcas de tiempo no decrecientes)
+    check "Orden temporal de A: job_queued < job_started < job_canceled < job_canceled_completed" \
+        "$(order_ok "$ID_A" job_queued job_started job_canceled job_canceled_completed && echo 0 || echo 1)"
+    check "Orden temporal de B: job_queued < job_canceled" \
+        "$(order_ok "$ID_B" job_queued job_canceled && echo 0 || echo 1)"
+    check "Orden temporal de C: job_queued < job_started < job_finished" \
+        "$(order_ok "$ID_C" job_queued job_started job_finished && echo 0 || echo 1)"
+
+    # Sin datos sensibles (RNF-15)
+    SENSITIVE=$(grep -ciE 'tcp_allowlist|password|passwd|secret|token|api[_-]?key|credential' "$EVENTS_OUT" || true)
+    check "La bitácora no contiene secretos ni configuración sensible (coincidencias: ${SENSITIVE:-0})" \
+        "$([[ "${SENSITIVE:-0}" -eq 0 ]] && echo 0 || echo 1)"
+    check "La bitácora no expone rutas de configuración (socket/data-dir)" \
+        "$( ! grep -qF -e "$SOCKET" -e "$DATA_DIR" "$EVENTS_OUT" && echo 0 || echo 1)"
+fi
 
 finish_run

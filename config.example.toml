@@ -12,7 +12,7 @@
 # queue_cap        | SPEEDYG_QUEUE_CAP          | --queue-cap        | 64
 # max_concurrent   | SPEEDYG_MAX_CONCURRENT     | --max-concurrent   | 4
 # grace_ms         | SPEEDYG_GRACE_MS           | --grace-ms         | 5000
-# data_dir         | SPEEDYG_DATA_DIR           | --data-dir         | /var/lib/speedyg
+# data_dir         | SPEEDYG_DATA_DIR           | --data-dir         | /tmp/speedyg-data
 # ──────────────────────────────────────────────────────────────────────────────
 
 # Ruta del socket Unix donde el demonio acepta conexiones del cliente CLI.
@@ -46,12 +46,12 @@ max_concurrent = 4
 # Equivalente CLI: --grace-ms 5000
 grace_ms = 5000
 
-# Directorio base donde el demonio guarda logs y datos persistentes.
+# Directorio base donde el demonio guarda la bitácora estructurada (events.jsonl) y la base SQLite (speedyg.db).
 # El demonio crea el directorio automáticamente si no existe.
 #
-# SPEEDYG_DATA_DIR=/var/lib/speedyg
-# Equivalente CLI: --data-dir /var/lib/speedyg
-data_dir = "/var/lib/speedyg"
+# SPEEDYG_DATA_DIR=/tmp/speedyg-data
+# Equivalente CLI: --data-dir /tmp/speedyg-data
+data_dir = "/tmp/speedyg-data"
 
 # ── Ejemplos de uso ───────────────────────────────────────────────────────────
 #

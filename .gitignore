@@ -10,3 +10,8 @@ scheduler.json
 
 # Salidas de ejecuciones mal ubicadas (los resultados van en verif/results/)
 /verif/scripts/verif/
+
+# Bitácora local y caché de Python
+events.jsonl
+__pycache__/
+*.pyc
