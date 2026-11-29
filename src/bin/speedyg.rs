@@ -375,11 +375,20 @@ mod tests {
 
     #[test]
     fn flags_before_command_are_consumed() {
-        let (t, d, cmd) =
-            resolve_cli_config(&args(&["--host", "10.0.0.2", "--port", "9", "--timeout-ms", "250", "health"]));
+        let (t, d, cmd) = resolve_cli_config(&args(&[
+            "--host",
+            "10.0.0.2",
+            "--port",
+            "9",
+            "--timeout-ms",
+            "250",
+            "health",
+        ]));
         assert_eq!(cmd, vec!["health"]);
         assert_eq!(d, Duration::from_millis(250));
-        assert!(matches!(t, TransportConfig::Tcp { ref host, port } if host == "10.0.0.2" && port == 9));
+        assert!(
+            matches!(t, TransportConfig::Tcp { ref host, port } if host == "10.0.0.2" && port == 9)
+        );
     }
 
     #[test]
@@ -391,21 +400,42 @@ mod tests {
     #[test]
     fn classify_exit_codes() {
         assert_eq!(classify_server_response(""), EXIT_CONNECTION);
-        assert_eq!(classify_server_response("Job #1 encolado correctamente\n"), EXIT_OK);
-        assert_eq!(classify_server_response("Job #1: echo [Succeeded]\nError: algo\n"), EXIT_OK);
-        assert_eq!(classify_server_response("Error: Job #9 no encontrado\n"), EXIT_SERVER_REJECTED);
-        assert_eq!(classify_server_response("Error de sintaxis: x\n"), EXIT_SERVER_REJECTED);
-        assert_eq!(classify_server_response("Uso: cancel <id>\n"), EXIT_SERVER_REJECTED);
         assert_eq!(
-            classify_server_response("Error de protocolo: Encabezado de protocolo ausente o mal formado\n"),
+            classify_server_response("Job #1 encolado correctamente\n"),
+            EXIT_OK
+        );
+        assert_eq!(
+            classify_server_response("Job #1: echo [Succeeded]\nError: algo\n"),
+            EXIT_OK
+        );
+        assert_eq!(
+            classify_server_response("Error: Job #9 no encontrado\n"),
             EXIT_SERVER_REJECTED
         );
         assert_eq!(
-            classify_server_response("Error de protocolo: Versión mayor de protocolo incompatible (2.0).\n"),
+            classify_server_response("Error de sintaxis: x\n"),
+            EXIT_SERVER_REJECTED
+        );
+        assert_eq!(
+            classify_server_response("Uso: cancel <id>\n"),
+            EXIT_SERVER_REJECTED
+        );
+        assert_eq!(
+            classify_server_response(
+                "Error de protocolo: Encabezado de protocolo ausente o mal formado\n"
+            ),
+            EXIT_SERVER_REJECTED
+        );
+        assert_eq!(
+            classify_server_response(
+                "Error de protocolo: Versión mayor de protocolo incompatible (2.0).\n"
+            ),
             EXIT_PROTOCOL_VERSION
         );
         assert_eq!(
-            classify_server_response("Error de protocolo: Versión menor de protocolo no soportada (1.9).\n"),
+            classify_server_response(
+                "Error de protocolo: Versión menor de protocolo no soportada (1.9).\n"
+            ),
             EXIT_PROTOCOL_VERSION
         );
     }
