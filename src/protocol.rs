@@ -2,6 +2,8 @@
 
 // Encabezado de versión y validación de compatibilidad del protocolo
 
+use serde::{Deserialize, Serialize};
+
 pub const SERVER_MAJOR: u16 = 1;
 pub const SERVER_MINOR: u16 = 0;
 
@@ -43,23 +45,36 @@ impl ProtocolVersion {
     }
 }
 
-// Genera la línea de petición con el encabezado de versión actual del protocolo.
-pub fn attach_version_header(payload: &str) -> String {
-    let ver = ProtocolVersion::current();
-    format!("v={}.{}|{}", ver.major, ver.minor, payload)
+#[derive(Serialize, Deserialize)]
+struct WireMessage<'a> {
+    version: String,
+    command: &'a str,
 }
 
-// Extrae el encabezado de versión, valida compatibilidad contra la versión actual y devuelve el payload limpio si es aceptado.
+#[derive(Deserialize)]
+struct IncomingWireMessage {
+    version: String,
+    command: String,
+}
+
+pub fn attach_version_header(payload: &str) -> String {
+    let ver = ProtocolVersion::current();
+    let msg = WireMessage {
+        version: format!("{}.{}", ver.major, ver.minor),
+        command: payload,
+    };
+    serde_json::to_string(&msg).unwrap_or_else(|_| payload.to_string())
+}
+
 pub fn parse_and_validate_header(line: &str) -> Result<String, String> {
-    let (header_part, payload) = line
-        .split_once('|')
-        .ok_or_else(|| "Encabezado de protocolo ausente o mal formado (se esperaba v=<major>.<minor>|<comando>)".to_string())?;
+    let parsed: IncomingWireMessage = serde_json::from_str(line.trim()).map_err(|e| {
+        format!(
+            "Mensaje JSON inválido o mal formado (se esperaba {{\"version\":\"<major>.<minor>\",\"command\":\"...\"}}): {}",
+            e
+        )
+    })?;
 
-    let ver_str = header_part
-        .strip_prefix("v=")
-        .ok_or_else(|| format!("Encabezado inválido '{}': falta prefijo 'v='", header_part))?;
-
-    let req_ver = ProtocolVersion::parse(ver_str)?;
+    let req_ver = ProtocolVersion::parse(&parsed.version)?;
     let current = ProtocolVersion::current();
 
     if req_ver.major != current.major {
@@ -69,7 +84,6 @@ pub fn parse_and_validate_header(line: &str) -> Result<String, String> {
         ));
     }
 
-    // Regla: aceptar versión menor igual o anterior dentro de la misma versión mayor.
     if req_ver.minor > current.minor {
         return Err(format!(
             "Versión menor de protocolo no soportada ({}.{}). Versiones soportadas: {}.0..{}.{}",
@@ -77,5 +91,5 @@ pub fn parse_and_validate_header(line: &str) -> Result<String, String> {
         ));
     }
 
-    Ok(payload.to_string())
+    Ok(parsed.command)
 }

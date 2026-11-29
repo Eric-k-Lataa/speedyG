@@ -14,10 +14,15 @@ pub fn parse(input: &str) -> Result<ParsedCommand, String> {
     }
     let mut program = parts[0].to_string();
 
-    //convertir list en status
+    //convertir list [estado] en status
     if program == "list" {
-        if parts.len() > 1 {
-            return Err(format!("{} no recibe argumentos", program));
+        if parts.len() > 2 {
+            return Err("list solo acepta un argumento opcional (estado)".to_string());
+        }
+        if let Some(arg) = parts.get(1) {
+            if arg.parse::<u32>().is_ok() {
+                return Err("list solo acepta un estado válido (queued, running, succeeded, failed, canceled, interrupted), no un ID".to_string());
+            }
         }
         program = "status".to_string();
     }
@@ -67,7 +72,7 @@ pub fn parse_with_limits(
 
 // Palabras reservadas
 pub fn is_reserved(program: &str) -> bool {
-    matches!(program, "status" | "health" | "cancel" | "help")
+    matches!(program, "status" | "health" | "cancel" | "help" | "output")
 }
 
 //validar argumentos de comando reservado
@@ -93,6 +98,19 @@ pub fn validate_command(program: &str, args: &[String]) -> Result<(), String> {
 
                 if !es_numero && !es_estado_valido {
                     return Err("El argumento de status debe ser un ID entero o un estado válido (queued, running, succeeded, failed, canceled, interrupted)".to_string());
+                }
+            }
+        }
+        "output" => {
+            if args.is_empty() || args.len() > 2 {
+                return Err("output requiere <id> y opcionalmente [stdout|stderr]".to_string());
+            }
+            if args[0].parse::<u32>().is_err() {
+                return Err("El ID de output debe ser un entero positivo".to_string());
+            }
+            if let Some(stream) = args.get(1) {
+                if !matches!(stream.as_str(), "stdout" | "stderr") {
+                    return Err("El segundo argumento de output debe ser 'stdout' o 'stderr'".to_string());
                 }
             }
         }

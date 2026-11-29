@@ -240,7 +240,7 @@ where
 
 fn classify_server_response(response: &str) -> i32 {
     let trimmed = response.trim();
-    if trimmed.is_empty() {
+    if response.is_empty() {
         return EXIT_CONNECTION;
     }
     if trimmed.contains("Versión") && trimmed.contains("incompatible")
@@ -322,7 +322,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
 
-    if response.trim().is_empty() {
+    if response.is_empty() {
         eprintln!(
             "Error de conexión: El servidor cerró la conexión sin responder. Acción sugerida: verifique que su IP esté autorizada en tcp_allowlist."
         );
