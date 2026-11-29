@@ -20,8 +20,8 @@
 #   - RNF-24: el protocolo funciona con mensajes fragmentados y múltiples
 #             solicitudes secuenciales.
 #
-# Delimitador de mensajes: docs/protocol.md aún no existe; se toma de
-# TC012_DELIM (por defecto, salto de línea) y debe ajustarse al protocolo.
+# Delimitador de mensajes: docs/technical-guide/protocol.md §3.2 define el salto
+# de línea (\n). Se toma de TC012_DELIM (por defecto, \n).
 #
 # BLOCKED: las comprobaciones que dependen de los PR de A3-04 (framing) y
 # A3-05 (validación) se registran como FAIL. Con TC012_PENDING_PRS=1 se
@@ -142,9 +142,11 @@ expect "[C2] UTF-8 inválido identificado como error (RNF-14, formato)" \
 check "[C2] El protocolo se recupera: la siguiente solicitud válida responde OK" \
     "$(service_alive && echo 0 || echo 1)"
 
-: > "$PAYLOADS/empty.bin"
+# Mensaje vacío = línea vacía (solo "\n"). Una conexión sin bytes no es un mensaje:
+# el daemon la cierra sin responder (protocol.md §6.5) y se cubre en D1.
+printf '\n' > "$PAYLOADS/empty.bin"
 probe invalid-empty "$PAYLOADS/empty.bin" whole --eof
-expect "[C3] Mensaje vacío identificado como error (RNF-14, formato)" \
+expect "[C3] Mensaje vacío (solo salto de línea) identificado como error (RNF-14, formato)" \
     "$(is_rejection "$PROBE_RESP" && echo 0 || echo 1)"
 check "[C3] El protocolo se recupera: la siguiente solicitud válida responde OK" \
     "$(service_alive && echo 0 || echo 1)"
