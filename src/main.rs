@@ -168,6 +168,24 @@ async fn handle_client<S>(
             }
         };
 
+        if payload.trim().is_empty() {
+            let msg = "Error: mensaje vacio. Envia un comando valido.\n";
+            if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
+                error!("Error al escribir en el socket: {}", e);
+                return;
+            }
+            continue;
+        }
+
+        if payload.chars().any(|c| c.is_control()) {
+            let msg = "Error: el mensaje contiene caracteres no permitidos.\n";
+            if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
+                error!("Error al escribir en el socket: {}", e);
+                return;
+            }
+            continue;
+        }
+
         let response = match parse_with_limits(payload.trim(), max_arguments, max_argument_bytes) {
             Ok(cmd) => match cmd.program.as_str() {
                 "health" => {

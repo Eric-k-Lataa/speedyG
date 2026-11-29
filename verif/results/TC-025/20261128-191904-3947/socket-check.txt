@@ -1,0 +1,4 @@
+socket_path=/tmp/speedyg-TC-025-20261128-191904-3947-jp4lIh.sock
+socket_gone=1
+tcp_addr=127.0.0.1:58505
+tcp_port_closed=1

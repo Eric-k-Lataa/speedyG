@@ -16,7 +16,7 @@ use tokio::net::UnixStream;
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let raw_args: Vec<String> = env::args().skip(1).collect();
 
-    let mut _socket_path =
+    let mut socket_path =
         env::var("SPEEDYG_SOCKET").unwrap_or_else(|_| "/tmp/speedyg.sock".to_string());
     let mut command_args: Vec<String> = Vec::new();
 
@@ -24,7 +24,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     while i < raw_args.len() {
         if raw_args[i] == "--socket" {
             if let Some(val) = raw_args.get(i + 1) {
-                _socket_path = val.clone();
+                socket_path = val.clone();
                 i += 2;
             } else {
                 eprintln!("Error: Falta el valor para la opción --socket");
@@ -35,6 +35,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             i += 1;
         }
     }
+
     if command_args.is_empty() {
         eprintln!("Uso: speedyg [--socket <path>] <comando> [args...]");
         process::exit(2);
@@ -43,12 +44,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let command_raw = command_args.join(" ");
     let wire_message = format!("{}\n", attach_version_header(&command_raw));
 
-    let mut stream = match UnixStream::connect(&_socket_path).await {
+    let mut stream = match UnixStream::connect(&socket_path).await {
         Ok(stream) => stream,
-        Err(_) => {
+        Err(e) => {
             eprintln!(
-                "Error: El demonio speedyg no está en ejecución (socket: {}).",
-                _socket_path
+                "Error: No se pudo conectar al demonio speedyg (socket: {}): {}",
+                socket_path, e
             );
             process::exit(1);
         }
@@ -58,13 +59,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("Error al enviar datos al demonio: {}", e);
         process::exit(1);
     }
+    let _ = stream.shutdown().await;
 
-    stream.shutdown().await?;
+    if let Err(e) = stream.flush().await {
+        eprintln!("Error al vaciar el buffer de envío: {}", e);
+        process::exit(1);
+    }
 
     let mut response = String::new();
-    stream.read_to_string(&mut response).await?;
+    if let Err(e) = stream.read_to_string(&mut response).await {
+        eprintln!("Error al leer la respuesta del demonio: {}", e);
+        process::exit(1);
+    }
 
-    if response.starts_with("Error de protocolo:") {
+    if response.starts_with("Error") {
         eprint!("{}", response);
         process::exit(1);
     }

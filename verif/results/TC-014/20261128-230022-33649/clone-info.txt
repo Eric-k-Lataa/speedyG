@@ -1,0 +1,4 @@
+clone_dir=/tmp/speedyg-TC-014-clone-Y6h2YF
+ref=HEAD
+commit=f7d0f0bb69433f1c75487230c03721fbfb5dbf3f
+describe=v1.0.0-rc1-19-gf7d0f0b
