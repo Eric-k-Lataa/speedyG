@@ -1,0 +1,1 @@
+Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): missing field `version` at line 1 column 20

@@ -1,0 +1,22 @@
+[2m2026-11-29T00:09:39.454535Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-005-20261128-180939-46875-CLd3lK.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m7878 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m1 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-005-20261128-180939-46875-data-tc4OBO
+[2m2026-11-29T00:09:39.454699Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-005-20261128-180939-46875-CLd3lK.sock
+[2m2026-11-29T00:09:39.454745Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:7878
+[2m2026-11-29T00:09:39.454774Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-11-29T00:09:39.454789Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-11-29T00:09:40.487854Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: sleep 1001
+[2m2026-11-29T00:09:41.097262Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 cancelado
+[2m2026-11-29T00:09:41.193548Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 cancelado
+[2m2026-11-29T00:09:41.194778Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ejecutando: echo siguiente
+[2m2026-11-29T00:09:41.194808Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m46967 [3mpgid[0m[2m=[0m-46967 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-11-29T00:09:41.195239Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-11-29T00:09:41.197113Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 terminó con código 0
+[2m2026-11-29T00:09:41.220186Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m46967 [3mpgid[0m[2m=[0m-46967
+[2m2026-11-29T00:09:44.419507Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cancelación rechazada: Job #3 ya terminó (Succeeded)
+[2m2026-11-29T00:09:44.428522Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cancelación rechazada: Job #1 ya estaba cancelado
+[2m2026-11-29T00:09:44.438128Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cancelación rechazada: Job #99999 no encontrado
+[2m2026-11-29T00:09:44.447682Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: cancel requiere un ID
+[2m2026-11-29T00:09:44.457246Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: El ID debe ser un entero
+[2m2026-11-29T00:09:45.053435Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-11-29T00:09:45.053468Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-11-29T00:09:45.156566Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-005-20261128-180939-46875-CLd3lK.sock eliminado correctamente.
+[2m2026-11-29T00:09:45.156963Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

@@ -75,7 +75,7 @@ graph TD
 | #63 | A2-09 | Escalamiento para trabajos que no terminan | Uriel | Alta | A2-03, A2-08, A2-12, A2-14 |  Abierto | RF-30, RNF-30 |
 | #64 | A2-10 | Detección de terminación inesperada del hijo | Uriel |  Crítica | A2-01, A2-06, A2-07 | Abierto | RF-29, RNF-09, RNF-30
 | #65 | A2-11 | Solicitudes concurrentes y duplicadas | Paola | Crítica | A2-03, A2-08 | Abierto | RF-26, RF-27, RNF-08, RNF-27 |
-| #66 | A2-12 | Bitácora de eventos | Paola | Alta | A2-14 | Abierto | RF-14, RF-23, RNF-15, RNF-22 |
+| #66 | A2-12 | Bitácora de eventos | Paola | Alta | A2-14 | Cerrado | RF-14, RF-23, RNF-15, RNF-22 |
 | #67 | A2-13 | Cierre controlado y liberación de recursos | Uriel | Crítico | A2-06, A2-08, A2-10 | Abierto | RF-15, RNF-25, RNF-30, RNF-33 |
 | #68 | A2-14 |  Configuración del servicio | Erick / Paola | Alta | - | Cerrado | RF-16, RNF-18 |
 | #69 | A2-15 | Infraestructura de verificación | Erick | Crítica | A2-14 | Cerrado | RNF-02, RNF-03, RNF-20, RNF-33 |

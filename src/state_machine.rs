@@ -46,8 +46,7 @@ impl JobState {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 pub enum JobEvent {
     CapacityAvailable,
-    Completed(i32), // Mismo caso que para Failed
-    // Error, //Segun yo, teniendo la definición del Completed, no hace falta si es error
+    Completed(i32),
     KillSignal(i32),
     Cancel,
     ServiceRestarted,
@@ -56,10 +55,12 @@ pub enum JobEvent {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Job {
     id: u32,
+    #[serde(default)]
+    request_id: Option<String>,
     program: String,
     args: Vec<String>,
     state: JobState,
-    exit_code: Option<i32>, // Almacena el codigo de salida
+    exit_code: Option<i32>,
     stdout: Option<String>,
     stderr: Option<String>,
     #[serde(default)]
@@ -80,6 +81,7 @@ pub fn new_job(id: u32, program: String, args: Vec<String>, waiting: bool) -> Jo
     let now = Utc::now();
     Job {
         id,
+        request_id: None,
         program,
         args,
         state,
@@ -94,7 +96,6 @@ pub fn new_job(id: u32, program: String, args: Vec<String>, waiting: bool) -> Jo
     }
 }
 
-// Función auxiliar para el display de los procesos
 fn indent_text(text: &str) -> String {
     text.lines()
         .map(|line| format!("    │ {}", line))
@@ -102,7 +103,6 @@ fn indent_text(text: &str) -> String {
         .join("\n")
 }
 
-// Vista detallada completa exclusiva para status <id>
 impl fmt::Display for Job {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let received = self.received_at.format("%Y-%m-%d %H:%M:%S UTC");
@@ -120,7 +120,6 @@ impl fmt::Display for Job {
             None => String::new(),
         };
 
-        // Cabecera e info temporal
         writeln!(
             f,
             "Job #{}: {}{} [{:?}]{}\n  ├─ Recibido:  {}\n  ├─ Iniciado:  {}\n  └─ Finalizado: {}",
@@ -138,14 +137,12 @@ impl fmt::Display for Job {
             finished
         )?;
 
-        // Salida estándar separada (RF-11)
         if let Some(ref out) = self.stdout {
             if !out.is_empty() {
                 writeln!(f, "  [stdout]:\n{}", indent_text(out))?;
             }
         }
 
-        // Error estándar separado (RF-11)
         if let Some(ref err) = self.stderr {
             if !err.is_empty() {
                 writeln!(f, "  [stderr]:\n{}", indent_text(err))?;
@@ -159,7 +156,6 @@ impl fmt::Display for Job {
 }
 
 impl Job {
-    // Vista compacta para la lista general o filtros de estado
     pub fn summary_string(&self) -> String {
         let args_str = if self.args.is_empty() {
             String::new()
@@ -179,20 +175,25 @@ impl Job {
         }
     }
 
-    //"setter" para las salidas
+    pub fn set_request_id(&mut self, request_id: Option<String>) {
+        self.request_id = request_id;
+    }
+
+    pub fn get_request_id(&self) -> Option<&str> {
+        self.request_id.as_deref()
+    }
+
     pub fn set_output(&mut self, stdout: String, stderr: String, output_truncated: bool) {
         self.stdout = Some(stdout);
         self.stderr = Some(stderr);
         self.output_truncated = output_truncated;
     }
 
-    //setter para el pid
     pub fn set_pid(&mut self, pid: u32) {
         self.pid = Some(pid);
     }
 
     pub fn finish_execution(&mut self, exit_code: i32, stdout: String, stderr: String) -> bool {
-        // Si ya estaba cancelado, no sobreescribimos su estado final
         if matches!(self.state, JobState::Canceled) {
             return false;
         }
@@ -211,7 +212,6 @@ impl Job {
         true
     }
 
-    //Recontruccion de un job para la persistencia
     #[allow(clippy::too_many_arguments)]
     pub fn from_parts(
         id: u32,
@@ -229,6 +229,7 @@ impl Job {
     ) -> Job {
         Job {
             id,
+            request_id: None,
             program,
             args,
             state,
@@ -291,7 +292,6 @@ impl Job {
         self.finished_at
     }
 
-    //
     pub fn get_command_line(&self) -> String {
         if self.args.is_empty() {
             self.program.clone()
@@ -333,18 +333,14 @@ impl Job {
                 self.state = JobState::Interrupted;
                 self.finished_at = Some(now);
             }
-            (JobState::Queued, JobEvent::ServiceRestarted) => {
-                // el trabajo permanece en la cola
-            }
+            (JobState::Queued, JobEvent::ServiceRestarted) => {}
             (
                 JobState::Succeeded
                 | JobState::Failed(_)
                 | JobState::Canceled
                 | JobState::Interrupted,
                 JobEvent::ServiceRestarted,
-            ) => {
-                // Los estados terminales se conservan tras el reinicio
-            }
+            ) => {}
             _ => warn!(
                 "Transición de estado inválida: {:?} + {:?}",
                 self.state, event

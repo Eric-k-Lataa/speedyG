@@ -1,0 +1,11 @@
+M-01: msg='{"version":"1.0","command":"health"}' sent=37/37 send_error=none closed_by_peer=1 read_error=none response_bytes=93 
+M-02: msg='{"version":"2.0","command":"health"}' sent=37/37 send_error=none closed_by_peer=1 read_error=none response_bytes=107 
+M-03: msg='{"version":"0.9","command":"health"}' sent=37/37 send_error=none closed_by_peer=1 read_error=none response_bytes=107 
+M-04: msg='{"version":"1.1","command":"health"}' sent=37/37 send_error=none closed_by_peer=1 read_error=none response_bytes=99 
+M-05: msg='{"command":"health"}' sent=21/21 send_error=none closed_by_peer=1 read_error=none response_bytes=162 
+M-06: msg='health' sent=7/7 send_error=none closed_by_peer=1 read_error=none response_bytes=152 
+M-07: msg='{"version":"abc","command":"health"}' sent=37/37 send_error=none closed_by_peer=1 read_error=none response_bytes=85 
+M-08: msg='{"version":"1","command":"health"}' sent=35/35 send_error=none closed_by_peer=1 read_error=none response_bytes=83 
+M-09: msg='{"version":"2.0","command":"sleep 5"}' sent=38/38 send_error=none closed_by_peer=1 read_error=none response_bytes=107 
+M-10: msg='v=1.0|health' sent=13/13 send_error=none closed_by_peer=1 read_error=none response_bytes=152 
+REC: msg='{"version":"1.0","command":"echo recuperado"}' sent=46/46 send_error=none closed_by_peer=1 read_error=none response_bytes=30 

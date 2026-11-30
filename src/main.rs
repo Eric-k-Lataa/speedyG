@@ -1,5 +1,6 @@
 use speedyG::config::Config;
 use speedyG::executor::Executor;
+use speedyG::logger::EventLogger;
 use speedyG::parser::parse_with_limits;
 use speedyG::persistence::{cargar_scheduler, guardar_scheduler};
 use speedyG::protocol::parse_and_validate_header;
@@ -48,35 +49,29 @@ where
 {
     let mut raw = Vec::new();
     let mut chunk = Vec::new();
-
     loop {
         chunk.clear();
         let n = reader
             .read_until(b'\n', &mut chunk)
             .await
             .map_err(|e| format!("Error de lectura en el socket: {}", e))?;
-
         if n == 0 {
             if raw.is_empty() {
                 return Ok(None);
             }
             break;
         }
-
         if raw.len() + chunk.len() > max_message_bytes {
             return Err("Error: el mensaje supera el tamanio maximo permitido.\n".to_string());
         }
-
         raw.extend_from_slice(&chunk);
         if raw.ends_with(b"\n") {
             break;
         }
     }
-
     let text = String::from_utf8(raw).map_err(|_| {
         "Error: mensaje rechazado por formato UTF-8 invalido. Envia texto valido.\n".to_string()
     })?;
-
     Ok(Some(text))
 }
 
@@ -84,6 +79,7 @@ where
 async fn handle_client<S>(
     stream: S,
     scheduler: SharedScheduler,
+    event_logger: EventLogger,
     service_started_at: Instant,
     grace_ms: u64,
     max_current: usize,
@@ -112,6 +108,7 @@ async fn handle_client<S>(
             Ok(Ok(None)) => return,
             Ok(Err(err_msg)) => {
                 warn!("Solicitud rechazada: {}", err_msg.trim());
+                event_logger.warn("request_rejected", None, None, err_msg.trim());
                 let _ = reader.get_mut().write_all(err_msg.as_bytes()).await;
                 let _ = reader.get_mut().shutdown().await;
                 return;
@@ -128,7 +125,14 @@ async fn handle_client<S>(
             }
         };
 
-        // Quitar solo el salto de línea delimitador del final del mensaje
+        let req_id = event_logger.next_request_id();
+        event_logger.info(
+            "request_received",
+            Some(&req_id),
+            None,
+            "Solicitud recibida",
+        );
+
         let without_newline = raw_msg
             .strip_suffix("\r\n")
             .or_else(|| raw_msg.strip_suffix('\n'))
@@ -137,6 +141,12 @@ async fn handle_client<S>(
 
         if input_str.is_empty() {
             warn!("Solicitud rechazada: mensaje vacio");
+            event_logger.warn(
+                "request_rejected",
+                Some(&req_id),
+                None,
+                "Solicitud rechazada: mensaje vacio",
+            );
             let msg = "Error: mensaje vacio. Envia un comando valido.\n";
             if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
                 error!("Error al escribir en el socket: {}", e);
@@ -147,6 +157,12 @@ async fn handle_client<S>(
 
         if input_str.chars().any(|c| c.is_control()) {
             warn!("Solicitud rechazada: contiene caracteres de control");
+            event_logger.warn(
+                "request_rejected",
+                Some(&req_id),
+                None,
+                "Solicitud rechazada: contiene caracteres de control",
+            );
             let msg = "Error: el mensaje contiene caracteres no permitidos.\n";
             if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
                 error!("Error al escribir en el socket: {}", e);
@@ -159,6 +175,12 @@ async fn handle_client<S>(
             Ok(cmd_line) => cmd_line,
             Err(err_msg) => {
                 warn!("Solicitud rechazada por protocolo: {}", err_msg);
+                event_logger.warn(
+                    "request_rejected",
+                    Some(&req_id),
+                    None,
+                    &format!("Solicitud rechazada por protocolo: {}", err_msg),
+                );
                 let out = format!("Error de protocolo: {}\n", err_msg);
                 if let Err(e) = reader.get_mut().write_all(out.as_bytes()).await {
                     error!("Error al escribir en el socket: {}", e);
@@ -190,12 +212,9 @@ async fn handle_client<S>(
             Ok(cmd) => match cmd.program.as_str() {
                 "health" => {
                     let uptime_seconds = service_started_at.elapsed().as_secs();
-
                     let sched = lock(&scheduler);
-
                     let running = sched.filter_jobs_by_state("running").len();
                     let queued = sched.filter_jobs_by_state("queued").len();
-
                     format!(
                         "status=active\n\
                          service_version={}\n\
@@ -210,8 +229,10 @@ async fn handle_client<S>(
                         sched.get_queue_cap()
                     )
                 }
-                "help" => "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
-                    .to_string(),
+                "help" => {
+                    "Comandos disponibles: health, help, status [id], cancel <id>, list, echo, sleep, ls\n"
+                        .to_string()
+                }
                 "status" => {
                     let sched = lock(&scheduler);
                     if let Some(id_str) = cmd.args.first() {
@@ -236,7 +257,6 @@ async fn handle_client<S>(
                     } else {
                         let pending = sched.pending_jobs();
                         let history = sched.history_jobs();
-
                         if pending.is_empty() && history.is_empty() {
                             "No hay jobs registrados.\n".to_string()
                         } else {
@@ -261,70 +281,176 @@ async fn handle_client<S>(
                     if let Some(id_str) = cmd.args.first() {
                         match id_str.parse::<u32>() {
                             Ok(id) => {
-                                let (outcome, pid_opt, respuesta) = {
+                                let (outcome, pid_opt, job_req_id, respuesta) = {
                                     let mut sched = lock(&scheduler);
+                                    let orig_req = sched.get_job_request_id(id);
                                     let (outcome, pid) = sched.try_cancel(id);
                                     if outcome == CancelOutcome::Canceled {
                                         persistir(&sched);
                                     }
-                                    (outcome, pid, mensaje_cancelacion(id, outcome))
+                                    (outcome, pid, orig_req, mensaje_cancelacion(id, outcome))
                                 };
 
-                                if outcome == CancelOutcome::Canceled {
-                                    if let Some(pid) = pid_opt {
-                                        tokio::spawn(async move {
-                                            Executor::kill_process_group(pid, grace_ms).await;
-                                        });
+                                match outcome {
+                                    CancelOutcome::Canceled => {
+                                        event_logger.info(
+                                            "job_canceled",
+                                            Some(&req_id),
+                                            Some(id),
+                                            &format!("Cancelación solicitada para trabajo #{}", id),
+                                        );
+                                        if let Some(pid) = pid_opt {
+                                            let logger_kill = event_logger.clone();
+                                            let orig_req_kill = job_req_id.clone();
+                                            tokio::spawn(async move {
+                                                let escalated =
+                                                    Executor::kill_process_group(pid, grace_ms)
+                                                        .await;
+                                                if escalated {
+                                                    logger_kill.warn(
+                                                        "job_escalation_sigkill",
+                                                        orig_req_kill.as_deref(),
+                                                        Some(id),
+                                                        &format!(
+                                                            "Trabajo #{} escalado a SIGKILL tras vencer grace_ms",
+                                                            id
+                                                        ),
+                                                    );
+                                                }
+                                            });
+                                        }
+                                        info!("Job #{} cancelado", id);
+                                        despachar(
+                                            Arc::clone(&scheduler),
+                                            event_logger.clone(),
+                                            max_current,
+                                            max_output_bytes,
+                                            max_completed_jobs,
+                                        );
                                     }
-                                    info!("Job #{} cancelado", id);
-                                    despachar(
-                                        Arc::clone(&scheduler),
-                                        max_current,
-                                        max_output_bytes,
-                                        max_completed_jobs,
-                                    );
+                                    CancelOutcome::AlreadyCanceled => {
+                                        warn!(
+                                            "Cancelación rechazada: Job #{} ya estaba cancelado",
+                                            id
+                                        );
+                                        event_logger.warn(
+                                            "request_rejected",
+                                            Some(&req_id),
+                                            Some(id),
+                                            &format!(
+                                                "Cancelación rechazada para trabajo #{}: ya estaba cancelado (AlreadyCanceled)",
+                                                id
+                                            ),
+                                        );
+                                    }
+                                    CancelOutcome::AlreadyFinished(estado) => {
+                                        warn!(
+                                            "Cancelación rechazada: Job #{} ya terminó ({:?})",
+                                            id, estado
+                                        );
+                                        event_logger.warn(
+                                            "request_rejected",
+                                            Some(&req_id),
+                                            Some(id),
+                                            &format!(
+                                                "Cancelación rechazada para trabajo #{}: ya terminó en estado {:?} (AlreadyFinished)",
+                                                id, estado
+                                            ),
+                                        );
+                                    }
+                                    CancelOutcome::NotFound => {
+                                        warn!(
+                                            "Cancelación rechazada: Job #{} no encontrado",
+                                            id
+                                        );
+                                        event_logger.warn(
+                                            "request_rejected",
+                                            Some(&req_id),
+                                            Some(id),
+                                            &format!(
+                                                "Cancelación rechazada para trabajo #{}: no encontrado (NotFound)",
+                                                id
+                                            ),
+                                        );
+                                    }
                                 }
+
                                 respuesta
                             }
                             Err(_) => {
+                                event_logger.warn(
+                                    "request_rejected",
+                                    Some(&req_id),
+                                    None,
+                                    "Cancelación rechazada: ID inválido (no es entero positivo)",
+                                );
                                 "Error: El ID debe ser un número entero positivo\n".to_string()
                             }
                         }
                     } else {
+                        event_logger.warn(
+                            "request_rejected",
+                            Some(&req_id),
+                            None,
+                            "Cancelación rechazada: falta argumento <id>",
+                        );
                         "Uso: cancel <id>\n".to_string()
                     }
                 }
                 _ => {
                     let resultado = {
                         let mut sched = lock(&scheduler);
-
                         match sched.add_job(cmd.program.clone(), cmd.args.clone()) {
                             Ok(job) => {
                                 let job_id = job.get_id();
                                 let full_command = job.get_command_line();
+                                sched.set_job_request_id(job_id, req_id.clone());
                                 persistir(&sched);
                                 Ok((job_id, full_command))
                             }
                             Err(error) => Err(error),
                         }
                     };
-
                     match resultado {
                         Ok((job_id, _full_command)) => {
+                            event_logger.info(
+                                "job_queued",
+                                Some(&req_id),
+                                Some(job_id),
+                                &format!(
+                                    "Trabajo #{} encolado (programa: {})",
+                                    job_id, cmd.program
+                                ),
+                            );
                             despachar(
                                 Arc::clone(&scheduler),
+                                event_logger.clone(),
                                 max_current,
                                 max_output_bytes,
                                 max_completed_jobs,
                             );
                             format!("Job #{} encolado correctamente\n", job_id)
                         }
-                        Err(error) => format!("{}\n", error),
+                        Err(error) => {
+                            event_logger.warn(
+                                "job_rejected",
+                                Some(&req_id),
+                                None,
+                                "Trabajo rechazado: cola en capacidad máxima",
+                            );
+                            format!("{}\n", error)
+                        }
                     }
                 }
             },
             Err(err_msg) => {
                 warn!("Solicitud rechazada: {}", err_msg);
+                event_logger.warn(
+                    "request_rejected",
+                    Some(&req_id),
+                    None,
+                    &format!("Error de sintaxis: {}", err_msg),
+                );
                 format!("Error de sintaxis: {}\n", err_msg)
             }
         };
@@ -343,6 +469,7 @@ async fn try_spawn_client<S>(
     semaphore: &Arc<Semaphore>,
     max_concurrent_clients: usize,
     scheduler: SharedScheduler,
+    event_logger: EventLogger,
     service_started_at: Instant,
     grace_ms: u64,
     max_current: usize,
@@ -381,6 +508,7 @@ async fn try_spawn_client<S>(
     tokio::spawn(handle_client(
         stream,
         scheduler,
+        event_logger,
         service_started_at,
         grace_ms,
         max_current,
@@ -394,19 +522,23 @@ async fn try_spawn_client<S>(
     ));
 }
 
+#[allow(clippy::too_many_arguments)]
 fn lanzar_job(
     scheduler: SharedScheduler,
+    event_logger: EventLogger,
     job_id: u32,
+    job_request_id: Option<String>,
     full_command: String,
     max_current: usize,
     max_output_bytes: usize,
     max_completed_jobs: usize,
 ) {
     tokio::spawn(async move {
+        let orig_req = job_request_id.as_deref();
+
         // Verificar que el Job siga en estado Running antes de ejecutarlo
         {
             let sched = lock(&scheduler);
-
             if !matches!(
                 sched.get_job(job_id).map(|job| job.get_state()),
                 Some(JobState::Running)
@@ -415,30 +547,43 @@ fn lanzar_job(
                     "Job #{} ya no está en ejecución (¿cancelado?); no se ejecuta",
                     job_id
                 );
+                event_logger.info(
+                    "job_canceled_completed",
+                    orig_req,
+                    Some(job_id),
+                    &format!(
+                        "Ciclo cerrado: trabajo #{} cancelado antes de iniciar ejecución",
+                        job_id
+                    ),
+                );
                 return;
             }
         }
 
         // Ejecutar y obtener pid
         info!("Job #{} ejecutando: {}", job_id, full_command);
+        event_logger.info(
+            "job_started",
+            orig_req,
+            Some(job_id),
+            &format!("Iniciando ejecución de trabajo #{}", job_id),
+        );
 
         // 1. Lanzamos el proceso inmediatamente para obtener el PID
         let (child, pid_opt) = match Executor::spawn_cmd(&full_command) {
             Ok(res) => res,
             Err(e) => {
+                event_logger.error(
+                    "job_error",
+                    orig_req,
+                    Some(job_id),
+                    &format!("Error al iniciar proceso del trabajo #{}: {}", job_id, e),
+                );
                 let mut sched = lock(&scheduler);
                 sched.complete_job(job_id, 1, "".into(), e, false, max_completed_jobs);
                 return;
             }
         };
-
-        // 2. REGISTRAMOS EL PID EN EL SCHEDULER AL INSTANTE (Antes de esperar)
-        /* if let Some(pid) = pid_opt {
-            let mut sched = lock(&scheduler);
-            sched.set_job_pid(job_id, pid);
-        }
-        */
-        //Comente esta parte porque me estaba dando problemas con huerfanos, es remplazada por el siguiente bloque de codigo
 
         // Verificamos que sigue el job activo en la cola y registramos PID
         let sigue_activo = {
@@ -459,14 +604,46 @@ fn lanzar_job(
                 job_id
             );
             if let Some(pid) = pid_opt {
-                Executor::kill_process_group(pid, 100).await;
+                let escalated = Executor::kill_process_group(pid, 100).await;
+                if escalated {
+                    event_logger.warn(
+                        "job_escalation_sigkill",
+                        orig_req,
+                        Some(job_id),
+                        &format!(
+                            "Trabajo #{} escalado a SIGKILL durante cancelación en spawn",
+                            job_id
+                        ),
+                    );
+                }
             }
             let _ = Executor::wait_child(child, max_output_bytes).await;
+            event_logger.info(
+                "job_canceled_completed",
+                orig_req,
+                Some(job_id),
+                &format!(
+                    "Ciclo cerrado: trabajo #{} terminado tras cancelación durante spawn",
+                    job_id
+                ),
+            );
             return;
         }
 
         // Esperamos a que el proceso termine de forma asíncrona
         let exec_result = Executor::wait_child(child, max_output_bytes).await;
+
+        if exec_result.output_truncated {
+            event_logger.warn(
+                "job_output_truncated",
+                orig_req,
+                Some(job_id),
+                &format!(
+                    "Salida del trabajo #{} truncada al alcanzar el límite máximo",
+                    job_id
+                ),
+            );
+        }
 
         // Marcar como completado y guardar.
         {
@@ -475,11 +652,19 @@ fn lanzar_job(
                 .history_jobs()
                 .iter()
                 .any(|j| j.get_id() == job_id && matches!(j.get_state(), JobState::Canceled));
-
             if ya_cancelado {
                 info!(
-                    "Job #{} ya estaba cancelado; se ignora salida de wait_child",
+                    "Job #{} ya estaba cancelado; cerrando ciclo tras wait_child",
                     job_id
+                );
+                event_logger.info(
+                    "job_canceled_completed",
+                    orig_req,
+                    Some(job_id),
+                    &format!(
+                        "Ciclo cerrado: trabajo #{} finalizado tras cancelación (exit_code={})",
+                        job_id, exec_result.exit_code
+                    ),
                 );
             } else if sched.complete_job(
                 job_id,
@@ -489,18 +674,51 @@ fn lanzar_job(
                 exec_result.output_truncated,
                 max_completed_jobs,
             ) {
+                persistir(&sched);
                 info!(
                     "Job #{} terminó con código {}",
                     job_id, exec_result.exit_code
                 );
-                persistir(&sched);
+                if exec_result.exit_code == 0 {
+                    event_logger.info(
+                        "job_finished",
+                        orig_req,
+                        Some(job_id),
+                        &format!(
+                            "Trabajo #{} finalizado con exit_code={}",
+                            job_id, exec_result.exit_code
+                        ),
+                    );
+                } else if exec_result.exit_code > 128 {
+                    event_logger.error(
+                        "job_error",
+                        orig_req,
+                        Some(job_id),
+                        &format!(
+                            "Trabajo #{} terminado por señal (exit_code={})",
+                            job_id, exec_result.exit_code
+                        ),
+                    );
+                } else {
+                    event_logger.warn(
+                        "job_error",
+                        orig_req,
+                        Some(job_id),
+                        &format!(
+                            "Trabajo #{} finalizado con error (exit_code={})",
+                            job_id, exec_result.exit_code
+                        ),
+                    );
+                }
             } else {
                 info!("Job #{} ya no estaba en cola activa al finalizar.", job_id);
             }
         }
+
         // Despachar el siguiente trabajo si hay capacidad
         despachar(
             Arc::clone(&scheduler),
+            event_logger,
             max_current,
             max_output_bytes,
             max_completed_jobs,
@@ -529,6 +747,7 @@ fn mensaje_cancelacion(id: u32, outcome: CancelOutcome) -> String {
 
 fn despachar(
     scheduler: SharedScheduler,
+    event_logger: EventLogger,
     max_current: usize,
     max_output_bytes: usize,
     max_completed_jobs: usize,
@@ -536,18 +755,19 @@ fn despachar(
     loop {
         let siguiente = {
             let mut sched = lock(&scheduler);
-            let siguiente = sched.start_next_job(max_current);
-
+            let siguiente = sched.start_next_job_with_req(max_current);
             if siguiente.is_some() {
                 persistir(&sched);
             }
             siguiente
         };
         match siguiente {
-            Some((job_id, full_command)) => {
+            Some((job_id, full_command, job_request_id)) => {
                 lanzar_job(
                     Arc::clone(&scheduler),
+                    event_logger.clone(),
                     job_id,
+                    job_request_id,
                     full_command,
                     max_current,
                     max_output_bytes,
@@ -574,14 +794,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     info!(
-        socket_path    = %cfg.socket_path,
-        tcp_enabled    = %cfg.tcp_enabled,
-        tcp_host       = %cfg.tcp_host,
-        tcp_port       = %cfg.tcp_port,
-        queue_cap      = %cfg.queue_cap,
-        max_current    = %cfg.max_current,
-        grace_ms       = %cfg.grace_ms,
-        data_dir       = %cfg.data_dir,
+        socket_path = %cfg.socket_path,
+        tcp_enabled = %cfg.tcp_enabled,
+        tcp_host = %cfg.tcp_host,
+        tcp_port = %cfg.tcp_port,
+        queue_cap = %cfg.queue_cap,
+        max_current = %cfg.max_current,
+        grace_ms = %cfg.grace_ms,
+        data_dir = %cfg.data_dir,
         "Configuración cargada"
     );
 
@@ -591,6 +811,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Err(e) = fs::create_dir_all(&cfg.data_dir) {
         error!("Error al crear directorio de datos {}: {}", cfg.data_dir, e);
     }
+
+    // Inicializar bitácora estructurada de eventos (A2-12)
+    let event_logger = EventLogger::new(&cfg.data_dir).unwrap_or_else(|err| {
+        eprintln!("Error al inicializar bitácora de eventos: {}", err);
+        std::process::exit(1);
+    });
+    event_logger.info("service_started", None, None, "Demonio speedyG iniciado");
 
     // Eliminar el socket si quedó de una ejecución previa
     if fs::metadata(&socket_path).is_ok() {
@@ -613,7 +840,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Scheduler compartido entre las conexiones. Se carga de SQLite/JSON.
     let mut sched = cargar_scheduler();
     sched.set_queue_cap(cfg.queue_cap);
-
     let scheduler: SharedScheduler = Arc::new(Mutex::new(sched));
 
     // Recuperación tras reinicio: Running -> Interrupted; Queued, permanece en cola.
@@ -622,10 +848,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         sched.recuperar_tras_reinicio();
         persistir(&sched);
     }
-
     // despachar los trabajos recuperados respetando el limite de concurrencia
     despachar(
         Arc::clone(&scheduler),
+        event_logger.clone(),
         cfg.max_current,
         cfg.max_output_bytes,
         cfg.max_completed_jobs,
@@ -652,7 +878,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 shutting_down.store(true, Ordering::SeqCst);
                 break;
             }
-
             tcp_res = async {
                 match tcp_listener.as_ref() {
                     Some(tcp) => tcp.accept().await,
@@ -666,13 +891,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         continue;
                     }
                 };
-
                 if !peer_allowed(&peer_addr, &cfg.tcp_allowlist) {
                     warn!("Conexión TCP rechazada por allow-list desde {}", peer_addr);
                     drop(stream);
                     continue;
                 }
-
                 if shutting_down.load(Ordering::SeqCst) {
                     let mut stream = stream;
                     let _ = stream
@@ -688,6 +911,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     &client_semaphore,
                     cfg.max_concurrent_clients,
                     Arc::clone(&scheduler),
+                    event_logger.clone(),
                     service_started_at,
                     cfg.grace_ms,
                     cfg.max_current,
@@ -713,7 +937,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 // Si estamos en proceso de apagado, rechazamos nuevas solicitudes
                 if shutting_down.load(Ordering::SeqCst) {
                     let mut stream = stream;
-                    let _ = stream.write_all(b"Error: El demonio se esta apagando, no se aceptan nuevos comandos.\n").await;
+                    let _ = stream
+                        .write_all(b"Error: El demonio se esta apagando, no se aceptan nuevos comandos.\n")
+                        .await;
                     let _ = stream.shutdown().await;
                     continue;
                 }
@@ -724,6 +950,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     &client_semaphore,
                     cfg.max_concurrent_clients,
                     Arc::clone(&scheduler),
+                    event_logger.clone(),
                     service_started_at,
                     cfg.grace_ms,
                     cfg.max_current,
@@ -742,7 +969,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // --- FASE DE APAGADO LIMPIO (Graceful Shutdown) ---
     info!("Ejecutando rutina de limpieza de cierre...");
 
-    let running_targets: Vec<(u32, Option<u32>)> = {
+    let running_targets: Vec<(u32, Option<u32>, Option<String>)> = {
         let mut sched = lock(&scheduler);
         let running_ids: Vec<u32> = sched
             .pending_jobs()
@@ -750,16 +977,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .filter(|j| matches!(j.get_state(), JobState::Running))
             .map(|j| j.get_id())
             .collect();
-
         let mut targets = Vec::new();
         for id in running_ids {
             info!(
                 "Terminando job activo #{} debido al cierre del demonio...",
                 id
             );
+            let orig_req = sched.get_job_request_id(id);
             let (outcome, pid_opt) = sched.try_cancel(id);
             if outcome == CancelOutcome::Canceled {
-                targets.push((id, pid_opt));
+                targets.push((id, pid_opt, orig_req));
             }
         }
         persistir(&sched);
@@ -767,15 +994,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let mut kill_handles = Vec::new();
-    for (id, pid_opt) in running_targets {
+    for (id, pid_opt, orig_req) in running_targets {
         if let Some(pid) = pid_opt {
             let g_ms = cfg.grace_ms;
+            let logger_kill = event_logger.clone();
             kill_handles.push(tokio::spawn(async move {
                 info!(
                     "Enviando señal de terminación a grupo de job #{} (PID {})",
                     id, pid
                 );
-                Executor::kill_process_group(pid, g_ms).await;
+                let escalated = Executor::kill_process_group(pid, g_ms).await;
+                if escalated {
+                    logger_kill.warn(
+                        "job_escalation_sigkill",
+                        orig_req.as_deref(),
+                        Some(id),
+                        &format!(
+                            "Trabajo #{} escalado a SIGKILL durante apagado del demonio",
+                            id
+                        ),
+                    );
+                }
             }));
         }
     }
@@ -799,6 +1038,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
+    event_logger.info(
+        "service_stopped",
+        None,
+        None,
+        "Demonio speedyG detenido limpiamente",
+    );
     info!("Demonio speedyG detenido de forma limpia.");
     Ok(())
 }
