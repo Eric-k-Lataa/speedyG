@@ -230,7 +230,7 @@ async fn handle_client<S>(
                     )
                 }
                 "help" => {
-                    "Comandos disponibles: health, help, status [id], cancel <id>, list, echo, sleep, ls\n"
+                    "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
                         .to_string()
                 }
                 "status" => {
