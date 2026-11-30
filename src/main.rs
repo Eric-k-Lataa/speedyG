@@ -229,10 +229,8 @@ async fn handle_client<S>(
                         sched.get_queue_cap()
                     )
                 }
-                "help" => {
-                    "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
-                        .to_string()
-                }
+                "help" => "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
+                    .to_string(),
                 "status" => {
                     let sched = lock(&scheduler);
                     if let Some(id_str) = cmd.args.first() {
@@ -359,10 +357,7 @@ async fn handle_client<S>(
                                         );
                                     }
                                     CancelOutcome::NotFound => {
-                                        warn!(
-                                            "Cancelación rechazada: Job #{} no encontrado",
-                                            id
-                                        );
+                                        warn!("Cancelación rechazada: Job #{} no encontrado", id);
                                         event_logger.warn(
                                             "request_rejected",
                                             Some(&req_id),
