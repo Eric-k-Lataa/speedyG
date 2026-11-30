@@ -14,6 +14,8 @@ use std::time::Instant;
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncWrite, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, UnixListener};
 use tokio::signal::unix::{signal, SignalKind};
+use tokio::sync::Semaphore;
+use tokio::time::{timeout, Duration};
 use tracing::{error, info, warn};
 
 type SharedScheduler = Arc<Mutex<Scheduler>>;
@@ -56,8 +58,10 @@ where
         if n == 0 {
             if raw.is_empty() {
                 return Ok(None);
+            } else {
+                warn!("Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto");
+                return Ok(None);
             }
-            break;
         }
         if raw.len() + chunk.len() > max_message_bytes {
             return Err("Error: el mensaje supera el tamanio maximo permitido.\n".to_string());
@@ -86,18 +90,38 @@ async fn handle_client<S>(
     max_message_bytes: usize,
     max_arguments: usize,
     max_argument_bytes: usize,
+    idle_timeout_secs: u64,
+    _permit: tokio::sync::OwnedSemaphorePermit,
 ) where
     S: AsyncRead + AsyncWrite + Unpin,
 {
     let mut reader = BufReader::new(stream);
+    let idle_duration = Duration::from_secs(idle_timeout_secs);
+
     loop {
-        let raw_msg = match read_message_line(&mut reader, max_message_bytes).await {
-            Ok(Some(msg)) => msg,
-            Ok(None) => return,
-            Err(err_msg) => {
+        let read_res = timeout(
+            idle_duration,
+            read_message_line(&mut reader, max_message_bytes),
+        )
+        .await;
+
+        let raw_msg = match read_res {
+            Ok(Ok(Some(msg))) => msg,
+            Ok(Ok(None)) => return,
+            Ok(Err(err_msg)) => {
                 warn!("Solicitud rechazada: {}", err_msg.trim());
                 event_logger.warn("request_rejected", None, None, err_msg.trim());
                 let _ = reader.get_mut().write_all(err_msg.as_bytes()).await;
+                let _ = reader.get_mut().shutdown().await;
+                return;
+            }
+            Err(_) => {
+                warn!(
+                    "Conexión cerrada por inactividad tras {}s",
+                    idle_timeout_secs
+                );
+                let msg = "Error: conexión cerrada por inactividad.\n";
+                let _ = reader.get_mut().write_all(msg.as_bytes()).await;
                 let _ = reader.get_mut().shutdown().await;
                 return;
             }
@@ -168,6 +192,24 @@ async fn handle_client<S>(
             }
         };
 
+        if payload.trim().is_empty() {
+            let msg = "Error: mensaje vacio. Envia un comando valido.\n";
+            if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
+                error!("Error al escribir en el socket: {}", e);
+                return;
+            }
+            continue;
+        }
+
+        if payload.chars().any(|c| c.is_control()) {
+            let msg = "Error: el mensaje contiene caracteres no permitidos.\n";
+            if let Err(e) = reader.get_mut().write_all(msg.as_bytes()).await {
+                error!("Error al escribir en el socket: {}", e);
+                return;
+            }
+            continue;
+        }
+
         let response = match parse_with_limits(payload.trim(), max_arguments, max_argument_bytes) {
             Ok(cmd) => match cmd.program.as_str() {
                 "health" => {
@@ -189,10 +231,8 @@ async fn handle_client<S>(
                         sched.get_queue_cap()
                     )
                 }
-                "help" => {
-                    "Comandos disponibles: health, help, status [id], cancel <id>, echo, sleep, ls\n"
-                        .to_string()
-                }
+                "help" => "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
+                    .to_string(),
                 "status" => {
                     let sched = lock(&scheduler);
                     if let Some(id_str) = cmd.args.first() {
@@ -332,10 +372,7 @@ async fn handle_client<S>(
                                         );
                                     }
                                     CancelOutcome::NotFound => {
-                                        warn!(
-                                            "Cancelación rechazada: Job #{} no encontrado",
-                                            id
-                                        );
+                                        warn!("Cancelación rechazada: Job #{} no encontrado", id);
                                         event_logger.warn(
                                             "request_rejected",
                                             Some(&req_id),
@@ -429,10 +466,73 @@ async fn handle_client<S>(
         };
 
         if let Err(e) = reader.get_mut().write_all(response.as_bytes()).await {
-            error!("Error al escribir en el socket: {}", e);
+            warn!(
+                "Cliente desconectado o error al enviar respuesta ({}); el estado ya aplicado en el scheduler se conserva",
+                e
+            );
             return;
         }
     }
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn try_spawn_client<S>(
+    stream: S,
+    peer_label: String,
+    semaphore: &Arc<Semaphore>,
+    max_concurrent_clients: usize,
+    scheduler: SharedScheduler,
+    event_logger: EventLogger,
+    service_started_at: Instant,
+    grace_ms: u64,
+    max_current: usize,
+    max_output_bytes: usize,
+    max_completed_jobs: usize,
+    max_message_bytes: usize,
+    max_arguments: usize,
+    max_argument_bytes: usize,
+    idle_timeout_secs: u64,
+) where
+    S: AsyncRead + AsyncWrite + Unpin + Send + 'static,
+{
+    let permit = match semaphore.clone().try_acquire_owned() {
+        Ok(permit) => permit,
+        Err(_) => {
+            warn!(
+                "Conexión rechazada ({}): límite de {} clientes simultáneos alcanzado",
+                peer_label, max_concurrent_clients
+            );
+            let mut reader = BufReader::new(stream);
+            let mut discard = Vec::new();
+            let _ = timeout(
+                Duration::from_millis(100),
+                reader.read_until(b'\n', &mut discard),
+            )
+            .await;
+
+            let msg = "Error: servidor saturado, límite de clientes simultáneos alcanzado.\n";
+            let _ = reader.get_mut().write_all(msg.as_bytes()).await;
+            let _ = reader.get_mut().flush().await;
+            let _ = reader.get_mut().shutdown().await;
+            return;
+        }
+    };
+
+    tokio::spawn(handle_client(
+        stream,
+        scheduler,
+        event_logger,
+        service_started_at,
+        grace_ms,
+        max_current,
+        max_output_bytes,
+        max_completed_jobs,
+        max_message_bytes,
+        max_arguments,
+        max_argument_bytes,
+        idle_timeout_secs,
+        permit,
+    ));
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -778,6 +878,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let shutting_down = Arc::new(AtomicBool::new(false));
 
     // Bucle principal selectivo entre aceptar conexiones o recibir señales de apagado
+    let client_semaphore = Arc::new(tokio::sync::Semaphore::new(cfg.max_concurrent_clients));
     loop {
         tokio::select! {
             _ = sigint.recv() => {
@@ -816,32 +917,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let _ = stream.shutdown().await;
                     continue;
                 }
-                let scheduler = Arc::clone(&scheduler);
-                let event_logger = event_logger.clone();
-                let grace_ms = cfg.grace_ms;
-                let max_current = cfg.max_current;
-                let max_output_bytes = cfg.max_output_bytes;
-                let max_completed_jobs = cfg.max_completed_jobs;
-                let max_message_bytes = cfg.max_message_bytes;
-                let max_arguments = cfg.max_arguments;
-                let max_argument_bytes = cfg.max_argument_bytes;
-                tokio::spawn(async move {
-                    handle_client(
-                        stream,
-                        scheduler,
-                        event_logger,
-                        service_started_at,
-                        grace_ms,
-                        max_current,
-                        max_output_bytes,
-                        max_completed_jobs,
-                        max_message_bytes,
-                        max_arguments,
-                        max_argument_bytes,
-                    )
-                    .await;
-                });
+
+                try_spawn_client(
+                    stream,
+                    peer_addr.to_string(),
+                    &client_semaphore,
+                    cfg.max_concurrent_clients,
+                    Arc::clone(&scheduler),
+                    event_logger.clone(),
+                    service_started_at,
+                    cfg.grace_ms,
+                    cfg.max_current,
+                    cfg.max_output_bytes,
+                    cfg.max_completed_jobs,
+                    cfg.max_message_bytes,
+                    cfg.max_arguments,
+                    cfg.max_argument_bytes,
+                    cfg.idle_timeout_secs,
+                )
+                .await;
             }
+
             accept_res = listener.accept() => {
                 let (stream, _) = match accept_res {
                     Ok(res) => res,
@@ -861,32 +957,24 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     continue;
                 }
 
-                let scheduler = Arc::clone(&scheduler);
-                let event_logger = event_logger.clone();
-                let grace_ms = cfg.grace_ms;
-                let max_current = cfg.max_current;
-                let max_output_bytes = cfg.max_output_bytes;
-                let max_completed_jobs = cfg.max_completed_jobs;
-                let max_message_bytes = cfg.max_message_bytes;
-                let max_arguments = cfg.max_arguments;
-                let max_argument_bytes = cfg.max_argument_bytes;
-
-                tokio::spawn(async move {
-                    handle_client(
-                        stream,
-                        scheduler,
-                        event_logger,
-                        service_started_at,
-                        grace_ms,
-                        max_current,
-                        max_output_bytes,
-                        max_completed_jobs,
-                        max_message_bytes,
-                        max_arguments,
-                        max_argument_bytes,
-                    )
-                    .await;
-                });
+                try_spawn_client(
+                    stream,
+                    "unix".to_string(),
+                    &client_semaphore,
+                    cfg.max_concurrent_clients,
+                    Arc::clone(&scheduler),
+                    event_logger.clone(),
+                    service_started_at,
+                    cfg.grace_ms,
+                    cfg.max_current,
+                    cfg.max_output_bytes,
+                    cfg.max_completed_jobs,
+                    cfg.max_message_bytes,
+                    cfg.max_arguments,
+                    cfg.max_argument_bytes,
+                    cfg.idle_timeout_secs,
+                )
+                .await;
             }
         }
     }

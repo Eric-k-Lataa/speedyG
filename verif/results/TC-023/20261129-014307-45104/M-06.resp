@@ -1,0 +1,1 @@
+Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): invalid type: floating point `1.0`, expected struct IncomingWireMessage at line 1 column 3

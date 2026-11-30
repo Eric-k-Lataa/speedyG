@@ -1,0 +1,32 @@
+[2m2026-11-29T05:45:30.688899Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-012-20261128-234530-41651-WNpTXo.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m7878 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-012-20261128-234530-41651-data-BZSWlE
+[2m2026-11-29T05:45:30.689120Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-012-20261128-234530-41651-WNpTXo.sock
+[2m2026-11-29T05:45:30.689190Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:7878
+[2m2026-11-29T05:45:30.689219Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-11-29T05:45:30.689240Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-11-29T05:45:33.361403Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: echo fragmentado
+[2m2026-11-29T05:45:33.363732Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 terminó con código 0
+[2m2026-11-29T05:45:38.780524Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: el mensaje supera el tamanio maximo permitido.
+[2m2026-11-29T05:45:38.868559Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: mensaje rechazado por formato UTF-8 invalido. Envia texto valido.
+[2m2026-11-29T05:45:38.953436Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: mensaje vacio
+[2m2026-11-29T05:45:39.007456Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: sleep 30
+[2m2026-11-29T05:45:39.539954Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): EOF while parsing a string at line 1 column 22
+[2m2026-11-29T05:45:39.540060Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T05:45:39.615779Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T05:45:39.615930Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ejecutando: echo fragmentado
+[2m2026-11-29T05:45:39.618174Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 terminó con código 0
+[2m2026-11-29T05:45:39.668100Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 ejecutando: echo final
+[2m2026-11-29T05:45:39.670262Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 terminó con código 0
+[2m2026-11-29T05:45:39.731123Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T05:45:39.796867Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión mayor de protocolo incompatible (2.0). Versiones soportadas: 1.x (actual 1.0)
+[2m2026-11-29T05:45:39.862613Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión menor de protocolo no soportada (1.99). Versiones soportadas: 1.0..1.0
+[2m2026-11-29T05:45:39.928672Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión incompatible 'abc': se esperaba formato <major>.<minor>
+[2m2026-11-29T05:45:39.991942Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): missing field `command` at line 1 column 17
+[2m2026-11-29T05:45:40.189678Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T05:45:42.242012Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 cancelado
+[2m2026-11-29T05:45:42.242193Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m41905 [3mpgid[0m[2m=[0m-41905 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-11-29T05:45:42.243019Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ya estaba cancelado; se ignora salida de wait_child
+[2m2026-11-29T05:45:42.259795Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-11-29T05:45:42.259879Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-11-29T05:45:42.269253Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m41905 [3mpgid[0m[2m=[0m-41905
+[2m2026-11-29T05:45:42.364334Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-012-20261128-234530-41651-WNpTXo.sock eliminado correctamente.
+[2m2026-11-29T05:45:42.364436Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

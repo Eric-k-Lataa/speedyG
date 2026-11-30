@@ -167,7 +167,7 @@ echo "════════════════════════�
 echo "[ESCENARIO A] Interrupción bajo carga de escritura" | tee -a "$LOG"
 echo "════════════════════════════════════════" | tee -a "$LOG"
 
-start_daemon --max-current 4 --queue-cap 30
+start_daemon --max-current 4 --queue-cap 30 --max-concurrent-clients 32
 require_daemon_config "max_current=4" "queue_cap=30"
 
 # MAX_ID_BEFORE_A: mayor ID conocido antes de empezar (para verificar no-reutilización).
@@ -227,7 +227,7 @@ for ITER in $(seq 1 $ITERATIONS); do
     integrity_check_json "A-iter${ITER}"
 
     # Reiniciar daemon
-    restart_daemon --max-current 4 --queue-cap 30
+    restart_daemon --max-current 4 --queue-cap 30 --max-concurrent-clients 32
     echo "iter=$ITER restart_secs=$RESTART_SECS" >> "$RUN_DIR/restart-times.txt"
     check "[A-iter${ITER}] Daemon reinicia y socket responde (${RESTART_SECS}s)" \
         "$([[ -n "$RESTART_SECS" ]] && echo 0 || echo 1)"
@@ -319,7 +319,7 @@ kill_daemon_sigkill 2>/dev/null || true
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 1 --queue-cap 10 \
+    --max-current 1 --queue-cap 10 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -380,7 +380,7 @@ kill_daemon_sigkill
 kill_orphans_by_marker "sleep 1003"
 
 # Reiniciar
-restart_daemon --max-current 1 --queue-cap 10
+restart_daemon --max-current 1 --queue-cap 10 --max-concurrent-clients 32
 RC_B_RESTART=$?
 check "[B] Daemon reinicia tras SIGKILL (socket responde en ${RESTART_SECS}s)" \
     "$([[ $RC_B_RESTART -eq 0 ]] && echo 0 || echo 1)"
@@ -446,7 +446,7 @@ kill_daemon_sigkill 2>/dev/null || true
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -534,7 +534,7 @@ fi
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -557,7 +557,7 @@ fi
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -574,7 +574,7 @@ printf '\xDE\xAD\xBE\xEF\x00\x00\x00\x00' > "$SPEEDYG_DB"
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -599,7 +599,7 @@ kill_daemon_sigkill
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 wait_socket "$SOCKET" "$DAEMON_WAIT_SECS"
@@ -625,7 +625,7 @@ printf 'NO ES JSON {{{ \x00\x01\x02' > "$SPEEDYG_JSON"
 "$DAEMON_BIN" \
     --socket   "$SOCKET" \
     --data-dir "$DATA_DIR" \
-    --max-current 4 --queue-cap 30 \
+    --max-current 4 --queue-cap 30 --max-concurrent-clients 32 \
     >> "$RUN_DIR/daemon.log" 2>&1 &
 DAEMON_PID=$!
 C4_RC=0

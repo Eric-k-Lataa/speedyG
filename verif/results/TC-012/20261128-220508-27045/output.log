@@ -1,0 +1,43 @@
+========================================
+TC-012  —  run 20261128-220508-27045
+========================================
+tc_id=TC-012
+run_id=20261128-220508-27045
+date=2026-11-28 22:05:08 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=debian
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=uriel
+commit=f7d0f0bb69433f1c75487230c03721fbfb5dbf3f
+socket=/tmp/speedyg-TC-012-20261128-220508-27045-L8HcZn.sock
+data_dir=/tmp/speedyg-TC-012-20261128-220508-27045-data-q1IvF2
+db=/tmp/speedyg-TC-012-20261128-220508-27045-data-q1IvF2/speedyg.db
+json=/tmp/speedyg-TC-012-20261128-220508-27045-data-q1IvF2/scheduler.json
+daemon_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyG
+client_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyg
+========================================
+
+[INFO] Iniciando daemon: /home/uriel/Escritorio/speedyG/target/debug/speedyG 
+[INFO] Socket: /tmp/speedyg-TC-012-20261128-220508-27045-L8HcZn.sock
+[INFO] PID del daemon: 27094
+[PASS] Daemon disponible (PID 27094).
+
+[A] Mensaje fragmentado
+[FAIL] [A0] Referencia: 'health' en un solo envío recibe OK
+[FAIL] [A1] 'health' enviado byte a byte recibe la misma respuesta OK
+[FAIL] [A2] 'health' en particiones aleatorias (semilla 1) recibe OK
+[FAIL] [A2] 'health' en particiones aleatorias (semilla 2) recibe OK
+[FAIL] [A2] 'health' en particiones aleatorias (semilla 3) recibe OK
+[FAIL] [A3] 'echo fragmentado' enviado byte a byte se acepta como un único trabajo
+
+[B] Solicitudes secuenciales en una conexión
+[FAIL] [B1] 3 solicitudes en una conexión reciben 3 respuestas, una por solicitud (recibidas: 0)
+[FAIL] [B2] Las mismas 3 solicitudes enviadas byte a byte reciben 3 respuestas (recibidas: 0)
+
+[C] Mensajes inválidos
+[PASS] [C1] Mensaje de 1048576 bytes identificado como error (RNF-14, longitud)
+
+[INFO] Deteniendo daemon PID 27094...

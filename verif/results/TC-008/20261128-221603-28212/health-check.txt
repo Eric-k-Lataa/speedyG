@@ -1,0 +1,6 @@
+status=active
+service_version=1.0.0-rc1
+uptime_seconds=5
+running=2
+queued=0
+queue_capacity=10
