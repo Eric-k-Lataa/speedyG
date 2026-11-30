@@ -281,10 +281,12 @@ async fn handle_client<S>(
                     let sched = lock(&scheduler);
                     match cmd.args.first().and_then(|s| s.parse::<u32>().ok()) {
                         Some(id) => match sched.get_job(id) {
-                            Some(job) => match job.format_output(cmd.args.get(1).map(|s| s.as_str())) {
-                                Ok(text) => text,
-                                Err(err_msg) => err_msg,
-                            },
+                            Some(job) => {
+                                match job.format_output(cmd.args.get(1).map(|s| s.as_str())) {
+                                    Ok(text) => text,
+                                    Err(err_msg) => err_msg,
+                                }
+                            }
                             None => format!("Error: Job #{} no encontrado\n", id),
                         },
                         None => "Error: ID de trabajo inválido\n".to_string(),
