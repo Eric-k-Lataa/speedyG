@@ -1,0 +1,6 @@
+muestras_status=205
+max_running_status=3
+max_procesos_fuera_de_ventana_de_cancelacion=3
+max_procesos_durante_cancelaciones=3
+max_current=3
+ventana_cancelacion=1795908696.987052752..1795908715.326271826

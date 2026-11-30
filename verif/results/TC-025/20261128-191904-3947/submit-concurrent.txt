@@ -1,0 +1,18 @@
+C1 transporte=unix ms=23 id=1 status_ok=1
+  respuesta: Job #1 encolado correctamente 
+  status:    Job #1: sleep 3025 [Running]   ├─ Recibido:  2026-11-29 01:19:05 UTC   ├─ Iniciado:  2026-11-29 01:19:05 UTC   └─ Finalizado: En curso / No finalizado 
+C2 transporte=unix ms=29 id=3 status_ok=1
+  respuesta: Job #3 encolado correctamente 
+  status:    Job #3: sleep 3025 [Running]   ├─ Recibido:  2026-11-29 01:19:05 UTC   ├─ Iniciado:  2026-11-29 01:19:05 UTC   └─ Finalizado: En curso / No finalizado 
+C3 transporte=unix ms=27 id=2 status_ok=1
+  respuesta: Job #2 encolado correctamente 
+  status:    Job #2: sleep 3025 [Running]   ├─ Recibido:  2026-11-29 01:19:05 UTC   ├─ Iniciado:  2026-11-29 01:19:05 UTC   └─ Finalizado: En curso / No finalizado 
+C4 transporte=tcp ms=96 id=none status_ok=0
+  respuesta:  
+  status:     
+C5 transporte=tcp ms=91 id=none status_ok=0
+  respuesta:  
+  status:     
+C6 transporte=tcp ms=96 id=none status_ok=0
+  respuesta:  
+  status:     

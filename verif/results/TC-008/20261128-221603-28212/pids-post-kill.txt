@@ -1,0 +1,4 @@
+daemon_alive=1
+pid_j1=28318 alive=1
+pid_j2=28341 alive=0
+pid_j3=28364 alive=1

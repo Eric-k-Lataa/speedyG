@@ -1,0 +1,20 @@
+[2m2026-11-30T01:00:50.614745Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-023-20261129-190050-7104-Mipy46.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m7878 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-023-20261129-190050-7104-data-c0Cy7E
+[2m2026-11-30T01:00:50.615061Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-023-20261129-190050-7104-Mipy46.sock
+[2m2026-11-30T01:00:50.615137Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:7878
+[2m2026-11-30T01:00:50.615175Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-11-30T01:00:50.615196Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-11-30T01:00:51.789439Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión mayor de protocolo incompatible (2.0). Versiones soportadas: 1.x (actual 1.0)
+[2m2026-11-30T01:00:51.886912Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión mayor de protocolo incompatible (0.9). Versiones soportadas: 1.x (actual 1.0)
+[2m2026-11-30T01:00:51.985904Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión menor de protocolo no soportada (1.1). Versiones soportadas: 1.0..1.0
+[2m2026-11-30T01:00:52.084782Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): missing field `version` at line 1 column 20
+[2m2026-11-30T01:00:52.176193Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-30T01:00:52.268393Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión incompatible 'abc': se esperaba formato <major>.<minor>
+[2m2026-11-30T01:00:52.362577Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión incompatible '1': se esperaba formato <major>.<minor>
+[2m2026-11-30T01:00:52.454203Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Versión mayor de protocolo incompatible (2.0). Versiones soportadas: 1.x (actual 1.0)
+[2m2026-11-30T01:00:52.552671Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-30T01:00:52.705751Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: echo recuperado
+[2m2026-11-30T01:00:52.710106Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 terminó con código 0
+[2m2026-11-30T01:00:52.881212Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-11-30T01:00:52.881272Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-11-30T01:00:52.984199Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-023-20261129-190050-7104-Mipy46.sock eliminado correctamente.
+[2m2026-11-30T01:00:52.984399Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

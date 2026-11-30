@@ -206,7 +206,13 @@ async fn send_and_receive<S>(
 where
     S: AsyncReadExt + AsyncWriteExt + Unpin,
 {
-    match timeout(io_timeout, stream.write_all(wire_message.as_bytes())).await {
+    match timeout(io_timeout, async {
+        stream.write_all(wire_message.as_bytes()).await?;
+        stream.flush().await?;
+        stream.shutdown().await
+    })
+    .await
+    {
         Ok(Ok(())) => {}
         Ok(Err(e)) => {
             return Err((
@@ -227,8 +233,6 @@ where
             ));
         }
     }
-
-    let _ = stream.shutdown().await;
 
     let mut response = String::new();
     match timeout(io_timeout, stream.read_to_string(&mut response)).await {

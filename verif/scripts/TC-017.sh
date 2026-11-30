@@ -30,7 +30,7 @@ CLIENT_TIMEOUT=10
 
 # ── Inicializar corrida ───────────────────────────────────────────────────────
 setup_run_env "TC-017"
-start_daemon --max-current "$MAX_CURRENT" --queue-cap "$QUEUE_CAP"
+start_daemon --max-current "$MAX_CURRENT" --queue-cap "$QUEUE_CAP" --max-concurrent-clients 32
 require_daemon_config "max_current=$MAX_CURRENT" "queue_cap=$QUEUE_CAP"
 
 STATUS_SAMPLES="$RUN_DIR/status-samples.log"
