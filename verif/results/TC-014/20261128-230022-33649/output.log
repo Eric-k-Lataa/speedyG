@@ -1,0 +1,49 @@
+========================================
+TC-014  —  run 20261128-230022-33649
+========================================
+tc_id=TC-014
+run_id=20261128-230022-33649
+date=2026-11-28 23:00:22 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=debian
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=uriel
+commit=f7d0f0bb69433f1c75487230c03721fbfb5dbf3f
+socket=/tmp/speedyg-TC-014-20261128-230022-33649-qbv3W2.sock
+data_dir=/tmp/speedyg-TC-014-20261128-230022-33649-data-bCXfG0
+db=/tmp/speedyg-TC-014-20261128-230022-33649-data-bCXfG0/speedyg.db
+json=/tmp/speedyg-TC-014-20261128-230022-33649-data-bCXfG0/scheduler.json
+daemon_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyG
+client_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyg
+========================================
+[PASS] [RNF-01] Sistema operativo es Linux (uname -s = Linux)
+[PASS] [RNF-03] La construcción no se ejecuta como root (id -u = 1000)
+[INFO] Hay cambios sin commit en /home/uriel/Escritorio/speedyG; el clon NO los incluye.
+[PASS] [RNF-02] Clon limpio creado (ref: HEAD)
+[INFO] Commit probado: f7d0f0bb69433f1c75487230c03721fbfb5dbf3f (v1.0.0-rc1-19-gf7d0f0b)
+[PASS] [RNF-02] rust-toolchain.toml versionado
+[PASS] [RNF-02] Cargo.lock versionado
+[PASS] [RNF-02] Sin target/ versionado
+[PASS] [RNF-02] Sin binarios ELF versionados
+[PASS] [RNF-20] 'make verify' definido en el Makefile del clon
+[PASS] [RNF-20] README documenta 'make verify'
+[INFO] make build (puede tardar varios minutos)...
+[PASS] [RNF-02] make build (cargo build --release --locked) termina con éxito
+[PASS] [RNF-19] Build sin advertencias (warnings: 0)
+[PASS] [RNF-02] target/release/speedyG existe y es ejecutable
+[PASS] [RNF-02] target/release/speedyg existe y es ejecutable
+[PASS] [RNF-02] Cargo.lock no cambió durante el build (reproducible con --locked)
+[PASS] [RNF-02] rustc del clon corresponde al toolchain fijado (1.98.1): rustc 1.98.1 (48a229cea 2026-09-01)
+[PASS] [RNF-02] Lista de dependencias registrada (cargo tree --locked)
+[PASS] [RNF-19] make fmt sin diferencias
+[PASS] [RNF-19] make clippy (-D warnings) sin advertencias
+[PASS] [RNF-20] make test termina con éxito
+[PASS] [RNF-02] Árbol limpio tras construir (artefactos cubiertos por .gitignore)
+
+========================================
+RESULTADO: PASS
+PASS: 20  FAIL: 0  BLOCKED: 0
+========================================

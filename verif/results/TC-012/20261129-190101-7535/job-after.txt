@@ -1,0 +1,4 @@
+Job #2: sleep 30 [Running]
+  ├─ Recibido:  2026-11-30 01:01:10 UTC
+  ├─ Iniciado:  2026-11-30 01:01:10 UTC
+  └─ Finalizado: En curso / No finalizado

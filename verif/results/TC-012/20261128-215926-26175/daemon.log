@@ -1,0 +1,35 @@
+[2m2026-11-29T03:59:27.148268Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-012-20261128-215926-26175-CXQQeP.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m7878 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-012-20261128-215926-26175-data-3fCEDQ
+[2m2026-11-29T03:59:27.148498Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-012-20261128-215926-26175-CXQQeP.sock
+[2m2026-11-29T03:59:27.148571Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:7878
+[2m2026-11-29T03:59:27.148601Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-11-29T03:59:27.148622Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-11-29T03:59:28.209923Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.350620Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.440616Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.549207Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.637581Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.870628Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.945030Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.945136Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:28.945182Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:31.076363Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:31.149346Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:31.222329Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:33.317298Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: el mensaje supera el tamanio maximo permitido.
+[2m2026-11-29T03:59:33.401733Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error: mensaje rechazado por formato UTF-8 invalido. Envia texto valido.
+[2m2026-11-29T03:59:33.483617Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: mensaje vacio
+[2m2026-11-29T03:59:33.542604Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: sleep 30
+[2m2026-11-29T03:59:34.074787Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:34.074901Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T03:59:34.147729Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada por protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[2m2026-11-29T03:59:34.147830Z[0m [31mERROR[0m [2mspeedyG[0m[2m:[0m Error al escribir en el socket: Broken pipe (os error 32)
+[2m2026-11-29T03:59:34.203452Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: echo final
+[2m2026-11-29T03:59:34.206477Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 terminó con código 0
+[2m2026-11-29T03:59:34.222824Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 cancelado
+[2m2026-11-29T03:59:34.222973Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m26417 [3mpgid[0m[2m=[0m-26417 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-11-29T03:59:34.223717Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ya estaba cancelado; se ignora salida de wait_child
+[2m2026-11-29T03:59:34.239154Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-11-29T03:59:34.239261Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-11-29T03:59:34.249895Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m26417 [3mpgid[0m[2m=[0m-26417
+[2m2026-11-29T03:59:34.343259Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-012-20261128-215926-26175-CXQQeP.sock eliminado correctamente.
+[2m2026-11-29T03:59:34.343345Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

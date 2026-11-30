@@ -1,0 +1,2 @@
+Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+Error: mensaje vacio. Envia un comando valido.

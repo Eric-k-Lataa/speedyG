@@ -1,0 +1,6 @@
+result=FAIL
+pass=13
+fail=8
+blocked=0
+date=2026-11-28 22:14:12 CST
+run_dir=/home/uriel/Escritorio/speedyG/verif/results/TC-012/20261128-221405-27720

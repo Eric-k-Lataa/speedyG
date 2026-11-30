@@ -10,16 +10,20 @@
 # El cliente 'speedyg' siempre adjunta la versión actual, por eso los mensajes
 # con versión incorrecta se envían con verif/scripts/lib/net_probe.py.
 #
-# Mensajes (formato v=<major>.<minor>|<comando>, terminados en \n):
-#   M-01 v=1.0|health          aceptado (versión actual)
-#   M-02 v=2.0|health          rechazado (mayor superior)
-#   M-03 v=0.9|health          rechazado (mayor anterior)
-#   M-04 v=1.1|health          rechazado (menor superior a la soportada)
-#   M-05 health                rechazado (sin encabezado)
-#   M-06 1.0|health            rechazado (sin prefijo v=)
-#   M-07 v=abc|health          rechazado (versión no numérica)
-#   M-08 v=1|health            rechazado (sin versión menor)
-#   M-09 v=2.0|sleep 5         rechazado, sin crear trabajo
+# Formato de mensaje: una línea terminada en \n con el sobre JSON
+#   {"version":"<major>.<minor>","command":"<comando>"}
+#
+# Mensajes:
+#   M-01 version 1.0, health         aceptado (versión actual)
+#   M-02 version 2.0, health         rechazado (mayor superior)
+#   M-03 version 0.9, health         rechazado (mayor anterior)
+#   M-04 version 1.1, health         rechazado (menor superior a la soportada)
+#   M-05 {"command":"health"}        rechazado (encabezado de versión ausente)
+#   M-06 health                      rechazado (texto plano, sin sobre JSON)
+#   M-07 version abc, health         rechazado (versión no numérica)
+#   M-08 version 1, health           rechazado (sin versión menor)
+#   M-09 version 2.0, sleep 5        rechazado, sin crear trabajo
+#   M-10 v=1.0|health                rechazado (formato anterior al sobre JSON)
 #
 # Requisitos evaluados:
 #   - RNF-32: el protocolo define compatibilidad de versión y rechaza mensajes
@@ -52,6 +56,10 @@ mkdir -p "$PAYLOADS"
 : > "$RUN_DIR/timings.txt"
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
+# wire <versión> <comando>: sobre JSON con versión arbitraria.
+# Solo para valores simples (sin comillas ni barras invertidas).
+wire() { printf '{"version":"%s","command":"%s"}' "$1" "$2"; }
+
 # probe <id> <mensaje>
 # Escribe el mensaje terminado en \n, lo envía por una conexión nueva y deja:
 #   $RUN_DIR/<id>.resp  respuesta literal
@@ -90,27 +98,42 @@ check "[BASE] El daemon inicia sin trabajos registrados" \
 echo "" | tee -a "$LOG"
 echo "[M-01] Versión actual" | tee -a "$LOG"
 
-probe M-01 'v=1.0|health'
-check "[M-01] v=1.0 (versión actual) es aceptado y responde health" \
+probe M-01 "$(wire 1.0 health)"
+check "[M-01] version 1.0 (versión actual) es aceptada y responde health" \
     "$(health_is_ok "$(cat "$PROBE_RESP")" && echo 0 || echo 1)"
 
-# ── M-02 a M-09: rechazos ────────────────────────────────────────────────────
+# ── M-02 a M-10: rechazos ────────────────────────────────────────────────────
 echo "" | tee -a "$LOG"
 echo "[RECHAZOS] Versiones incompatibles y encabezados inválidos" | tee -a "$LOG"
 
-IDS=(M-02 M-03 M-04 M-05 M-06 M-07 M-08 M-09)
-MSGS=('v=2.0|health' 'v=0.9|health' 'v=1.1|health' 'health' '1.0|health' 'v=abc|health' 'v=1|health' 'v=2.0|sleep 5')
-KINDS=(version version version missing prefix format format version)
-RECVS=('2.0' '0.9' '1.1' '' '' '' '' '2.0')
+IDS=(M-02 M-03 M-04 M-05 M-06 M-07 M-08 M-09 M-10)
+MSGS=(
+    "$(wire 2.0 health)"
+    "$(wire 0.9 health)"
+    "$(wire 1.1 health)"
+    '{"command":"health"}'
+    'health'
+    "$(wire abc health)"
+    "$(wire 1 health)"
+    "$(wire 2.0 'sleep 5')"
+    'v=1.0|health'
+)
+# version: debe citar versión recibida y soportadas
+# missing: encabezado de versión ausente
+# json   : mensaje que no es un sobre JSON válido
+# format : versión con formato inválido
+KINDS=(version version version missing json format format version json)
+RECVS=('2.0' '0.9' '1.1' '' '' '' '' '2.0' '')
 DESCS=(
     'versión mayor superior'
     'versión mayor anterior'
     'versión menor superior a la soportada'
-    'sin encabezado'
-    'sin prefijo v='
+    'encabezado de versión ausente'
+    'texto plano, sin sobre JSON'
     'versión no numérica'
     'sin versión menor'
     'versión incompatible con un comando que crearía un trabajo'
+    'formato anterior al sobre JSON'
 )
 
 for i in "${!IDS[@]}"; do
@@ -118,27 +141,27 @@ for i in "${!IDS[@]}"; do
 
     probe "$id" "$msg"
 
-    check "[$id] '$msg' ($desc) se rechaza con 'Error de protocolo:'" \
+    check "[$id] $desc se rechaza con 'Error de protocolo:'" \
         "$(is_protocol_rejection "$PROBE_RESP" && echo 0 || echo 1)"
 
     case "$kind" in
         version)
             check "[$id] El rechazo indica la versión recibida ($recv)" \
-                "$(grep -qF "$recv" "$PROBE_RESP" && echo 0 || echo 1)"
+                "$(grep -qF "($recv)" "$PROBE_RESP" && echo 0 || echo 1)"
             check "[$id] El rechazo indica las versiones soportadas" \
                 "$(grep -qE "$SUPPORTED_RE" "$PROBE_RESP" && echo 0 || echo 1)"
             ;;
         missing)
-            check "[$id] El rechazo indica que el encabezado falta o está mal formado" \
-                "$(grep -qiE 'ausente|mal formado' "$PROBE_RESP" && echo 0 || echo 1)"
+            check "[$id] El rechazo indica que falta el campo 'version'" \
+                "$(grep -qE 'missing field `version`' "$PROBE_RESP" && echo 0 || echo 1)"
             ;;
-        prefix)
-            check "[$id] El rechazo indica que falta el prefijo 'v='" \
-                "$(grep -qE "prefijo|v=" "$PROBE_RESP" && echo 0 || echo 1)"
+        json)
+            check "[$id] El rechazo indica el formato JSON esperado" \
+                "$(grep -qE 'JSON' "$PROBE_RESP" && echo 0 || echo 1)"
             ;;
         format)
             check "[$id] El rechazo indica el formato esperado <major>.<minor>" \
-                "$(grep -qE 'formato|<major>\.<minor>' "$PROBE_RESP" && echo 0 || echo 1)"
+                "$(grep -qE "formato <major>\.<minor>" "$PROBE_RESP" && echo 0 || echo 1)"
             ;;
     esac
 
@@ -168,12 +191,12 @@ check "[CONT] El daemon sigue en ejecución" \
 check "[CONT] 'health' responde tras los rechazos" \
     "$(health_is_ok "$HEALTH_AFTER" && echo 0 || echo 1)"
 
-probe REC 'v=1.0|echo recuperado'
+probe REC "$(wire 1.0 'echo recuperado')"
 {
-    echo "== v=1.0|echo recuperado =="
+    echo "== version 1.0, echo recuperado =="
     cat "$PROBE_RESP"
 } >> "$RUN_DIR/recovery.txt"
-check "[CONT] 'v=1.0|echo recuperado' es aceptado y recibe el primer ID (los rechazos no consumen ID)" \
+check "[CONT] 'echo recuperado' (version 1.0) es aceptado y recibe el primer ID (los rechazos no consumen ID)" \
     "$(grep -q 'Job #1 encolado correctamente' "$PROBE_RESP" && echo 0 || echo 1)"
 
 wait_job_state 1 "Succeeded" 10

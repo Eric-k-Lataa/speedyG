@@ -1,0 +1,83 @@
+========================================
+TC-023  —  run 20261129-014307-45104
+========================================
+tc_id=TC-023
+run_id=20261129-014307-45104
+date=2026-11-29 01:43:07 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=debian
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=uriel
+commit=3c0c1a8b97fd12b63746bef968c0f55d20872a8d
+socket=/tmp/speedyg-TC-023-20261129-014307-45104-cyEPvZ.sock
+data_dir=/tmp/speedyg-TC-023-20261129-014307-45104-data-Br1Gqv
+db=/tmp/speedyg-TC-023-20261129-014307-45104-data-Br1Gqv/speedyg.db
+json=/tmp/speedyg-TC-023-20261129-014307-45104-data-Br1Gqv/scheduler.json
+daemon_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyG
+client_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyg
+========================================
+
+[INFO] Iniciando daemon: /home/uriel/Escritorio/speedyG/target/debug/speedyG 
+[INFO] Socket: /tmp/speedyg-TC-023-20261129-014307-45104-cyEPvZ.sock
+[INFO] PID del daemon: 45153
+[PASS] Daemon disponible (PID 45153).
+
+[BASE] Estado inicial
+[PASS] [BASE] El daemon inicia sin trabajos registrados
+
+[M-01] Versión actual
+[FAIL] [M-01] v=1.0 (versión actual) es aceptado y responde health
+
+[RECHAZOS] Versiones incompatibles y encabezados inválidos
+[PASS] [M-02] 'v=2.0|health' (versión mayor superior) se rechaza con 'Error de protocolo:'
+[FAIL] [M-02] El rechazo indica la versión recibida (2.0)
+[FAIL] [M-02] El rechazo indica las versiones soportadas
+[PASS] [M-02] El rechazo llega en menos de 3s (medido: 0.058s)
+[PASS] [M-03] 'v=0.9|health' (versión mayor anterior) se rechaza con 'Error de protocolo:'
+[FAIL] [M-03] El rechazo indica la versión recibida (0.9)
+[FAIL] [M-03] El rechazo indica las versiones soportadas
+[PASS] [M-03] El rechazo llega en menos de 3s (medido: 0.057s)
+[PASS] [M-04] 'v=1.1|health' (versión menor superior a la soportada) se rechaza con 'Error de protocolo:'
+[FAIL] [M-04] El rechazo indica la versión recibida (1.1)
+[FAIL] [M-04] El rechazo indica las versiones soportadas
+[PASS] [M-04] El rechazo llega en menos de 3s (medido: 0.061s)
+[PASS] [M-05] 'health' (sin encabezado) se rechaza con 'Error de protocolo:'
+[PASS] [M-05] El rechazo indica que el encabezado falta o está mal formado
+[PASS] [M-05] El rechazo llega en menos de 3s (medido: 0.055s)
+[PASS] [M-06] '1.0|health' (sin prefijo v=) se rechaza con 'Error de protocolo:'
+[FAIL] [M-06] El rechazo indica que falta el prefijo 'v='
+[PASS] [M-06] El rechazo llega en menos de 3s (medido: 0.055s)
+[PASS] [M-07] 'v=abc|health' (versión no numérica) se rechaza con 'Error de protocolo:'
+[PASS] [M-07] El rechazo indica el formato esperado <major>.<minor>
+[PASS] [M-07] El rechazo llega en menos de 3s (medido: 0.058s)
+[PASS] [M-08] 'v=1|health' (sin versión menor) se rechaza con 'Error de protocolo:'
+[PASS] [M-08] El rechazo indica el formato esperado <major>.<minor>
+[PASS] [M-08] El rechazo llega en menos de 3s (medido: 0.055s)
+[PASS] [M-09] 'v=2.0|sleep 5' (versión incompatible con un comando que crearía un trabajo) se rechaza con 'Error de protocolo:'
+[FAIL] [M-09] El rechazo indica la versión recibida (2.0)
+[FAIL] [M-09] El rechazo indica las versiones soportadas
+[PASS] [M-09] El rechazo llega en menos de 3s (medido: 0.056s)
+
+[ESTADO] Los rechazos no crearon trabajos
+[PASS] [M-09] Tras los rechazos (incluido 'sleep 5') no existe ningún trabajo
+
+[CONTINUIDAD] El servicio sigue activo
+[PASS] [CONT] El daemon sigue en ejecución
+[PASS] [CONT] 'health' responde tras los rechazos
+[FAIL] [CONT] 'v=1.0|echo recuperado' es aceptado y recibe el primer ID (los rechazos no consumen ID)
+[FAIL] [CONT] Solo existe el trabajo 'echo recuperado' (trabajos distintos: 0)
+
+[LOG] Registro de los rechazos
+[PASS] [LOG] daemon.log registra los 8 rechazos de protocolo (registrados: 10)
+[PASS] Sin procesos zombi bajo daemon PID 45153.
+[PASS] Sin procesos hijos residuales bajo daemon PID 45153.
+
+========================================
+RESULTADO: FAIL
+PASS: 27  FAIL: 12  BLOCKED: 0
+========================================
+
+[INFO] Deteniendo daemon PID 45153...
