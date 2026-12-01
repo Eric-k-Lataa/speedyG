@@ -19,10 +19,29 @@ KNOWN_FAILS=(
     "TC-022|bug de persistencia, issue #147"
 )
 
+# Casos que requieren un recurso externo que el CI no tiene (formato "TC|motivo").
+# Si terminan en BLOCKED (código 3) se reportan como BLOCKED y no rompen el exit
+# code. Cualquier otro código distinto de 0 sigue siendo FAIL.
+EXTERNAL_DEPS=(
+    "TC-010|requiere un segundo equipo (TC010_REMOTE_SSH)"
+)
+
 PASS_TCS=()
 FAIL_TCS=()
 KNOWN_FAIL_TCS=()
 STALE_KNOWN_TCS=()
+BLOCKED_TCS=()
+
+external_dep_reason() {
+    local entry
+    for entry in "${EXTERNAL_DEPS[@]}"; do
+        if [[ "${entry%%|*}" == "$1" ]]; then
+            echo "${entry#*|}"
+            return 0
+        fi
+    done
+    return 1
+}
 
 known_fail_reason() {
     local entry
@@ -43,11 +62,17 @@ run_tc() {
     echo "  Ejecutando $tc"
     echo "════════════════════════════════════════"
 
-    if bash "$SCRIPTS_DIR/${tc}.sh"; then
+    local rc=0
+    bash "$SCRIPTS_DIR/${tc}.sh" || rc=$?
+
+    if [[ $rc -eq 0 ]]; then
         PASS_TCS+=("$tc")
         if known_fail_reason "$tc" >/dev/null; then
             STALE_KNOWN_TCS+=("$tc")
         fi
+    elif [[ $rc -eq 3 ]] && reason="$(external_dep_reason "$tc")"; then
+        echo "[BLOCKED] $tc: $reason"
+        BLOCKED_TCS+=("$tc")
     elif reason="$(known_fail_reason "$tc")"; then
         echo "[KNOWN-FAIL] $tc: $reason"
         KNOWN_FAIL_TCS+=("$tc")
@@ -85,6 +110,10 @@ echo "  RESUMEN FINAL"
 echo "════════════════════════════════════════"
 echo "PASS (${#PASS_TCS[@]}): ${PASS_TCS[*]:-ninguno}"
 echo "FAIL (${#FAIL_TCS[@]}): ${FAIL_TCS[*]:-ninguno}"
+echo "BLOCKED (${#BLOCKED_TCS[@]}): ${BLOCKED_TCS[*]:-ninguno}"
+for tc in "${BLOCKED_TCS[@]:-}"; do
+    [[ -n "$tc" ]] && echo "  - $tc: $(external_dep_reason "$tc")"
+done
 echo "KNOWN-FAIL (${#KNOWN_FAIL_TCS[@]}): ${KNOWN_FAIL_TCS[*]:-ninguno}"
 for tc in "${KNOWN_FAIL_TCS[@]:-}"; do
     [[ -n "$tc" ]] && echo "  - $tc: $(known_fail_reason "$tc")"
@@ -102,11 +131,14 @@ if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
         echo "|---|---|"
         for tc in "${PASS_TCS[@]:-}"; do echo "| $tc | ✅ PASS |"; done
         for tc in "${FAIL_TCS[@]:-}"; do echo "| $tc | ❌ FAIL |"; done
+        for tc in "${BLOCKED_TCS[@]:-}"; do
+            [[ -n "$tc" ]] && echo "| $tc | ⏸️ BLOCKED ($(external_dep_reason "$tc")) |"
+        done
         for tc in "${KNOWN_FAIL_TCS[@]:-}"; do
             [[ -n "$tc" ]] && echo "| $tc | ⚠️ KNOWN-FAIL ($(known_fail_reason "$tc")) |"
         done
         echo ""
-        echo "**PASS:** ${#PASS_TCS[@]}  **FAIL:** ${#FAIL_TCS[@]}  **KNOWN-FAIL:** ${#KNOWN_FAIL_TCS[@]}"
+        echo "**PASS:** ${#PASS_TCS[@]}  **FAIL:** ${#FAIL_TCS[@]}  **BLOCKED:** ${#BLOCKED_TCS[@]}  **KNOWN-FAIL:** ${#KNOWN_FAIL_TCS[@]}"
     } >> "$GITHUB_STEP_SUMMARY"
 fi
 

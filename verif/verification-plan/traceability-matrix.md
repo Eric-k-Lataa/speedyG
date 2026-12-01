@@ -21,7 +21,7 @@
 | RF-17 | Ayuda de uso y códigos de salida del cliente | Alta | Prueba/Inspección | TC-015 | salida de `help` + códigos | Pendiente | — |
 | RF-18 | Operación remota con protocolo documentado | Alta | Prueba/Demo | TC-010 | `health.txt`, `submit.txt`, `status-remote.txt`, `list.txt`, `cancel.txt`, `ops.txt` (run `20261130-235455-4726`, 2026-11-30) | PASS | N/A |
 | RF-19 | Misma semántica local y remota | Alta | Prueba/Demo | TC-010 | `transport-comparison.txt`, `status-local.txt` (run `20261130-235455-4726`, 2026-11-30) | PASS | N/A |
-| RF-20 | Solo LAN/VPN autorizada | Crítica | Prueba/Análisis | TC-011 | `acceso-denegado.txt`, `acceso-autorizado.txt`, `remoto-denegado.txt`, `remoto-autorizado.txt`, `denied-daemon.log` (run `20261201-010011-7812`, 2026-12-01) | PASS | OBS-01: el daemon no valida que las IPs de la allow-list sean privadas |
+| RF-20 | Solo LAN/VPN autorizada | Crítica | Prueba/Análisis | TC-011 | `acceso-denegado.txt`, `acceso-autorizado.txt`, `remoto-denegado.txt`, `remoto-autorizado.txt`, `denied-daemon.log` (run `20261201-010011-7812`, 2026-12-01) | PASS | N/A |
 | RF-21 | Protocolo delimitado, tolera lecturas/escrituras parciales | Alta | Prueba | TC-012 | resultado + log | Pendiente | — |
 | RF-22 | Desconexión de cliente sin afectar servicio ni trabajos | Alta | Prueba | TC-012, TC-019 | resultado + log | Pendiente | — |
 | RF-23 | Rechazar y registrar solicitudes que excedan límites | Crítica | Prueba | TC-016, TC-005 | rejection.txt + daemon.log; `events.jsonl` (`request_rejected`, run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
@@ -49,7 +49,7 @@
 | RNF-10 | Tras reiniciar, no reportar RUNNING un proceso no controlado | Alta | Prueba | TC-007 | resultado + log | PASS | N/A |
 | RNF-11 | Escritura de archivos persistentes sin estado parcial | Alta | Prueba | TC-007, TC-022 | resultado + log | BLOCKED | FALTA VERIFICAR TC-022 |
 | RNF-12 | No escuchar en interfaces públicas por defecto | Crítica | Prueba/Inspección | TC-011 | `bind-defecto.txt`, `config-rechazada.txt` (run `20261201-010011-7812`, 2026-12-01) | PASS | N/A |
-| RNF-13 | Acceso remoto limitado a localhost, subred privada o VPN | Crítica | Prueba | TC-011 | `bind-privado.txt`, `network.txt`, `acceso-denegado.txt` (run `20261201-010011-7812`, 2026-12-01) | PASS | OBS-01: el daemon acepta una IP pública en la allow-list; el alcance depende de lo que configure el operador |
+| RNF-13 | Acceso remoto limitado a localhost, subred privada o VPN | Crítica | Prueba | TC-011 | `bind-privado.txt`, `network.txt`, `acceso-denegado.txt` (run `20261201-010011-7812`, 2026-12-01) | PASS | OBS-01 (IP pública en allow-list) corregida en código; la corrida PASS conserva el comportamiento anterior |
 | RNF-14 | Validar longitud y formato de mensajes de red | Alta | Prueba | TC-012 | resultado + log | Pendiente | — |
 | RNF-15 | Registros sin secretos | Alta | Inspección | TC-005 (`events.jsonl`); revisión de `daemon.log` y código (propuesto) | grep + revisión documentada en TC-005 §9 (run `20261128-180939-46875`, 2026-11-28) | PASS (parcial) | `events.jsonl` revisado; faltan `daemon.log`, código y confirmación humana |
 | RNF-16 | Mínimo privilegio y modelo de amenazas básico | Alta | Inspección | documento de amenazas (propuesto) | documento | Pendiente | — |

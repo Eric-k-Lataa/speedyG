@@ -322,10 +322,10 @@ else
 
     seg_log > "$RUN_DIR/denied-daemon.log"
     {
-        echo "# registro del daemon"; grep 'allow-list' "$RUN_DIR/denied-daemon.log"
+        echo "# registro del daemon"; grep 'no autorizada' "$RUN_DIR/denied-daemon.log"
     } >> "$RUN_DIR/acceso-denegado.txt"
     check "[3f] daemon.log registra el rechazo por allow-list desde $TCP_HOST" \
-        "$(grep -q "rechazada por allow-list desde $TCP_HOST:" "$RUN_DIR/denied-daemon.log" && echo 0 || echo 1)"
+        "$(grep -q "rechazada desde IP no autorizada $TCP_HOST " "$RUN_DIR/denied-daemon.log" && echo 0 || echo 1)"
 
     client health > "$RUN_DIR/denied-health-unix.out" 2>&1
     check "[3g] El daemon sigue operativo para el acceso local por Unix socket tras los rechazos" \
@@ -364,7 +364,7 @@ else
 
     seg_log > "$RUN_DIR/allowed-daemon.log"
     check "[4e] No hubo rechazos por allow-list con el cliente autorizado" \
-        "$(grep -q 'rechazada por allow-list' "$RUN_DIR/allowed-daemon.log" && echo 1 || echo 0)"
+        "$(grep -q 'rechazada desde IP no autorizada' "$RUN_DIR/allowed-daemon.log" && echo 1 || echo 0)"
 fi
 
 # ══ 5. Cliente remoto real (opcional) ════════════════════════════════════════
@@ -417,7 +417,7 @@ remote_phase() {
     check "[5a] El cliente remoto ($CLIENT_IP) fuera de la allow-list es rechazado sin respuesta (código $rc_denied)" \
         "$([[ "$rc_denied" -eq 3 && ! -s "$RUN_DIR/remote-denied.out" ]] && echo 0 || echo 1)"
     check "[5b] daemon.log registra el rechazo por allow-list desde $CLIENT_IP" \
-        "$(seg_log | grep -q "rechazada por allow-list desde $CLIENT_IP:" && echo 0 || echo 1)"
+        "$(seg_log | grep -q "rechazada desde IP no autorizada $CLIENT_IP " && echo 0 || echo 1)"
 
     # 5c. Allow-list con la IP del cliente remoto: acceso.
     restart_daemon --tcp-enabled true --tcp-host "$TCP_HOST" --tcp-port "$TCP_PORT" --tcp-allowlist "$CLIENT_IP"
@@ -426,7 +426,7 @@ remote_phase() {
     check "[5c] El cliente remoto ($CLIENT_IP) dentro de la allow-list recibe 'health' status=active (código $RC)" \
         "$([[ "$RC" -eq 0 ]] && health_is_ok "$(cat "$OUT")" && echo 0 || echo 1)"
     check "[5d] Sin rechazos en daemon.log con el cliente remoto autorizado" \
-        "$(seg_log | grep -q 'rechazada por allow-list' && echo 1 || echo 0)"
+        "$(seg_log | grep -q 'rechazada desde IP no autorizada' && echo 1 || echo 0)"
 }
 
 if [[ -n "$REMOTE" ]]; then
