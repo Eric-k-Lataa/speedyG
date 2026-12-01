@@ -677,3 +677,11 @@ Los límites pueden modificarse mediante los argumentos de configuración o las 
 **Conexiones de clientes:**
 
 El demonio acepta conexiones mediante Unix Domain Socket y TCP. Se permite un máximo de 10 conexiones simultáneas. Las conexiones adicionales serán rechazadas.
+
+### 8.1. Control de acceso por origen y bloqueo temporal (TCP)
+
+Cuando el listener TCP acepta una conexión (`accept()`), `TcpAccessGuard` evalúa la dirección IP de origen **antes de leer cualquier byte del stream**:
+
+1. **Verificación de bloqueo activo:** Si la IP tiene una ventana `blocked_until` vigente (`now < blocked_until`), la conexión se cierra de inmediato (`drop(stream)`), se emite el evento `tcp_connection_blocked` y no se procesa ningún mensaje. Si la ventana ya expiró, se limpian `blocked_until` y el contador `rejected_count`.
+2. **Validación de red autorizada:** Si `allowed_networks` está vacía, solo se autorizan direcciones `loopback`. Si contiene entradas CIDR, la IP debe pertenecer al menos a una subred configurada.
+3. **Acumulación y bloqueo:** Si la IP no está autorizada, se incrementa su `rejected_count`, se emite `tcp_connection_rejected` (registrando IP, marca temporal y motivo sin leer el payload) y se cierra el socket. Al alcanzar `max_rejected_attempts` (por defecto `5`), se activa un bloqueo temporal por `block_duration_secs` (por defecto `60` segundos).
