@@ -66,7 +66,7 @@ fn guardar_y_cargar_conserva_todo() {
 fn cancelacion_se_refleja_en_persistencia() {
     let (db, json, dir) = rutas("cancel");
     let mut s = Scheduler::new();
-    s.add_job("sleep".into(), vec!["60".into()]);
+    s.add_job("sleep".into(), vec!["60".into()]).unwrap();
     guardar_en(&s, &db, &json).unwrap();
 
     assert!(s.cancel_job(1));

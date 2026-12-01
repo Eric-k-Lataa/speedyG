@@ -348,3 +348,40 @@ impl Job {
         }
     }
 }
+
+impl Job {
+    pub fn format_output(&self, channel: Option<&str>) -> Result<String, String> {
+        if matches!(self.state, JobState::Queued | JobState::Running)
+            && self.stdout.is_none()
+            && self.stderr.is_none()
+        {
+            return Err(format!(
+                "Error: El trabajo #{} aún no tiene salida disponible (estado: {})\n",
+                self.id,
+                self.state.to_db()
+            ));
+        }
+
+        let out_str = self.stdout.as_deref().unwrap_or("");
+        let err_str = self.stderr.as_deref().unwrap_or("");
+        let trunc_note = if self.output_truncated {
+            "\n[salida truncada por max_output_bytes]"
+        } else {
+            ""
+        };
+
+        match channel {
+            Some("stdout") => Ok(format!("{}{}\n", out_str, trunc_note)),
+            Some("stderr") => Ok(format!("{}{}\n", err_str, trunc_note)),
+            None => Ok(format!(
+                "job_id={}\nstate={}\noutput_truncated={}\n=== STDOUT ===\n{}\n=== STDERR ===\n{}\n",
+                self.id,
+                self.state.to_db(),
+                self.output_truncated,
+                out_str,
+                err_str
+            )),
+            Some(_) => Err("Error: Canal inválido; use 'stdout' o 'stderr'\n".to_string()),
+        }
+    }
+}
