@@ -1,5 +1,5 @@
 // src/logger.rs
-// Bitácora estructurada de eventos operativos y errores (A2-12: RF-14, RF-23, RNF-15, RNF-22).
+// Bitácora estructurada de eventos operativos y errores (A2-12 / A3-16: RF-14, RF-23, RNF-15, RNF-22).
 
 use chrono::Utc;
 use serde::Serialize;
@@ -25,8 +25,39 @@ struct EventRecord<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     request_id: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    client_ip: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     job_id: Option<u32>,
     message: &'a str,
+}
+
+/// Redacta valores sensibles o variables de entorno si aparecieran en un mensaje (RNF-15).
+pub fn sanitize_message(raw: &str) -> String {
+    let sensitive_prefixes = [
+        "SPEEDYG_",
+        "TOKEN=",
+        "SECRET=",
+        "PASSWORD=",
+        "PASSWD=",
+        "API_KEY=",
+        "AUTHORIZATION:",
+    ];
+
+    raw.split_whitespace()
+        .map(|token| {
+            let upper = token.to_ascii_uppercase();
+            if sensitive_prefixes.iter().any(|p| upper.starts_with(p)) {
+                if let Some((key, _)) = token.split_once('=') {
+                    format!("{}=[REDACTED]", key)
+                } else {
+                    "[REDACTED]".to_string()
+                }
+            } else {
+                token.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 #[derive(Clone)]
@@ -78,21 +109,24 @@ impl EventLogger {
     }
 
     /// Escribe una línea JSONL en la bitácora sin exponer secretos ni configuración sensible (RNF-15).
-    pub fn log(
+    pub fn log_with_origin(
         &self,
         level: LogLevel,
         event: &str,
         request_id: Option<&str>,
+        client_ip: Option<&str>,
         job_id: Option<u32>,
         message: &str,
     ) {
+        let clean_message = sanitize_message(message);
         let record = EventRecord {
             timestamp: Utc::now().to_rfc3339(),
             level,
             event,
             request_id,
+            client_ip,
             job_id,
-            message,
+            message: &clean_message,
         };
 
         let Ok(mut line) = serde_json::to_string(&record) else {
@@ -111,6 +145,17 @@ impl EventLogger {
         }
     }
 
+    pub fn log(
+        &self,
+        level: LogLevel,
+        event: &str,
+        request_id: Option<&str>,
+        job_id: Option<u32>,
+        message: &str,
+    ) {
+        self.log_with_origin(level, event, request_id, None, job_id, message);
+    }
+
     pub fn info(&self, event: &str, request_id: Option<&str>, job_id: Option<u32>, message: &str) {
         self.log(LogLevel::Info, event, request_id, job_id, message);
     }
@@ -121,5 +166,59 @@ impl EventLogger {
 
     pub fn error(&self, event: &str, request_id: Option<&str>, job_id: Option<u32>, message: &str) {
         self.log(LogLevel::Error, event, request_id, job_id, message);
+    }
+
+    pub fn info_with_origin(
+        &self,
+        event: &str,
+        request_id: Option<&str>,
+        client_ip: Option<&str>,
+        job_id: Option<u32>,
+        message: &str,
+    ) {
+        self.log_with_origin(
+            LogLevel::Info,
+            event,
+            request_id,
+            client_ip,
+            job_id,
+            message,
+        );
+    }
+
+    pub fn warn_with_origin(
+        &self,
+        event: &str,
+        request_id: Option<&str>,
+        client_ip: Option<&str>,
+        job_id: Option<u32>,
+        message: &str,
+    ) {
+        self.log_with_origin(
+            LogLevel::Warn,
+            event,
+            request_id,
+            client_ip,
+            job_id,
+            message,
+        );
+    }
+
+    pub fn error_with_origin(
+        &self,
+        event: &str,
+        request_id: Option<&str>,
+        client_ip: Option<&str>,
+        job_id: Option<u32>,
+        message: &str,
+    ) {
+        self.log_with_origin(
+            LogLevel::Error,
+            event,
+            request_id,
+            client_ip,
+            job_id,
+            message,
+        );
     }
 }

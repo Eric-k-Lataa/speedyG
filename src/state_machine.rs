@@ -57,6 +57,8 @@ pub struct Job {
     id: u32,
     #[serde(default)]
     request_id: Option<String>,
+    #[serde(default)]
+    client_ip: Option<String>,
     program: String,
     args: Vec<String>,
     state: JobState,
@@ -82,6 +84,7 @@ pub fn new_job(id: u32, program: String, args: Vec<String>, waiting: bool) -> Jo
     Job {
         id,
         request_id: None,
+        client_ip: None,
         program,
         args,
         state,
@@ -183,6 +186,14 @@ impl Job {
         self.request_id.as_deref()
     }
 
+    pub fn set_client_ip(&mut self, client_ip: Option<String>) {
+        self.client_ip = client_ip;
+    }
+
+    pub fn get_client_ip(&self) -> Option<&str> {
+        self.client_ip.as_deref()
+    }
+
     pub fn set_output(&mut self, stdout: String, stderr: String, output_truncated: bool) {
         self.stdout = Some(stdout);
         self.stderr = Some(stderr);
@@ -230,6 +241,7 @@ impl Job {
         Job {
             id,
             request_id: None,
+            client_ip: None,
             program,
             args,
             state,
