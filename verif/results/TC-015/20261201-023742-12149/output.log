@@ -1,0 +1,156 @@
+========================================
+TC-015  —  run 20261201-023742-12149
+========================================
+tc_id=TC-015
+run_id=20261201-023742-12149
+date=2026-12-01 02:37:42 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=Makena
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=erick
+commit=1c6efe958b1b35df6ff61a228b439f7f6b0cc67b
+socket=/tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock
+data_dir=/tmp/speedyg-TC-015-20261201-023742-12149-data-91BBOz
+db=/tmp/speedyg-TC-015-20261201-023742-12149-data-91BBOz/speedyg.db
+json=/tmp/speedyg-TC-015-20261201-023742-12149-data-91BBOz/scheduler.json
+daemon_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyG
+client_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyg
+========================================
+
+[A] Ayuda de uso
+[PASS] [A1] 'speedyg help' termina con código 0 sin necesitar el daemon (código: 0)
+[PASS] [A2] '--help' y '-h' terminan con código 0 (códigos: 0, 0)
+[PASS] [A3] 'help', '--help' y '-h' muestran el mismo texto
+[PASS] [A4] La ayuda sale por stdout y no escribe nada en stderr
+[PASS] [A5] La ayuda documenta la opción --host
+[PASS] [A5] La ayuda documenta la opción --port
+[PASS] [A5] La ayuda documenta la opción --socket
+[PASS] [A5] La ayuda documenta la opción --timeout-ms
+[PASS] [A6] La ayuda documenta la variable de entorno SPEEDYG_HOST
+[PASS] [A6] La ayuda documenta la variable de entorno SPEEDYG_PORT
+[PASS] [A6] La ayuda documenta la variable de entorno SPEEDYG_SOCKET
+[PASS] [A6] La ayuda documenta la variable de entorno SPEEDYG_TIMEOUT_MS
+[PASS] [A7] La ayuda describe el comando 'health'
+[PASS] [A7] La ayuda describe el comando 'status'
+[PASS] [A7] La ayuda describe el comando 'cancel'
+[PASS] [A7] La ayuda describe el comando 'list'
+[PASS] [A8] La ayuda documenta el código de salida 0
+[PASS] [A8] La ayuda documenta el código de salida 2
+[PASS] [A8] La ayuda documenta el código de salida 3
+[PASS] [A8] La ayuda documenta el código de salida 4
+[PASS] [A8] La ayuda documenta el código de salida 5
+
+[B] Código de salida 0
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --max-current 1 --queue-cap 1 --tcp-enabled true --tcp-host 127.0.0.1 --tcp-port 48037
+[INFO] Socket: /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock
+[INFO] PID del daemon: 12310
+[PASS] Daemon disponible (PID 12310).
+[PASS] [B1] 'health' por Unix socket termina con código 0 (código: 0)
+[PASS] [B1] La respuesta va por stdout (status=active) y stderr queda vacío
+[PASS] [B2] Enviar un trabajo termina con código 0 y devuelve su ID (código: 0, id: 1)
+[PASS] [B3] 'status <id>' de un trabajo existente termina con código 0 (código: 0)
+[PASS] [B4] Enviar un trabajo que luego falla ('false') sigue siendo código 0 (código: 0)
+[PASS] [B4] 'status' de un trabajo Failed también termina con código 0 (código: 0)
+[PASS] [B5] 'list' termina con código 0 (código: 0)
+[PASS] [B6] SPEEDYG_HOST/SPEEDYG_PORT seleccionan TCP: código 0 y status=active (código: 0)
+[PASS] [B7] --port prevalece sobre SPEEDYG_PORT (puerto de entorno sin servicio): código 0 (código: 0)
+[PASS] [B8] --host/--port por la línea de comandos: código 0 (código: 0)
+[PASS] [B9] 'echo --port 1' se envía como trabajo (la opción tras el comando no se interpreta): código 0, id 3
+
+[C] Código de salida 2
+[PASS] [C1] Sin comando: código 2 (obtenido 2)
+[PASS] [C1] Sin comando: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C2] --port no numérico: código 2 (obtenido 2)
+[PASS] [C2] --port no numérico: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C3] --port fuera de rango (70000): código 2 (obtenido 2)
+[PASS] [C3] --port fuera de rango (70000): stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C4] --port sin valor: código 2 (obtenido 2)
+[PASS] [C4] --port sin valor: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C5] --host sin valor: código 2 (obtenido 2)
+[PASS] [C5] --host sin valor: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C6] --timeout-ms no numérico: código 2 (obtenido 2)
+[PASS] [C6] --timeout-ms no numérico: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C7] --timeout-ms igual a 0: código 2 (obtenido 2)
+[PASS] [C7] --timeout-ms igual a 0: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C8] --socket sin valor: código 2 (obtenido 2)
+[PASS] [C8] --socket sin valor: stdout vacío y el error indica una acción sugerida (RNF-21)
+[PASS] [C9] SPEEDYG_PORT inválido: código 2 (obtenido 2) y el error nombra la variable
+[PASS] [C10] SPEEDYG_TIMEOUT_MS inválido: código 2 (obtenido 2) y el error nombra la variable
+[PASS] [C11] Los errores de uso no llegaron al daemon: sigue activo
+
+[D] Código de salida 3
+[PASS] [D1] Socket Unix inexistente: código 3 (obtenido 3)
+[PASS] [D1] Socket Unix inexistente: stdout vacío y el error indica causa y acción sugerida (RNF-21)
+[PASS] [D2] Puerto TCP sin servicio (32865): código 3 (obtenido 3)
+[PASS] [D2] Puerto TCP sin servicio (32865): stdout vacío y el error indica causa y acción sugerida (RNF-21)
+[PASS] [D3] Servidor que no responde: código 3 (obtenido 3)
+[PASS] [D3] El error menciona el timeout y la espera respetó --timeout-ms 600 (duración: 615 ms)
+[PASS] [D3] stdout vacío y el error nombra la operación (RNF-21)
+[PASS] [D4] SPEEDYG_TIMEOUT_MS=600 se respeta: código 3 en 615 ms (código: 3)
+[PASS] [D5] Servidor que cierra sin responder: código 3 (obtenido 3)
+[PASS] [D5] El error indica la causa y una acción sugerida (RNF-21)
+
+[E] Código de salida 4
+[PASS] [E1] 'status' de un ID inexistente: código 4 (obtenido 4)
+[PASS] [E1] 'status' de un ID inexistente: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E2] 'cancel' de un ID inexistente: código 4 (obtenido 4)
+[PASS] [E2] 'cancel' de un ID inexistente: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E2] El rechazo de 'cancel' sugiere una acción (RNF-21)
+[PASS] [E3] 'cancel' de un trabajo ya terminado: código 4 (obtenido 4)
+[PASS] [E3] 'cancel' de un trabajo ya terminado: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E3] El rechazo sugiere consultar el estado (RNF-21)
+[PASS] [E4] 'status' con un argumento inválido: código 4 (obtenido 4)
+[PASS] [E4] 'status' con un argumento inválido: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E5] 'cancel' sin ID: código 4 (obtenido 4)
+[PASS] [E5] 'cancel' sin ID: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E6] 'health' con argumentos: código 4 (obtenido 4)
+[PASS] [E6] 'health' con argumentos: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E7] Se aceptan 1 trabajo en ejecución (#4) y 1 en cola (#5)
+[PASS] [E8] Cola llena: código 4 (obtenido 4)
+[PASS] [E8] Cola llena: el rechazo sale por stderr, stdout vacío, y nombra la causa
+[PASS] [E8] El rechazo por cola llena nombra la operación (sleep), la capacidad y qué hacer (RNF-21)
+[PASS] [E9] El daemon sigue activo tras los rechazos
+
+[F] Código de salida 5
+[PASS] [F1] El daemon rechaza la versión mayor 2.0 con 'Error de protocolo: Versión mayor'
+[PASS] [F2] El daemon rechaza la versión menor 1.99 con 'Error de protocolo: Versión menor'
+[PASS] [F3] Rechazo por versión mayor: el cliente termina con código 5 (obtenido 5)
+[PASS] [F3] El rechazo sale por stderr y stdout queda vacío
+[PASS] [F3] El cliente envió su versión de protocolo vigente (1.0) en un mensaje JSON
+[PASS] [F4] Rechazo por versión menor: el cliente termina con código 5 (obtenido 5)
+[PASS] [F5] Error de protocolo que no es de versión (mensaje mal formado): código 4, no 5 (obtenido 4)
+[PASS] [F6] 'Error' en una línea posterior a la primera no cambia el código de salida (obtenido 0)
+
+[G] Guía de usuario
+[PASS] [G0] Existe la guía de usuario
+[PASS] [G1] La guía cubre el paso: cargo build
+[PASS] [G1] La guía cubre el paso: speedyG$
+[PASS] [G1] La guía cubre el paso: speedyg health
+[PASS] [G1] La guía cubre el paso: speedyg echo
+[PASS] [G1] La guía cubre el paso: speedyg status
+[PASS] [G1] La guía cubre el paso: speedyg list
+[PASS] [G1] La guía cubre el paso: speedyg cancel
+[PASS] [G1] La guía cubre el paso: speedyg help
+[PASS] [G2] La guía documenta el estado Queued
+[PASS] [G2] La guía documenta el estado Running
+[PASS] [G2] La guía documenta el estado Succeeded
+[PASS] [G2] La guía documenta el estado Failed
+[PASS] [G2] La guía documenta el estado Canceled
+[PASS] [G2] La guía documenta el estado Interrupted
+[PASS] [G3] La guía explica los mensajes de error y qué hacer (tabla de mensajes)
+[PASS] [G4] La guía documenta la conexión remota (tcp_host, tcp_port, tcp_allowlist)
+[PASS] [G5] La guía registra la prueba con una persona ajena y su resultado (RNF-23)
+[PASS] [G6] 'speedyg health': la primera línea es status=active y siguen service_version, uptime_seconds, running, queued, queue_capacity
+[PASS] [G7] 'speedyg echo hola' responde 'Job #N encolado correctamente'
+[PASS] [G8] 'speedyg status N' muestra 'Job #N: <comando> [<Estado>]' (con '(exit code: 0)' al terminar)
+
+========================================
+RESULTADO: PASS
+PASS: 110  FAIL: 0  BLOCKED: 0
+========================================
+
+[INFO] Deteniendo daemon PID 12310...

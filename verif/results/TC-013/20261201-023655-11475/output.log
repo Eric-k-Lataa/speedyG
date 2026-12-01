@@ -1,0 +1,82 @@
+========================================
+TC-013  —  run 20261201-023655-11475
+========================================
+tc_id=TC-013
+run_id=20261201-023655-11475
+date=2026-12-01 02:36:55 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=Makena
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=erick
+commit=1c6efe958b1b35df6ff61a228b439f7f6b0cc67b
+socket=/tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock
+data_dir=/tmp/speedyg-TC-013-20261201-023655-11475-data-jYSWIA
+db=/tmp/speedyg-TC-013-20261201-023655-11475-data-jYSWIA/speedyg.db
+json=/tmp/speedyg-TC-013-20261201-023655-11475-data-jYSWIA/scheduler.json
+daemon_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyG
+client_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyg
+========================================
+
+[A] Configuración inválida
+[PASS] [A1] SPEEDYG_QUEUE_CAP=0: el daemon no arranca (código de salida 1, obtenido: 1)
+[PASS] [A1] El mensaje de error nombra el parámetro 'queue_cap'
+[PASS] [A2] --max-current 0: el daemon no arranca (código: 1)
+[PASS] [A2] El mensaje de error nombra el parámetro 'max_current'
+[PASS] [A3] --tcp-port no numérico: el daemon no arranca (código: 1)
+[PASS] [A3] El mensaje de error nombra el parámetro '--tcp-port'
+[PASS] [A4] --tcp-host que no es una IP: el daemon no arranca (código: 1)
+[PASS] [A4] El mensaje de error nombra el parámetro 'tcp_host'
+[PASS] [A5] Interfaz no loopback (0.0.0.0) sin allow-list: el daemon no arranca (código: 1)
+[PASS] [A5] El mensaje de error indica que falta la allow-list
+
+[B] Valores por defecto y precedencia
+[PASS] [B1] Valores por defecto documentados (queue_cap=3, max_current=3, grace_ms=5000, tcp_host=127.0.0.1, tcp_port=7878; obtenidos: 3, 3, 5000, 127.0.0.1, 7878)
+[PASS] [B2] La bandera CLI prevalece sobre la variable de entorno (queue_cap: esperado 7, obtenido 7)
+[PASS] [B3] La variable de entorno prevalece sobre el defecto (max_current: esperado 5, obtenido 5)
+[PASS] [B4] Con --tcp-enabled false el log indica que el listener TCP está deshabilitado
+
+[C] Configuración efectiva
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --max-current 2 --queue-cap 4 --grace-ms 3000 --tcp-enabled true --tcp-host 127.0.0.1 --tcp-port 40087
+[INFO] Socket: /tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock
+[INFO] PID del daemon: 11705
+[PASS] Daemon disponible (PID 11705).
+[PASS] Configuración efectiva del daemon: max_current=2 queue_cap=4 grace_ms=3000 tcp_enabled=true tcp_host=127.0.0.1 tcp_port=40087 data_dir=/tmp/speedyg-TC-013-20261201-023655-11475-data-jYSWIA socket_path=/tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock
+[PASS] [C1] El log registra la escucha en el socket Unix configurado
+[PASS] [C2] El log registra la escucha TCP en 127.0.0.1:40087
+[PASS] [C3] El puerto 40087 escucha solo en 127.0.0.1 (no en 0.0.0.0, '*' ni '[::]')
+[PASS] [C4] Se acepta un primer trabajo (id: 1)
+[PASS] [C5] La bitácora events.jsonl se crea en el directorio de datos configurado
+[PASS] [C6] La base de datos se crea en la ruta configurada (SPEEDYG_DB)
+
+[D] Salud en reposo
+[PASS] [D1] health informa servicio activo (status=active)
+[PASS] [D2] health informa la versión del servicio (esperada 1.0.0-rc1, obtenida 1.0.0-rc1)
+[PASS] [D3] health informa 0 trabajos en ejecución y 0 en cola
+[PASS] [D4] health informa la capacidad de la cola configurada (esperada 4, obtenida 4)
+[PASS] [D5] uptime_seconds es entero y crece con el tiempo (2 -> 4)
+
+[E] Errores en el resumen de salud
+[PASS] [E1] El trabajo 'false' termina en Failed (id: 2)
+[BLOCKED] [E2] health no informa errores (RF-24 exige: activo, en ejecución, en cola y errores); campos recibidos: status service_version uptime_seconds running queued queue_capacity 
+
+[F] Salud bajo carga
+[PASS] [F1] Con 2 en ejecución y 2 en cola, health informa running=2 (obtenido 2)
+[PASS] [F2] health informa queued=2 (obtenido 2)
+[PASS] [F3] La capacidad de la cola no cambia con la carga (queue_capacity=4)
+[PASS] [F4] health coincide con 'status running' (2) y 'status queued' (2)
+[PASS] [F5] El puerto configurado (127.0.0.1:40087) atiende 'health' y reporta status=active
+
+[G] Salud tras cancelar
+[PASS] [G1] Tras cancelar todo, health vuelve a running=0 y queued=0 (obtenido 0/0)
+[PASS] [G2] El servicio sigue activo al terminar
+
+========================================
+RESULTADO: BLOCKED
+PASS: 35  FAIL: 0  BLOCKED: 1
+========================================
+
+[INFO] Deteniendo daemon PID 11705...

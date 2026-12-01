@@ -1,0 +1,7 @@
+Job #1: echo codigo_cero [Succeeded] (exit code: 0)
+  ├─ Recibido:  2026-12-01 08:37:43 UTC
+  ├─ Iniciado:  2026-12-01 08:37:43 UTC
+  └─ Finalizado: 2026-12-01 08:37:43 UTC
+  [stdout]:
+    │ codigo_cero
+

@@ -1,0 +1,85 @@
+[2m2026-12-01T08:05:55.307987Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-019-20261201-020555-9635-S34sFA.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m38931 [3mqueue_cap[0m[2m=[0m60 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-019-20261201-020555-9635-data-ONgnTD
+[2m2026-12-01T08:05:55.308132Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-019-20261201-020555-9635-S34sFA.sock
+[2m2026-12-01T08:05:55.308180Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:38931
+[2m2026-12-01T08:05:55.308199Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-12-01T08:05:55.308211Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-12-01T08:05:56.481260Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Solicitud rechazada: Error de lectura en el socket: Connection reset by peer (os error 104)
+[2m2026-12-01T08:05:57.558383Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+[2m2026-12-01T08:05:57.588110Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+[2m2026-12-01T08:05:58.645897Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+[2m2026-12-01T08:05:59.724749Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:05:59.724862Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: echo tc019_c_unix
+[2m2026-12-01T08:05:59.726988Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 terminó con código 0
+[2m2026-12-01T08:05:59.755135Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: echo tc019_c_tcp
+[2m2026-12-01T08:05:59.756811Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 terminó con código 0
+[2m2026-12-01T08:05:59.784926Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:05:59.785005Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ejecutando: echo tc019_c_rst
+[2m2026-12-01T08:05:59.787114Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 terminó con código 0
+[2m2026-12-01T08:06:01.855051Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 ejecutando: sleep 3019
+[2m2026-12-01T08:06:01.896373Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:01.925789Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:03.002403Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 cancelado
+[2m2026-12-01T08:06:03.002447Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:03.002504Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m9944 [3mpgid[0m[2m=[0m-9944 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T08:06:03.002792Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T08:06:03.029019Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m9944 [3mpgid[0m[2m=[0m-9944
+[2m2026-12-01T08:06:04.047084Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cancelación rechazada: Job #4 ya estaba cancelado
+[2m2026-12-01T08:06:04.087713Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 ejecutando: echo tc019_e_1
+[2m2026-12-01T08:06:04.089999Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 terminó con código 0
+[2m2026-12-01T08:06:04.118224Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.118305Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #6 ejecutando: echo tc019_e_2
+[2m2026-12-01T08:06:04.120571Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #6 terminó con código 0
+[2m2026-12-01T08:06:04.150033Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.150158Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #7 ejecutando: echo tc019_e_3
+[2m2026-12-01T08:06:04.152407Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #7 terminó con código 0
+[2m2026-12-01T08:06:04.180379Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #8 ejecutando: echo tc019_e_4
+[2m2026-12-01T08:06:04.182821Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #8 terminó con código 0
+[2m2026-12-01T08:06:04.212526Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.212627Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #9 ejecutando: echo tc019_e_5
+[2m2026-12-01T08:06:04.214720Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #9 terminó con código 0
+[2m2026-12-01T08:06:04.242293Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.242375Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #10 ejecutando: echo tc019_e_6
+[2m2026-12-01T08:06:04.244829Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #10 terminó con código 0
+[2m2026-12-01T08:06:04.274225Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #11 ejecutando: echo tc019_e_7
+[2m2026-12-01T08:06:04.276412Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #11 terminó con código 0
+[2m2026-12-01T08:06:04.303960Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.304042Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #12 ejecutando: echo tc019_e_8
+[2m2026-12-01T08:06:04.306204Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #12 terminó con código 0
+[2m2026-12-01T08:06:04.334572Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.334654Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #13 ejecutando: echo tc019_e_9
+[2m2026-12-01T08:06:04.336861Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #13 terminó con código 0
+[2m2026-12-01T08:06:04.365050Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #14 ejecutando: echo tc019_e_10
+[2m2026-12-01T08:06:04.367312Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #14 terminó con código 0
+[2m2026-12-01T08:06:04.395332Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.395418Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #15 ejecutando: echo tc019_e_11
+[2m2026-12-01T08:06:04.397602Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #15 terminó con código 0
+[2m2026-12-01T08:06:04.425463Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.425554Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #16 ejecutando: echo tc019_e_12
+[2m2026-12-01T08:06:04.427969Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #16 terminó con código 0
+[2m2026-12-01T08:06:04.455998Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #17 ejecutando: echo tc019_e_13
+[2m2026-12-01T08:06:04.458351Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #17 terminó con código 0
+[2m2026-12-01T08:06:04.485558Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.485639Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #18 ejecutando: echo tc019_e_14
+[2m2026-12-01T08:06:04.487941Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #18 terminó con código 0
+[2m2026-12-01T08:06:04.513476Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.513556Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #19 ejecutando: echo tc019_e_15
+[2m2026-12-01T08:06:04.515854Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #19 terminó con código 0
+[2m2026-12-01T08:06:04.541249Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #20 ejecutando: echo tc019_e_16
+[2m2026-12-01T08:06:04.543752Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #20 terminó con código 0
+[2m2026-12-01T08:06:04.569142Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.569219Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #21 ejecutando: echo tc019_e_17
+[2m2026-12-01T08:06:04.571723Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #21 terminó con código 0
+[2m2026-12-01T08:06:04.596902Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.596986Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #22 ejecutando: echo tc019_e_18
+[2m2026-12-01T08:06:04.599468Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #22 terminó con código 0
+[2m2026-12-01T08:06:04.624508Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #23 ejecutando: echo tc019_e_19
+[2m2026-12-01T08:06:04.627126Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #23 terminó con código 0
+[2m2026-12-01T08:06:04.651939Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+[2m2026-12-01T08:06:04.652018Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #24 ejecutando: echo tc019_e_20
+[2m2026-12-01T08:06:04.654542Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #24 terminó con código 0
+[2m2026-12-01T08:06:06.721536Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #25 ejecutando: echo tc019_final
+[2m2026-12-01T08:06:06.724892Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #25 terminó con código 0
+[2m2026-12-01T08:06:06.757851Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T08:06:06.757880Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T08:06:06.861944Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-019-20261201-020555-9635-S34sFA.sock eliminado correctamente.
+[2m2026-12-01T08:06:06.862278Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

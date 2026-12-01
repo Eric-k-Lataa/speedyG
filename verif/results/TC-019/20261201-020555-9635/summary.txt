@@ -1,0 +1,6 @@
+result=PASS
+pass=30
+fail=0
+blocked=0
+date=2026-12-01 02:06:06 CST
+run_dir=/home/elataa/Documents/Workspace/speedyG/verif/results/TC-019/20261201-020555-9635
