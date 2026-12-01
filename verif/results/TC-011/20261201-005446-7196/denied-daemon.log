@@ -1,0 +1,8 @@
+2026-12-01T06:54:51.440273Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=22325 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq
+2026-12-01T06:54:51.440603Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+2026-12-01T06:54:51.440707Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:22325
+2026-12-01T06:54:51.442384Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq/speedyg.db): 0 en cola, 0 en historial
+2026-12-01T06:54:52.499000Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:41258
+2026-12-01T06:54:52.505035Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:41270
+2026-12-01T06:54:52.510386Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:41284
+2026-12-01T06:54:52.517155Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:41300

@@ -1,0 +1,11 @@
+default-health: rc=0 args=127.0.0.1:21240 health
+denied-loopback: rc=3 args=127.0.0.1:21470 health
+denied-health: rc=3 args=192.168.1.26:21470 health
+denied-health: rc=3 args=192.168.1.26:21470 health
+denied-health: rc=3 args=192.168.1.26:21470 health
+denied-submit: rc=3 args=192.168.1.26:21470 echo no_autorizado
+allowed-health: rc=0 args=192.168.1.26:38620 health
+allowed-submit: rc=0 args=192.168.1.26:38620 echo autorizado_ok
+allowed-status: rc=0 args=192.168.1.26:38620 status 1
+remote-denied: rc=3 args=health
+remote-allowed: rc=0 args=health

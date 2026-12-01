@@ -1,0 +1,2 @@
+allow-list con IP pública (8.8.8.8), tcp_host=127.0.0.1: rc=124
+El daemon acepta una IP pública en la allow-list: no valida el rango de las IPs autorizadas.

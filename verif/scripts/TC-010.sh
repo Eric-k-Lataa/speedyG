@@ -354,7 +354,7 @@ sed 's/\x1b\[[0-9;]*m//g' "$RUN_DIR/daemon.log" > "$DLOG"
 check "[7b] daemon.log no contiene errores críticos (ERROR, panicked)" \
     "$(grep -qE 'ERROR|panicked' "$DLOG" && echo 1 || echo 0)"
 check "[7c] No hubo conexiones TCP rechazadas por la allow-list (solo el cliente autorizado se conectó)" \
-    "$(grep -q 'rechazada por allow-list' "$DLOG" && echo 1 || echo 0)"
+    "$(grep -q 'rechazada desde IP no autorizada' "$DLOG" && echo 1 || echo 0)"
 
 ELAPSED=$(( $(date +%s) - CASE_START ))
 echo "elapsed_s=$ELAPSED" >> "$RUN_DIR/environment.txt"

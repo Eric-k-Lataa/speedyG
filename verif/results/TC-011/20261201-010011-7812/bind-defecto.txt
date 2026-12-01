@@ -1,0 +1,5 @@
+tcp_host_por_defecto=127.0.0.1
+tcp_port=21240
+# ss -ltn (filas del puerto 21240)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      128        127.0.0.1:21240      0.0.0.0:*   

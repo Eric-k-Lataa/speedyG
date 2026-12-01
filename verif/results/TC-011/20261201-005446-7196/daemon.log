@@ -1,0 +1,31 @@
+[2m2026-12-01T06:54:46.944351Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m22652 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq
+[2m2026-12-01T06:54:46.944505Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[2m2026-12-01T06:54:46.944548Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:22652
+[2m2026-12-01T06:54:46.944566Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-12-01T06:54:46.944581Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-12-01T06:54:51.299302Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T06:54:51.299340Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T06:54:51.401643Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock eliminado correctamente.
+[2m2026-12-01T06:54:51.401992Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.
+[2m2026-12-01T06:54:51.440273Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m192.168.1.26 [3mtcp_port[0m[2m=[0m22325 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq
+[2m2026-12-01T06:54:51.440603Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[2m2026-12-01T06:54:51.440707Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 192.168.1.26:22325
+[2m2026-12-01T06:54:51.442384Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq/speedyg.db): 0 en cola, 0 en historial
+[2m2026-12-01T06:54:52.499000Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.26:41258
+[2m2026-12-01T06:54:52.505035Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.26:41270
+[2m2026-12-01T06:54:52.510386Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.26:41284
+[2m2026-12-01T06:54:52.517155Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.26:41300
+[2m2026-12-01T06:54:53.565897Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T06:54:53.565935Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T06:54:53.668312Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock eliminado correctamente.
+[2m2026-12-01T06:54:53.668617Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.
+[2m2026-12-01T06:54:53.706612Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m192.168.1.26 [3mtcp_port[0m[2m=[0m21549 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq
+[2m2026-12-01T06:54:53.707123Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[2m2026-12-01T06:54:53.707324Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 192.168.1.26:21549
+[2m2026-12-01T06:54:53.709994Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq/speedyg.db): 0 en cola, 0 en historial
+[2m2026-12-01T06:54:54.762877Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: echo autorizado_ok
+[2m2026-12-01T06:54:54.764979Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 terminó con código 0
+[2m2026-12-01T06:54:56.540975Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T06:54:56.541010Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T06:54:56.644467Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock eliminado correctamente.
+[2m2026-12-01T06:54:56.644820Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

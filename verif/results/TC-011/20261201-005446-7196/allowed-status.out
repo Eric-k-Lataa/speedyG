@@ -1,0 +1,7 @@
+Job #1: echo autorizado_ok [Succeeded] (exit code: 0)
+  ├─ Recibido:  2026-12-01 06:54:54 UTC
+  ├─ Iniciado:  2026-12-01 06:54:54 UTC
+  └─ Finalizado: 2026-12-01 06:54:54 UTC
+  [stdout]:
+    │ autorizado_ok
+

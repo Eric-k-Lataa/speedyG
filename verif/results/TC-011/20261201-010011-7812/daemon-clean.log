@@ -1,0 +1,44 @@
+2026-12-01T07:00:12.089754Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=127.0.0.1 tcp_port=21240 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:12.090040Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:12.090160Z  INFO speedyG: Demonio speedyG escuchando por TCP en 127.0.0.1:21240
+2026-12-01T07:00:12.090209Z  INFO speedyG::persistence: SQLite sin datos previos; se intentará el respaldo JSON
+2026-12-01T07:00:12.090233Z  INFO speedyG::persistence: No hay datos previos; se inicia un Scheduler vacío
+2026-12-01T07:00:16.727736Z  INFO speedyG: Recibida señal SIGTERM. Iniciando apagado limpio...
+2026-12-01T07:00:16.727775Z  INFO speedyG: Ejecutando rutina de limpieza de cierre...
+2026-12-01T07:00:16.830145Z  INFO speedyG: Archivo de socket /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock eliminado correctamente.
+2026-12-01T07:00:16.830256Z  INFO speedyG: Demonio speedyG detenido de forma limpia.
+2026-12-01T07:00:16.841528Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=21470 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:16.841712Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:16.841773Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:21470
+2026-12-01T07:00:16.842829Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw/speedyg.db): 0 en cola, 0 en historial
+2026-12-01T07:00:17.916287Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:36612
+2026-12-01T07:00:17.920918Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:36618
+2026-12-01T07:00:17.926000Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:36628
+2026-12-01T07:00:17.932632Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.26:36634
+2026-12-01T07:00:19.014008Z  INFO speedyG: Recibida señal SIGTERM. Iniciando apagado limpio...
+2026-12-01T07:00:19.014055Z  INFO speedyG: Ejecutando rutina de limpieza de cierre...
+2026-12-01T07:00:19.117183Z  INFO speedyG: Archivo de socket /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock eliminado correctamente.
+2026-12-01T07:00:19.117498Z  INFO speedyG: Demonio speedyG detenido de forma limpia.
+2026-12-01T07:00:19.151251Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=38620 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:19.151566Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:19.151714Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:38620
+2026-12-01T07:00:19.153732Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw/speedyg.db): 0 en cola, 0 en historial
+2026-12-01T07:00:20.247707Z  INFO speedyG: Job #1 ejecutando: echo autorizado_ok
+2026-12-01T07:00:20.249960Z  INFO speedyG: Job #1 terminó con código 0
+2026-12-01T07:00:21.972095Z  INFO speedyG: Recibida señal SIGTERM. Iniciando apagado limpio...
+2026-12-01T07:00:21.972166Z  INFO speedyG: Ejecutando rutina de limpieza de cierre...
+2026-12-01T07:00:22.075062Z  INFO speedyG: Archivo de socket /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock eliminado correctamente.
+2026-12-01T07:00:22.075520Z  INFO speedyG: Demonio speedyG detenido de forma limpia.
+2026-12-01T07:00:22.117291Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=23614 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:22.117934Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:22.118203Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:23614
+2026-12-01T07:00:22.122570Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw/speedyg.db): 0 en cola, 1 en historial
+2026-12-01T07:00:23.781537Z  WARN speedyG: Conexión TCP rechazada por allow-list desde 192.168.1.21:58654
+2026-12-01T07:00:24.851949Z  INFO speedyG: Recibida señal SIGTERM. Iniciando apagado limpio...
+2026-12-01T07:00:24.852063Z  INFO speedyG: Ejecutando rutina de limpieza de cierre...
+2026-12-01T07:00:24.955565Z  INFO speedyG: Archivo de socket /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock eliminado correctamente.
+2026-12-01T07:00:24.955687Z  INFO speedyG: Demonio speedyG detenido de forma limpia.
+2026-12-01T07:00:24.967581Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=23614 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:24.967946Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:24.968052Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:23614
+2026-12-01T07:00:24.969502Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw/speedyg.db): 0 en cola, 1 en historial
