@@ -1,0 +1,9 @@
+2026-12-01T08:56:34.951560Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC013-precedence-XzHosA.sock tcp_enabled=false tcp_host=127.0.0.1 tcp_port=7878 queue_cap=7 max_current=5 grace_ms=5000 data_dir=/home/elataa/Documents/Workspace/speedyG/verif/results/TC-013/20261201-025631-15133/probe-precedence/data
+2026-12-01T08:56:34.951793Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC013-precedence-XzHosA.sock
+2026-12-01T08:56:34.951818Z  INFO speedyG: Listener TCP deshabilitado por configuración
+2026-12-01T08:56:34.951857Z  INFO speedyG::persistence: SQLite sin datos previos; se intentará el respaldo JSON
+2026-12-01T08:56:34.951892Z  INFO speedyG::persistence: No hay datos previos; se inicia un Scheduler vacío
+2026-12-01T08:56:37.950384Z  INFO speedyG: Recibida señal SIGTERM. Iniciando apagado limpio...
+2026-12-01T08:56:37.950574Z  INFO speedyG: Ejecutando rutina de limpieza de cierre...
+2026-12-01T08:56:38.066061Z  INFO speedyG: Archivo de socket /tmp/speedyg-TC013-precedence-XzHosA.sock eliminado correctamente.
+2026-12-01T08:56:38.066538Z  INFO speedyG: Demonio speedyG detenido de forma limpia.
