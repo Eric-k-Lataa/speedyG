@@ -1,0 +1,2 @@
+2026-12-01T11:19:52.430619Z  WARN speedyG: Conexión rechazada (unix): límite de 10 clientes simultáneos alcanzado
+2026-12-01T11:19:52.484836Z  WARN speedyG: Conexión rechazada (127.0.0.1:38346): límite de 10 clientes simultáneos alcanzado

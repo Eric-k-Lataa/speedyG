@@ -1,0 +1,2 @@
+unix ms=12 respuesta: Error: servidor saturado, límite de clientes simultáneos alcanzado. 
+tcp  ms=59 respuesta: Error: servidor saturado, límite de clientes simultáneos alcanzado. 

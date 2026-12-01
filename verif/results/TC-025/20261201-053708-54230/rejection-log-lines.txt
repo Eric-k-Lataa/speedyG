@@ -1,0 +1,6 @@
+2026-12-01T11:37:09.979801Z  WARN speedyG::scheduler: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+2026-12-01T11:37:09.982584Z  WARN speedyG::scheduler: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+2026-12-01T11:37:10.002878Z  WARN speedyG::scheduler: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+2026-12-01T11:37:10.002939Z  WARN speedyG::scheduler: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+2026-12-01T11:37:14.899687Z  WARN speedyG: Conexión rechazada (unix): límite de 10 clientes simultáneos alcanzado
+2026-12-01T11:37:14.930772Z  WARN speedyG: Conexión rechazada (127.0.0.1): límite de 10 clientes simultáneos alcanzado

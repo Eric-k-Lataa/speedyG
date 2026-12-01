@@ -1,0 +1,4 @@
+socket_path=/tmp/speedyg-TC-025-20261201-053708-54230-PGysom.sock
+socket_gone=1
+tcp_addr=127.0.0.1:40689
+tcp_port_closed=1

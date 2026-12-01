@@ -1,0 +1,10 @@
+X1 transporte=unix id=1
+  respuesta: Job #1 cancelado correctamente 
+X2 transporte=tcp id=2
+  respuesta: Job #2 cancelado correctamente 
+X3 transporte=unix id=4
+  respuesta: Job #4 cancelado correctamente 
+X4 transporte=tcp id=5
+  respuesta: Job #5 cancelado correctamente 
+X5 transporte=unix id=6
+  respuesta: Job #6 cancelado correctamente 

@@ -1,0 +1,153 @@
+========================================
+TC-025  —  run 20261201-051856-38539
+========================================
+tc_id=TC-025
+run_id=20261201-051856-38539
+date=2026-12-01 05:18:56 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=debian
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=uriel
+commit=38075846ed951e3922caf3df14f2dd8a284a387a
+socket=/tmp/speedyg-TC-025-20261201-051856-38539-LP8mrj.sock
+data_dir=/tmp/speedyg-TC-025-20261201-051856-38539-data-2I1jUc
+db=/tmp/speedyg-TC-025-20261201-051856-38539-data-2I1jUc/speedyg.db
+json=/tmp/speedyg-TC-025-20261201-051856-38539-data-2I1jUc/scheduler.json
+daemon_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyG
+client_bin=/home/uriel/Escritorio/speedyG/target/debug/speedyg
+========================================
+
+[INFO] Iniciando daemon: /home/uriel/Escritorio/speedyG/target/debug/speedyG --max-current 3 --queue-cap 6 --max-concurrent-clients 10 --tcp-enabled true --tcp-host 127.0.0.1 --tcp-port 49837
+[INFO] Socket: /tmp/speedyg-TC-025-20261201-051856-38539-LP8mrj.sock
+[INFO] PID del daemon: 38592
+[PASS] Daemon disponible (PID 38592).
+[PASS] Configuración efectiva del daemon: max_current=3 queue_cap=6
+[INFO] El daemon no registra max_concurrent_clients; se verifica indirectamente en la Fase 4.
+[PASS] El listener TCP responde en 127.0.0.1:49837 (loopback)
+[INFO] FDs en línea base: 11
+
+[FASE 1] 6 clientes concurrentes (3 Unix, 3 TCP): enviar y consultar
+C1 transporte=unix ms=28 id=2 status_ok=1
+  respuesta: Job #2 encolado correctamente 
+  status:    Job #2: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C2 transporte=unix ms=28 id=1 status_ok=1
+  respuesta: Job #1 encolado correctamente 
+  status:    Job #1: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C3 transporte=unix ms=31 id=3 status_ok=1
+  respuesta: Job #3 encolado correctamente 
+  status:    Job #3: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C4 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
+C5 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
+C6 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
+[FAIL] [F1] Los 6 envíos concurrentes (3 Unix, 3 TCP) fueron aceptados con IDs 1..6 (obtenidos: 1 2 3)
+[FAIL] [F1] Cada cliente recibió un status coherente con su trabajo (coherentes: 3/6)
+[PASS] [F1] Ningún envío concurrente tardó 10000 ms o más (lentos: 0)
+[FAIL] [F1] Tras los 6 envíos hay 3 Running y 3 Queued
+
+[FASE 2] Llenar la cola y rechazar 4 clientes concurrentes (2 Unix, 2 TCP)
+[FAIL] [F2] Los 3 envíos de llenado fueron aceptados con IDs 7 8 9 (obtenidos: 4 5 6)
+[FAIL] [F2] Antes del rechazo hay 3 Running y 6 Queued (cola llena)
+R1 transporte=unix ms=14
+  respuesta: Job #8 encolado correctamente 
+R2 transporte=tcp ms=62
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+R3 transporte=unix ms=14
+  respuesta: Job #7 encolado correctamente 
+R4 transporte=tcp ms=62
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+[FAIL] [F2] Los 4 envíos concurrentes con la cola llena fueron rechazados (rechazados: 2/4)
+[FAIL] [F2] RNF-21: los 4 mensajes indican la operación (sleep) (ok: 0/4)
+[FAIL] [F2] RNF-21: los 4 mensajes indican la causa (cola llena, capacidad 6) (ok: 0/4)
+[FAIL] [F2] RNF-21: los 4 mensajes sugieren una acción (ok: 2/4)
+[PASS] [F2] Los 4 rechazos llegaron en menos de 3000 ms (rápidos: 4/4)
+[FAIL] [F2] Los 9 trabajos aceptados siguen en status con los mismos estados; los rechazados no aparecen (listados: 8)
+[PASS] [F2] El daemon responde health tras los rechazos
+
+[FASE 3] 5 cancelaciones concurrentes (2 Running + 3 Queued)
+[PASS] [F3] Se eligieron 2 trabajos Running y 3 Queued para cancelar (elegidos: 1 2 4 5 6)
+X1 transporte=unix id=1
+  respuesta: Job #1 cancelado correctamente 
+X2 transporte=tcp id=2
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+X3 transporte=unix id=4
+  respuesta: Job #4 cancelado correctamente 
+X4 transporte=tcp id=5
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+X5 transporte=unix id=6
+  respuesta: Job #6 cancelado correctamente 
+[FAIL] [F3] Las 5 cancelaciones concurrentes respondieron 'cancelado correctamente' (ok: 3/5)
+[FAIL] [F3] Los Queued sobrantes pasan a Running hasta ocupar los 3 cupos (1 Queued restante)
+[FAIL] [F3] Los 5 trabajos cancelados están en Canceled (ok: 3/5)
+
+[ANÁLISIS] Concurrencia máxima y secuencias de estado
+JOB 1 Running>Canceled |
+JOB 2 Running |
+JOB 3 Running |
+JOB 4 Queued>Canceled |
+JOB 5 Queued>Running |
+JOB 6 Queued>Canceled |
+JOB 7 Queued |
+JOB 8 Queued |
+MAXRUN 3
+muestras_status=201
+max_running_status=3
+max_procesos_fuera_de_ventana_de_cancelacion=3
+max_procesos_durante_cancelaciones=3
+max_current=3
+ventana_cancelacion=1796123972.025089910..1796123989.935781786
+[PASS] [RNF-07] Se tomaron muestras suficientes de status (muestras: 201)
+[PASS] [RNF-07] Nunca hubo más de 3 trabajos Running en status (máximo: 3)
+[PASS] [RNF-07] Nunca hubo más de 3 procesos 'sleep 3025' fuera de la ventana de cancelación (máximo: 3)
+[INFO] Durante las cancelaciones el máximo fue 3 procesos (el cupo se libera antes de que muera el proceso cancelado).
+[PASS] [RNF-27] Sin regresiones de estado en ningún trabajo (trabajos con regresión: 0)
+[PASS] [RNF-27] Los 9 trabajos aceptados aparecen en las muestras (faltan: 0)
+[PASS] [RNF-27] Los 4 trabajos no cancelados no llegaron a un estado terminal (con terminal: 0)
+
+[FASE 4] Agotar el límite de 10 clientes y rechazar los siguientes
+[FAIL] [F4] Se abrieron 10 conexiones (5 Unix, 5 TCP) y todas respondieron health (held=10 ok=0)
+unix ms=12 respuesta: Error: servidor saturado, límite de clientes simultáneos alcanzado. 
+tcp  ms=61 respuesta: Error: servidor saturado, límite de clientes simultáneos alcanzado. 
+[PASS] [F4] El cliente Unix número 11 recibe 'servidor saturado' (explícito)
+[PASS] [F4] El cliente TCP adicional recibe 'servidor saturado' (explícito)
+[PASS] [F4] Los rechazos por límite de clientes llegaron en menos de 3000 ms (unix=12, tcp=61)
+unix|Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+tcp|Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1
+[FAIL] [F4] Las conexiones ya abiertas (Unix y TCP) siguen respondiendo health durante la saturación (ok: 0/2)
+[PASS] [F4] Tras cerrar las conexiones ociosas, un nuevo cliente vuelve a ser aceptado
+unix: echo recuperado -> Job #9 encolado correctamente
+tcp:  health -> Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+id_esperado=7
+[FAIL] [F4] 'echo recuperado' se acepta con el ID 7 (los rechazos no consumieron IDs)
+[FAIL] [F4] El transporte TCP también se recupera tras liberar los cupos
+
+[FASE 5] Cancelar lo que quede y verificar liberación de recursos
+[PASS] [F5] No quedan trabajos Queued ni Running tras la limpieza
+[PASS] [F5] Sin procesos residuales 'sleep 3025' (PIDs: 'ninguno')
+[PASS] Sin procesos zombi bajo daemon PID 38592.
+[PASS] Sin procesos hijos residuales bajo daemon PID 38592.
+[INFO] FDs finales: 11
+[PASS] [F5 final] Variación de FDs ≤ 10 respecto a la línea base (base=11 actual=11 delta=0)
+[INFO] Enviando SIGTERM -> PID 38592
+[PASS] [F5] El daemon termina en máximo 10s tras SIGTERM (terminado: 1)
+socket_path=/tmp/speedyg-TC-025-20261201-051856-38539-LP8mrj.sock
+socket_gone=1
+tcp_addr=127.0.0.1:49837
+tcp_port_closed=1
+[PASS] [F5] Socket Unix liberado tras el cierre (liberado: 1)
+[PASS] [F5] El puerto TCP 49837 ya no acepta conexiones (cerrado: 1)
+[FAIL] [LOG] daemon.log registra los 4 rechazos por cola llena (capacidad 6) (entradas: 0)
+[PASS] [LOG] daemon.log registra los 2 rechazos por límite de 10 clientes (entradas: 2)
+
+========================================
+RESULTADO: FAIL
+PASS: 26  FAIL: 18  BLOCKED: 0
+========================================

@@ -15,6 +15,7 @@ más datos, y se coordina con el script mediante archivos en --dir:
 Código de salida: 0 = correcto, 2 = no se pudieron abrir las conexiones.
 """
 import argparse
+import json
 import os
 import socket
 import sys
@@ -24,7 +25,9 @@ import time
 def talk(sock, version, command):
     """Envía un comando y devuelve la respuesta completa como texto."""
     sock.settimeout(3.0)
-    sock.sendall(f"v={version}|{command}\n".encode())
+    msg = json.dumps({"version": version, "command": command},
+                     separators=(",", ":"))
+    sock.sendall((msg + "\n").encode())
     data = sock.recv(4096)
     sock.settimeout(0.2)
     while data:

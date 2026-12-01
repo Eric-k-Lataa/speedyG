@@ -1,0 +1,55 @@
+[2m2026-12-01T11:37:08.728654Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-025-20261201-053708-54230-PGysom.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m40689 [3mqueue_cap[0m[2m=[0m6 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-025-20261201-053708-54230-data-rU2MSm
+[2m2026-12-01T11:37:08.728835Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-025-20261201-053708-54230-PGysom.sock
+[2m2026-12-01T11:37:08.728877Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:40689
+[2m2026-12-01T11:37:08.728894Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-12-01T11:37:08.728905Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-12-01T11:37:09.785860Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: sleep 3025
+[2m2026-12-01T11:37:09.786047Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: sleep 3025
+[2m2026-12-01T11:37:09.786134Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ejecutando: sleep 3025
+[2m2026-12-01T11:37:09.979801Z[0m [33m WARN[0m [2mspeedyG::scheduler[0m[2m:[0m Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+[2m2026-12-01T11:37:09.982584Z[0m [33m WARN[0m [2mspeedyG::scheduler[0m[2m:[0m Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+[2m2026-12-01T11:37:10.002878Z[0m [33m WARN[0m [2mspeedyG::scheduler[0m[2m:[0m Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+[2m2026-12-01T11:37:10.002939Z[0m [33m WARN[0m [2mspeedyG::scheduler[0m[2m:[0m Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio
+[2m2026-12-01T11:37:10.142045Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 cancelado
+[2m2026-12-01T11:37:10.143133Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #6 cancelado
+[2m2026-12-01T11:37:10.144224Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 cancelado
+[2m2026-12-01T11:37:10.145926Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 ejecutando: sleep 3025
+[2m2026-12-01T11:37:10.145917Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m54427 [3mpgid[0m[2m=[0m-54427 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:10.147221Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:10.165909Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 cancelado
+[2m2026-12-01T11:37:10.167110Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m54429 [3mpgid[0m[2m=[0m-54429 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:10.168924Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #7 ejecutando: sleep 3025
+[2m2026-12-01T11:37:10.168961Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:10.168974Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 cancelado
+[2m2026-12-01T11:37:10.170565Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #8 ejecutando: sleep 3025
+[2m2026-12-01T11:37:10.170818Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m55002 [3mpgid[0m[2m=[0m-55002 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:10.171279Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:10.172653Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m54427 [3mpgid[0m[2m=[0m-54427
+[2m2026-12-01T11:37:10.193844Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m54429 [3mpgid[0m[2m=[0m-54429
+[2m2026-12-01T11:37:10.197138Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m55002 [3mpgid[0m[2m=[0m-55002
+[2m2026-12-01T11:37:14.899687Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión rechazada (unix): límite de 10 clientes simultáneos alcanzado
+[2m2026-12-01T11:37:14.930772Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión rechazada (127.0.0.1): límite de 10 clientes simultáneos alcanzado
+[2m2026-12-01T11:37:15.710667Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 cancelado
+[2m2026-12-01T11:37:15.711692Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m54428 [3mpgid[0m[2m=[0m-54428 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:15.711769Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #9 ejecutando: sleep 3025
+[2m2026-12-01T11:37:15.712211Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:15.717052Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #7 cancelado
+[2m2026-12-01T11:37:15.718222Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m55010 [3mpgid[0m[2m=[0m-55010 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:15.718264Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #10 ejecutando: echo recuperado
+[2m2026-12-01T11:37:15.718708Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #7 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:15.720355Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #10 terminó con código 0
+[2m2026-12-01T11:37:15.724014Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #8 cancelado
+[2m2026-12-01T11:37:15.724118Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m55012 [3mpgid[0m[2m=[0m-55012 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:15.724459Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #8 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:15.729441Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #9 cancelado
+[2m2026-12-01T11:37:15.729546Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m55779 [3mpgid[0m[2m=[0m-55779 [3mgrace_ms[0m[2m=[0m5000
+[2m2026-12-01T11:37:15.730011Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #9 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T11:37:15.733211Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Cancelación rechazada: Job #10 ya terminó (Succeeded)
+[2m2026-12-01T11:37:15.738515Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m54428 [3mpgid[0m[2m=[0m-54428
+[2m2026-12-01T11:37:15.744725Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m55010 [3mpgid[0m[2m=[0m-55010
+[2m2026-12-01T11:37:15.750159Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m55012 [3mpgid[0m[2m=[0m-55012
+[2m2026-12-01T11:37:15.755737Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m55779 [3mpgid[0m[2m=[0m-55779
+[2m2026-12-01T11:37:17.360410Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T11:37:17.360479Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T11:37:17.465041Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-025-20261201-053708-54230-PGysom.sock eliminado correctamente.
+[2m2026-12-01T11:37:17.465286Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.
