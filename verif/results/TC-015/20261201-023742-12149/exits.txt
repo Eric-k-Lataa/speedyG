@@ -1,0 +1,46 @@
+help-cmd: rc=0 ms=3 args=--socket /tmp/speedyg-TC015-no-existe-12149.sock help
+help-long: rc=0 ms=3 args=--socket /tmp/speedyg-TC015-no-existe-12149.sock --help
+help-short: rc=0 ms=3 args=--socket /tmp/speedyg-TC015-no-existe-12149.sock -h
+ok-health: rc=0 ms=19 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock health
+ok-job: rc=0 ms=22 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock echo codigo_cero
+ok-status: rc=0 ms=12 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock status 1
+ok-false: rc=0 ms=16 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock false
+ok-status-failed: rc=0 ms=5 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock status 2
+ok-list: rc=0 ms=6 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock list
+ok-env-tcp: rc=0 ms=6 env=SPEEDYG_SOCKET=/tmp/speedyg-TC015-no-existe-12149.sock SPEEDYG_HOST=127.0.0.1 SPEEDYG_PORT=48037 args=health
+ok-flag-over-env: rc=0 ms=6 env=SPEEDYG_SOCKET=/tmp/speedyg-TC015-no-existe-12149.sock SPEEDYG_HOST=127.0.0.1 SPEEDYG_PORT=32865 args=--port 48037 health
+ok-flag-tcp: rc=0 ms=6 args=--socket /tmp/speedyg-TC015-no-existe-12149.sock --host 127.0.0.1 --port 48037 health
+ok-flag-in-cmd: rc=0 ms=10 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock echo --port 1
+use-nocmd: rc=2 ms=3 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock
+use-port-abc: rc=2 ms=4 args=--port abc health
+use-port-big: rc=2 ms=3 args=--port 70000 health
+use-port-missing: rc=2 ms=3 args=--port
+use-host-missing: rc=2 ms=3 args=--host
+use-to-abc: rc=2 ms=3 args=--timeout-ms abc health
+use-to-zero: rc=2 ms=4 args=--timeout-ms 0 health
+use-sock-missing: rc=2 ms=3 args=--socket
+use-env-port: rc=2 ms=4 env=SPEEDYG_PORT=abc args=health
+use-env-to: rc=2 ms=4 env=SPEEDYG_TIMEOUT_MS=0 args=health
+conn-nosock: rc=3 ms=3 args=--socket /tmp/speedyg-TC015-no-existe-12149.sock health
+conn-dead: rc=3 ms=3 args=--host 127.0.0.1 --port 32865 health
+conn-timeout: rc=3 ms=615 args=--host 127.0.0.1 --port 32863 --timeout-ms 600 health
+conn-timeout-env: rc=3 ms=615 env=SPEEDYG_TIMEOUT_MS=600 args=--host 127.0.0.1 --port 32863 health
+conn-closed: rc=3 ms=5 args=--host 127.0.0.1 --port 32863 health
+rej-status: rc=4 ms=7 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock status 999999
+rej-cancel-nf: rc=4 ms=7 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock cancel 999999
+rej-cancel-done: rc=4 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock cancel 1
+rej-status-bad: rc=4 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock status no_es_estado
+rej-cancel-noid: rc=4 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock cancel
+rej-health-args: rc=4 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock health sobra
+sat-run: rc=0 ms=6 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock sleep 30
+sat-queue: rc=0 ms=5 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock sleep 31
+sat-full: rc=4 ms=3 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock sleep 32
+sat-clean-q: rc=0 ms=5 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock cancel 5
+sat-clean-r: rc=0 ms=6 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock cancel 4
+ver-client-major: rc=5 ms=9 args=--host 127.0.0.1 --port 32863 health
+ver-client-minor: rc=5 ms=5 args=--host 127.0.0.1 --port 32863 health
+proto-client-bad: rc=4 ms=10 args=--host 127.0.0.1 --port 32863 health
+out-error-client: rc=0 ms=4 args=--host 127.0.0.1 --port 32863 status 1
+g-health: rc=0 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock health
+g-echo: rc=0 ms=7 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock echo hola
+g-status: rc=0 ms=4 args=--socket /tmp/speedyg-TC-015-20261201-023742-12149-qn8vJy.sock status 6

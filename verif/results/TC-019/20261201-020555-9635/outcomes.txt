@@ -1,0 +1,5 @@
+B2 marcador=tc019_b2_sin_nl trabajos=0 resultado=sin_efecto
+C-unix marcador=tc019_c_unix trabajos=1
+C-tcp marcador=tc019_c_tcp trabajos=1
+C-rst marcador=tc019_c_rst trabajos=1
+E: enviadas=20 trabajos=20 distintos=20

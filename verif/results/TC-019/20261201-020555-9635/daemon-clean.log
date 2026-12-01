@@ -1,0 +1,81 @@
+2026-12-01T08:05:55.307987Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-019-20261201-020555-9635-S34sFA.sock tcp_enabled=true tcp_host=127.0.0.1 tcp_port=38931 queue_cap=60 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-019-20261201-020555-9635-data-ONgnTD
+2026-12-01T08:05:55.308132Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-019-20261201-020555-9635-S34sFA.sock
+2026-12-01T08:05:55.308180Z  INFO speedyG: Demonio speedyG escuchando por TCP en 127.0.0.1:38931
+2026-12-01T08:05:55.308199Z  INFO speedyG::persistence: SQLite sin datos previos; se intentará el respaldo JSON
+2026-12-01T08:05:55.308211Z  INFO speedyG::persistence: No hay datos previos; se inicia un Scheduler vacío
+2026-12-01T08:05:56.481260Z  WARN speedyG: Solicitud rechazada: Error de lectura en el socket: Connection reset by peer (os error 104)
+2026-12-01T08:05:57.558383Z  WARN speedyG: Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+2026-12-01T08:05:57.588110Z  WARN speedyG: Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+2026-12-01T08:05:58.645897Z  WARN speedyG: Cliente desconectado con mensaje incompleto (sin salto de línea); solicitud descartada sin efecto
+2026-12-01T08:05:59.724749Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:05:59.724862Z  INFO speedyG: Job #1 ejecutando: echo tc019_c_unix
+2026-12-01T08:05:59.726988Z  INFO speedyG: Job #1 terminó con código 0
+2026-12-01T08:05:59.755135Z  INFO speedyG: Job #2 ejecutando: echo tc019_c_tcp
+2026-12-01T08:05:59.756811Z  INFO speedyG: Job #2 terminó con código 0
+2026-12-01T08:05:59.784926Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:05:59.785005Z  INFO speedyG: Job #3 ejecutando: echo tc019_c_rst
+2026-12-01T08:05:59.787114Z  INFO speedyG: Job #3 terminó con código 0
+2026-12-01T08:06:01.855051Z  INFO speedyG: Job #4 ejecutando: sleep 3019
+2026-12-01T08:06:01.896373Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:01.925789Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:03.002403Z  INFO speedyG: Job #4 cancelado
+2026-12-01T08:06:03.002447Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:03.002504Z  INFO speedyG::executor: Enviando SIGTERM al grupo de procesos pid=9944 pgid=-9944 grace_ms=5000
+2026-12-01T08:06:03.002792Z  INFO speedyG: Job #4 ya estaba cancelado; cerrando ciclo tras wait_child
+2026-12-01T08:06:03.029019Z  INFO speedyG::executor: Grupo de procesos terminado tras SIGTERM pid=9944 pgid=-9944
+2026-12-01T08:06:04.047084Z  WARN speedyG: Cancelación rechazada: Job #4 ya estaba cancelado
+2026-12-01T08:06:04.087713Z  INFO speedyG: Job #5 ejecutando: echo tc019_e_1
+2026-12-01T08:06:04.089999Z  INFO speedyG: Job #5 terminó con código 0
+2026-12-01T08:06:04.118224Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.118305Z  INFO speedyG: Job #6 ejecutando: echo tc019_e_2
+2026-12-01T08:06:04.120571Z  INFO speedyG: Job #6 terminó con código 0
+2026-12-01T08:06:04.150033Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.150158Z  INFO speedyG: Job #7 ejecutando: echo tc019_e_3
+2026-12-01T08:06:04.152407Z  INFO speedyG: Job #7 terminó con código 0
+2026-12-01T08:06:04.180379Z  INFO speedyG: Job #8 ejecutando: echo tc019_e_4
+2026-12-01T08:06:04.182821Z  INFO speedyG: Job #8 terminó con código 0
+2026-12-01T08:06:04.212526Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.212627Z  INFO speedyG: Job #9 ejecutando: echo tc019_e_5
+2026-12-01T08:06:04.214720Z  INFO speedyG: Job #9 terminó con código 0
+2026-12-01T08:06:04.242293Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.242375Z  INFO speedyG: Job #10 ejecutando: echo tc019_e_6
+2026-12-01T08:06:04.244829Z  INFO speedyG: Job #10 terminó con código 0
+2026-12-01T08:06:04.274225Z  INFO speedyG: Job #11 ejecutando: echo tc019_e_7
+2026-12-01T08:06:04.276412Z  INFO speedyG: Job #11 terminó con código 0
+2026-12-01T08:06:04.303960Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.304042Z  INFO speedyG: Job #12 ejecutando: echo tc019_e_8
+2026-12-01T08:06:04.306204Z  INFO speedyG: Job #12 terminó con código 0
+2026-12-01T08:06:04.334572Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.334654Z  INFO speedyG: Job #13 ejecutando: echo tc019_e_9
+2026-12-01T08:06:04.336861Z  INFO speedyG: Job #13 terminó con código 0
+2026-12-01T08:06:04.365050Z  INFO speedyG: Job #14 ejecutando: echo tc019_e_10
+2026-12-01T08:06:04.367312Z  INFO speedyG: Job #14 terminó con código 0
+2026-12-01T08:06:04.395332Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.395418Z  INFO speedyG: Job #15 ejecutando: echo tc019_e_11
+2026-12-01T08:06:04.397602Z  INFO speedyG: Job #15 terminó con código 0
+2026-12-01T08:06:04.425463Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.425554Z  INFO speedyG: Job #16 ejecutando: echo tc019_e_12
+2026-12-01T08:06:04.427969Z  INFO speedyG: Job #16 terminó con código 0
+2026-12-01T08:06:04.455998Z  INFO speedyG: Job #17 ejecutando: echo tc019_e_13
+2026-12-01T08:06:04.458351Z  INFO speedyG: Job #17 terminó con código 0
+2026-12-01T08:06:04.485558Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.485639Z  INFO speedyG: Job #18 ejecutando: echo tc019_e_14
+2026-12-01T08:06:04.487941Z  INFO speedyG: Job #18 terminó con código 0
+2026-12-01T08:06:04.513476Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.513556Z  INFO speedyG: Job #19 ejecutando: echo tc019_e_15
+2026-12-01T08:06:04.515854Z  INFO speedyG: Job #19 terminó con código 0
+2026-12-01T08:06:04.541249Z  INFO speedyG: Job #20 ejecutando: echo tc019_e_16
+2026-12-01T08:06:04.543752Z  INFO speedyG: Job #20 terminó con código 0
+2026-12-01T08:06:04.569142Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.569219Z  INFO speedyG: Job #21 ejecutando: echo tc019_e_17
+2026-12-01T08:06:04.571723Z  INFO speedyG: Job #21 terminó con código 0
+2026-12-01T08:06:04.596902Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Connection reset by peer (os error 104)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.596986Z  INFO speedyG: Job #22 ejecutando: echo tc019_e_18
+2026-12-01T08:06:04.599468Z  INFO speedyG: Job #22 terminó con código 0
+2026-12-01T08:06:04.624508Z  INFO speedyG: Job #23 ejecutando: echo tc019_e_19
+2026-12-01T08:06:04.627126Z  INFO speedyG: Job #23 terminó con código 0
+2026-12-01T08:06:04.651939Z  WARN speedyG: Cliente desconectado o error al enviar respuesta (Broken pipe (os error 32)); el estado ya aplicado en el scheduler se conserva
+2026-12-01T08:06:04.652018Z  INFO speedyG: Job #24 ejecutando: echo tc019_e_20
+2026-12-01T08:06:04.654542Z  INFO speedyG: Job #24 terminó con código 0
+2026-12-01T08:06:06.721536Z  INFO speedyG: Job #25 ejecutando: echo tc019_final
+2026-12-01T08:06:06.724892Z  INFO speedyG: Job #25 terminó con código 0
