@@ -1,0 +1,16 @@
+2026-12-01T05:54:58.183233Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-010-20261130-235455-4726-wT2a46.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=34253 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-010-20261130-235455-4726-data-jKYQWR
+2026-12-01T05:54:58.183494Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-010-20261130-235455-4726-wT2a46.sock
+2026-12-01T05:54:58.183577Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:34253
+2026-12-01T05:54:58.183624Z  INFO speedyG::persistence: SQLite sin datos previos; se intentará el respaldo JSON
+2026-12-01T05:54:58.183674Z  INFO speedyG::persistence: No hay datos previos; se inicia un Scheduler vacío
+2026-12-01T05:55:01.023474Z  INFO speedyG: Job #1 ejecutando: echo remoto_ok
+2026-12-01T05:55:01.030806Z  INFO speedyG: Job #1 terminó con código 0
+2026-12-01T05:55:03.993016Z  INFO speedyG: Job #2 ejecutando: sleep 20
+2026-12-01T05:55:05.264359Z  INFO speedyG: Job #2 cancelado
+2026-12-01T05:55:05.264803Z  INFO speedyG::executor: Enviando SIGTERM al grupo de procesos pid=4919 pgid=-4919 grace_ms=5000
+2026-12-01T05:55:05.266431Z  INFO speedyG: Job #2 ya estaba cancelado; cerrando ciclo tras wait_child
+2026-12-01T05:55:05.291485Z  INFO speedyG::executor: Grupo de procesos terminado tras SIGTERM pid=4919 pgid=-4919
+2026-12-01T05:55:07.104154Z  INFO speedyG: Job #3 ejecutando: echo local_ok
+2026-12-01T05:55:07.107826Z  INFO speedyG: Job #3 terminó con código 0
+2026-12-01T05:55:09.760431Z  WARN speedyG: Cancelación rechazada: Job #2 ya estaba cancelado
+2026-12-01T05:55:10.300423Z  WARN speedyG: Cancelación rechazada: Job #2 ya estaba cancelado

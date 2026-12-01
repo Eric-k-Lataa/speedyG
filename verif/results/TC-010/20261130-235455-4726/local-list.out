@@ -1,0 +1,4 @@
+--- Historial ---
+Job #1: echo remoto_ok [Succeeded] (exit code: 0)
+Job #2: sleep 20 [Canceled]
+Job #3: echo local_ok [Succeeded] (exit code: 0)

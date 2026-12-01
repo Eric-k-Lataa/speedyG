@@ -1,0 +1,6 @@
+result=BLOCKED
+pass=7
+fail=0
+blocked=1
+date=2026-11-30 23:51:44 CST
+run_dir=/home/elataa/Documents/Workspace/speedyG/verif/results/TC-010/20261130-235132-3775

@@ -1,0 +1,5 @@
+2026-12-01T05:51:34.899354Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=21999 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-010-20261130-235132-3775-data-4aYf2G
+2026-12-01T05:51:34.899658Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock
+2026-12-01T05:51:34.899746Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:21999
+2026-12-01T05:51:34.899786Z  INFO speedyG::persistence: SQLite sin datos previos; se intentará el respaldo JSON
+2026-12-01T05:51:34.899816Z  INFO speedyG::persistence: No hay datos previos; se inicia un Scheduler vacío

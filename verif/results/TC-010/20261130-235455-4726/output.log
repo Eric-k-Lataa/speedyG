@@ -1,0 +1,82 @@
+========================================
+TC-010  —  run 20261130-235455-4726
+========================================
+tc_id=TC-010
+run_id=20261130-235455-4726
+date=2026-11-30 23:54:55 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=Makena
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=erick
+commit=d9c0cf05c9a8f5f96021309a10d1af39bdb7bde1
+socket=/tmp/speedyg-TC-010-20261130-235455-4726-wT2a46.sock
+data_dir=/tmp/speedyg-TC-010-20261130-235455-4726-data-jKYQWR
+db=/tmp/speedyg-TC-010-20261130-235455-4726-data-jKYQWR/speedyg.db
+json=/tmp/speedyg-TC-010-20261130-235455-4726-data-jKYQWR/scheduler.json
+daemon_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyG
+client_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyg
+========================================
+
+[0] Entorno remoto
+
+[1] Arranque del daemon
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --tcp-enabled true --tcp-host 192.168.1.26 --tcp-port 34253 --tcp-allowlist 192.168.1.21
+[INFO] Socket: /tmp/speedyg-TC-010-20261130-235455-4726-wT2a46.sock
+[INFO] PID del daemon: 4787
+[PASS] Daemon disponible (PID 4787).
+[PASS] Configuración efectiva del daemon: tcp_enabled=true tcp_host=192.168.1.26 tcp_port=34253
+[PASS] [1a] daemon.log registra la escucha TCP en 192.168.1.26:34253
+[PASS] [1b] daemon.log registra la escucha en el Unix socket
+
+[2] Red privada / VPN (RNF-26)
+[PASS] [2a] La IP de escucha (192.168.1.26) es privada/VPN
+[PASS] [2b] La IP del cliente (192.168.1.21) es privada/VPN y es la única autorizada
+[PASS] [2c] El puerto 34253 escucha solo en 192.168.1.26 (no en 0.0.0.0, '*' ni '[::]')
+
+[3] health remoto
+[PASS] [3a] 'health' remoto responde status=active (código 0, 666 ms)
+[PASS] [3b] 'health' remoto en menos de 5000 ms
+
+[4] Envío, consulta y listado remotos
+[PASS] [4a] Envío remoto: 'Job #N encolado correctamente' (id: 1, código 0, 513 ms)
+[PASS] [4b] 'status <id>' remoto responde con el trabajo #1 (código 0, 739 ms)
+[PASS] [4c] El trabajo remoto termina en Succeeded con 'exit code: 0'
+[PASS] [4d] 'list' remoto incluye el trabajo #1 (código 0, 505 ms)
+
+[5] Cancelación remota
+[PASS] [5a] Envío remoto de 'sleep 20' (id: 2)
+[PASS] [5b] El trabajo largo pasa a Running (visto por el cliente remoto)
+[PASS] [5c] 'cancel' remoto: 'Job #2 cancelado correctamente' (código 0, 576 ms)
+[PASS] [5d] La cancelación remota es visible de inmediato por Unix socket (Canceled)
+[PASS] [5e] Estado final remoto del trabajo cancelado: Canceled
+
+[6] Comparación Unix socket vs TCP (RF-19)
+[PASS] [6a] status del trabajo remoto #1: respuesta idéntica por Unix socket y por TCP
+[PASS] [6b] status del trabajo cancelado #2: respuesta idéntica por Unix socket y por TCP
+[PASS] [6c] Envío local: mismo formato de respuesta que el remoto (id: 3)
+[PASS] [6d] Los IDs son únicos y consecutivos entre transportes (remoto: 1, 2; local: 3)
+[PASS] [6e] El trabajo enviado localmente es visible y termina por TCP (Succeeded)
+[PASS] [6f] status del trabajo local #3: respuesta idéntica por Unix socket y por TCP
+[PASS] [6g] list: respuesta idéntica por Unix socket y por TCP
+[PASS] [6h] status canceled (filtro por estado): respuesta idéntica por Unix socket y por TCP
+[PASS] [6i] Error 'status 999999': mismo código de salida por ambos transportes (local 4, remoto 4)
+[PASS] [6j] mensaje de error de 'status 999999': respuesta idéntica por Unix socket y por TCP
+[PASS] [6k] Cancelar un trabajo ya cancelado: mismo código por ambos transportes (local 0, remoto 0)
+[PASS] [6l] respuesta de cancelar un trabajo ya cancelado: respuesta idéntica por Unix socket y por TCP
+
+[7] Estado final y daemon.log
+[PASS] [7a] El daemon sigue operativo (proceso vivo y health OK por Unix socket y por TCP)
+[PASS] [7b] daemon.log no contiene errores críticos (ERROR, panicked)
+[PASS] [7c] No hubo conexiones TCP rechazadas por la allow-list (solo el cliente autorizado se conectó)
+[PASS] [7d] El caso se completó en menos de 60 s (15 s)
+
+========================================
+RESULTADO: PASS
+PASS: 34  FAIL: 0  BLOCKED: 0
+========================================
+
+[INFO] Deteniendo daemon PID 4787...
