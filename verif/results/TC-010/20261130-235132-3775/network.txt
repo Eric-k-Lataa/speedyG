@@ -1,0 +1,11 @@
+# IPs del servidor
+192.168.1.26 2806:310:158:3881:b260:88ff:fe72:6ea1 2806:310:158:3881:46d1:c7af:dfc4:3ff5 
+# Sockets en escucha
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*   
+LISTEN 0      128     192.168.1.26:21999      0.0.0.0:*   
+LISTEN 0      4096           [::1]:631           [::]:*   
+# Ruta del cliente hacia el servidor
+192.168.1.26 via 172.20.160.1 dev eth0 src 172.20.164.89 uid 1000 
+    cache 
+# Allow-list configurada: 172.20.164.89

@@ -1,0 +1,16 @@
+# status inmediato
+Job #1: echo remoto_ok [Succeeded] (exit code: 0)
+  ├─ Recibido:  2026-12-01 05:55:01 UTC
+  ├─ Iniciado:  2026-12-01 05:55:01 UTC
+  └─ Finalizado: 2026-12-01 05:55:01 UTC
+  [stdout]:
+    │ remoto_ok
+
+# status final
+Job #1: echo remoto_ok [Succeeded] (exit code: 0)
+  ├─ Recibido:  2026-12-01 05:55:01 UTC
+  ├─ Iniciado:  2026-12-01 05:55:01 UTC
+  └─ Finalizado: 2026-12-01 05:55:01 UTC
+  [stdout]:
+    │ remoto_ok
+

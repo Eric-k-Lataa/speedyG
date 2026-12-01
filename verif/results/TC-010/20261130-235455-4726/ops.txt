@@ -1,0 +1,28 @@
+health: rc=0 ms=666 args=health
+submit: rc=0 ms=513 args=echo remoto_ok
+status-1: rc=0 ms=739 args=status 1
+rwait-1: rc=0 ms=572 args=status 1
+status-2: rc=0 ms=502 args=status 1
+list: rc=0 ms=505 args=list
+submit-long: rc=0 ms=539 args=sleep 20
+rwait-2: rc=0 ms=663 args=status 2
+cancel: rc=0 ms=576 args=cancel 2
+local-cancel-status: rc=0 args=status 2
+cancel-status: rc=0 ms=588 args=status 2
+local-status-short: rc=0 args=status 1
+remote-status-short: rc=0 ms=549 args=status 1
+local-status-long: rc=0 args=status 2
+remote-status-long: rc=0 ms=569 args=status 2
+local-submit: rc=0 args=echo local_ok
+rwait-3: rc=0 ms=436 args=status 3
+local-status-local: rc=0 args=status 3
+remote-status-local: rc=0 ms=469 args=status 3
+local-list: rc=0 args=list
+remote-list: rc=0 ms=516 args=list
+local-filter: rc=0 args=status canceled
+remote-filter: rc=0 ms=493 args=status canceled
+local-err: rc=4 args=status 999999
+remote-err: rc=4 ms=596 args=status 999999
+local-cancel-again: rc=0 args=cancel 2
+remote-cancel-again: rc=0 ms=558 args=cancel 2
+health-end: rc=0 ms=546 args=health
