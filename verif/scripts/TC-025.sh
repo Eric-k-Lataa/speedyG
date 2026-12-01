@@ -19,7 +19,8 @@
 #   - RNF-33:         sin sockets, descriptores ni procesos residuales.
 #
 # Transporte: el cliente `speedyg` solo usa el socket Unix. Los clientes TCP se
-# emulan con verif/scripts/lib/net_probe.py (mismo mensaje v=<M>.<m>|<cmd>\n).
+# emulan con verif/scripts/lib/net_probe.py (mismo sobre JSON que el cliente:
+# {"version":"<M>.<m>","command":"<cmd>"}\n).
 #
 # Resultados en:
 #   verif/results/TC-025/<AAAAMMDD-HHMMSS-PID>/
@@ -37,7 +38,8 @@ QUEUE_CAP=6
 MAX_CLIENTS=10
 JOB_CMD=(sleep 3025)
 JOB_PATTERN="sleep 3025"
-SAMPLE_INTERVAL=0.2
+SAMPLE_INTERVAL=0.1
+MIN_SAMPLES=20          # evidencia mínima para el análisis de RNF-07 / RNF-27
 REJECT_MAX_MS=3000      # tiempo máximo de respuesta de un rechazo
 CONCURRENT_MAX_MS=10000 # tiempo máximo de un envío concurrente aceptado
 FD_TOLERANCE=10
@@ -117,7 +119,7 @@ now_ms() { date +%s%3N; }
 tcp_cmd() {
     local payload
     payload=$(mktemp)
-    printf 'v=%s|%s\n' "$PROTO_VER" "$*" > "$payload"
+    printf '{"version":"%s","command":"%s"}\n' "$PROTO_VER" "$*" > "$payload"
     python3 "$PROBE_PY" --tcp "$TCP_ADDR" --payload-file "$payload" --eof --idle 3 2>/dev/null
     local rc=$?
     rm -f "$payload"
@@ -416,6 +418,13 @@ done
 check "[F3] Los 5 trabajos cancelados están en Canceled (ok: $CANC_NOW/5)" \
     "$([[ "$CANC_NOW" -eq 5 ]] && echo 0 || echo 1)"
 
+# Garantizar un mínimo de muestras aunque el daemon sea rápido (máx. ~20 s).
+i=0
+while [[ "$(grep -c 'states=' "$STATUS_SAMPLES" 2>/dev/null || true)" -lt "$MIN_SAMPLES" && $i -lt 100 ]]; do
+    sleep 0.2
+    i=$((i + 1))
+done
+
 # Detener el muestreo y analizar
 rm -f "$SAMPLING_FLAG"
 wait "$SAMPLER_PID" 2>/dev/null || true
@@ -485,7 +494,7 @@ fi
 cat "$RUN_DIR/max-concurrency.txt" >> "$LOG"
 
 check "[RNF-07] Se tomaron muestras suficientes de status (muestras: $N_SAMPLES)" \
-    "$([[ "$N_SAMPLES" -ge 20 ]] && echo 0 || echo 1)"
+    "$([[ "$N_SAMPLES" -ge "$MIN_SAMPLES" ]] && echo 0 || echo 1)"
 check "[RNF-07] Nunca hubo más de $MAX_CURRENT trabajos Running en status (máximo: ${MAX_RUN_STATUS:-?})" \
     "$([[ "${MAX_RUN_STATUS:-99}" -le "$MAX_CURRENT" ]] && echo 0 || echo 1)"
 if [[ $HAS_PGREP -eq 1 ]]; then

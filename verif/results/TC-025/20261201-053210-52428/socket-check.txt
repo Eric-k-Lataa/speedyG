@@ -1,0 +1,4 @@
+socket_path=/tmp/speedyg-TC-025-20261201-053210-52428-BuhMUL.sock
+socket_gone=1
+tcp_addr=127.0.0.1:59061
+tcp_port_closed=1

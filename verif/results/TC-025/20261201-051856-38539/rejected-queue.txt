@@ -1,0 +1,8 @@
+R1 transporte=unix ms=14
+  respuesta: Job #8 encolado correctamente 
+R2 transporte=tcp ms=62
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+R3 transporte=unix ms=14
+  respuesta: Job #7 encolado correctamente 
+R4 transporte=tcp ms=62
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 

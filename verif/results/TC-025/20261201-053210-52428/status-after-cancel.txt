@@ -1,0 +1,11 @@
+--- Pendientes / En ejecución ---
+Job #3: sleep 3025 [Running]
+Job #7: sleep 3025 [Running]
+Job #8: sleep 3025 [Running]
+Job #9: sleep 3025 [Queued]
+--- Historial ---
+Job #1: sleep 3025 [Canceled]
+Job #4: sleep 3025 [Canceled]
+Job #6: sleep 3025 [Canceled]
+Job #2: sleep 3025 [Canceled]
+Job #5: sleep 3025 [Canceled]

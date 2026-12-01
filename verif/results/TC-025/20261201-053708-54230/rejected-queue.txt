@@ -1,0 +1,8 @@
+R1 transporte=unix ms=9
+  respuesta: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio 
+R2 transporte=tcp ms=37
+  respuesta: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio 
+R3 transporte=unix ms=7
+  respuesta: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio 
+R4 transporte=tcp ms=36
+  respuesta: Error al enviar 'sleep': la cola está llena (capacidad: 6). Espera a que se libere un espacio 

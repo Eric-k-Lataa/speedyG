@@ -1,0 +1,18 @@
+C1 transporte=unix ms=28 id=2 status_ok=1
+  respuesta: Job #2 encolado correctamente 
+  status:    Job #2: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C2 transporte=unix ms=28 id=1 status_ok=1
+  respuesta: Job #1 encolado correctamente 
+  status:    Job #1: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C3 transporte=unix ms=31 id=3 status_ok=1
+  respuesta: Job #3 encolado correctamente 
+  status:    Job #3: sleep 3025 [Running]   ├─ Recibido:  2026-12-01 11:18:57 UTC   ├─ Iniciado:  2026-12-01 11:18:57 UTC   └─ Finalizado: En curso / No finalizado 
+C4 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
+C5 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
+C6 transporte=tcp ms=90 id=none status_ok=0
+  respuesta: Error de protocolo: Mensaje JSON inválido o mal formado (se esperaba {"version":"<major>.<minor>","command":"..."}): expected value at line 1 column 1 
+  status:     
