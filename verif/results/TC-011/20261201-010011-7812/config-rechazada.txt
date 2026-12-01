@@ -1,0 +1,35 @@
+# 2a: tcp_host=0.0.0.0 (todas las interfaces)
+tcp_host=0.0.0.0 via=flag tcp_port=33854
+rc=1 (1 = configuración rechazada; 124 = el daemon arrancó)
+listener_en_puerto=ninguno
+socket_unix_creado=0
+stderr: Error al cargar configuración: Config: 'tcp_host' (0.0.0.0) no es loopback y requiere una allow-list configurada (A3-09) 
+
+# 2b: tcp_host=:: (todas las interfaces IPv6)
+tcp_host=:: via=flag tcp_port=38031
+rc=1 (1 = configuración rechazada; 124 = el daemon arrancó)
+listener_en_puerto=ninguno
+socket_unix_creado=0
+stderr: Error al cargar configuración: Config: 'tcp_host' (::) no es loopback y requiere una allow-list configurada (A3-09) 
+
+# 2c: tcp_host=8.8.8.8 (IP pública)
+tcp_host=8.8.8.8 via=flag tcp_port=26843
+rc=1 (1 = configuración rechazada; 124 = el daemon arrancó)
+listener_en_puerto=ninguno
+socket_unix_creado=0
+stderr: Error al cargar configuración: Config: 'tcp_host' (8.8.8.8) no es loopback y requiere una allow-list configurada (A3-09) 
+
+# 2d: tcp_host=0.0.0.0 por SPEEDYG_TCP_HOST
+tcp_host=0.0.0.0 via=env tcp_port=38686
+rc=1 (1 = configuración rechazada; 124 = el daemon arrancó)
+listener_en_puerto=ninguno
+socket_unix_creado=0
+stderr: Error al cargar configuración: Config: 'tcp_host' (0.0.0.0) no es loopback y requiere una allow-list configurada (A3-09) 
+
+# 2e: tcp_host=192.168.1.26 (IP privada, sin allow-list)
+tcp_host=192.168.1.26 via=flag tcp_port=22994
+rc=1 (1 = configuración rechazada; 124 = el daemon arrancó)
+listener_en_puerto=ninguno
+socket_unix_creado=0
+stderr: Error al cargar configuración: Config: 'tcp_host' (192.168.1.26) no es loopback y requiere una allow-list configurada (A3-09) 
+

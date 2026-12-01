@@ -1,0 +1,6 @@
+2026-12-01T07:00:19.151251Z  INFO speedyG: Configuración cargada socket_path=/tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock tcp_enabled=true tcp_host=192.168.1.26 tcp_port=38620 queue_cap=3 max_current=3 grace_ms=5000 data_dir=/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw
+2026-12-01T07:00:19.151566Z  INFO speedyG: Demonio speedyG escuchando en /tmp/speedyg-TC-011-20261201-010011-7812-1FMsMF.sock
+2026-12-01T07:00:19.151714Z  INFO speedyG: Demonio speedyG escuchando por TCP en 192.168.1.26:38620
+2026-12-01T07:00:19.153732Z  INFO speedyG::persistence: Scheduler recuperado desde SQLite (/tmp/speedyg-TC-011-20261201-010011-7812-data-pvKeKw/speedyg.db): 0 en cola, 0 en historial
+2026-12-01T07:00:20.247707Z  INFO speedyG: Job #1 ejecutando: echo autorizado_ok
+2026-12-01T07:00:20.249960Z  INFO speedyG: Job #1 terminó con código 0
