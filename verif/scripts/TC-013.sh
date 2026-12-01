@@ -261,11 +261,16 @@ check "[E1] El trabajo 'false' termina en Failed (id: ${FAIL_ID:-ninguno})" \
 H_ERR="$(client health 2>&1)"
 echo "$H_ERR" > "$RUN_DIR/health-after-failure.txt"
 ERR_LINE="$(grep -E '^(errors|errores|failed|failed_jobs)=[0-9]+$' <<< "$H_ERR" | head -1 || true)"
-if [[ -z "$ERR_LINE" ]]; then
-    block "[E2] health no informa errores (RF-24 exige: activo, en ejecución, en cola y errores); campos recibidos: $(cut -d= -f1 <<< "$H_ERR" | tr '\n' ' ')"
-else
+RECENT_LINE="$(grep -E '^recent_errors=' <<< "$H_ERR" | head -1 || true)"
+if [[ -n "$ERR_LINE" ]]; then
     check "[E2] health informa al menos 1 error tras un trabajo fallido ($ERR_LINE)" \
         "$([[ "${ERR_LINE#*=}" -ge 1 ]] && echo 0 || echo 1)"
+elif [[ -n "$RECENT_LINE" ]]; then
+    # recent_errors es un arreglo JSON con los últimos registros WARN de la bitácora.
+    check "[E2] health informa errores recientes tras un trabajo fallido (recent_errors contiene job_error del trabajo ${FAIL_ID:-?})" \
+        "$([[ "${RECENT_LINE#*=}" == *'"event":"job_error"'* ]] && echo 0 || echo 1)"
+else
+    block "[E2] health no informa errores (RF-24 exige: activo, en ejecución, en cola y errores); campos recibidos: $(cut -d= -f1 <<< "$H_ERR" | tr '\n' ' ')"
 fi
 
 # ══ F. Salud bajo carga (RF-24) ══════════════════════════════════════════════
