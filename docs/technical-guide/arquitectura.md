@@ -133,6 +133,8 @@ El cierre del servicio debe coordinar la recepción de nuevas solicitudes, la su
 
 ## 9. Modelo básico de amenazas (RNF-16)
 
+Resumen de diseño. El análisis completo, con activos, actores, superficie de ataque, mitigaciones verificadas y riesgos residuales, está en [`threat-model.md`](threat-model.md).
+
 | Amenaza | Riesgo | Mitigación prevista |
 |---|---|---|
 | Acceso desde fuera de la red privada | Uso del servicio por personas fuera de la red autorizada | Restringir el acceso al servicio a los equipos conectados a la VPN |
