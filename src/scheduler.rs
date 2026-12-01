@@ -89,6 +89,27 @@ impl Scheduler {
             .and_then(|j| j.get_request_id().map(ToString::to_string))
     }
 
+    /// Asigna la IP/origen del cliente original a un trabajo (A3-16)
+    pub fn set_job_client_ip(&mut self, id: u32, client_ip: String) -> bool {
+        if let Some(job) = self
+            .queue
+            .iter_mut()
+            .chain(self.history.iter_mut())
+            .find(|j| j.get_id() == id)
+        {
+            job.set_client_ip(Some(client_ip));
+            true
+        } else {
+            false
+        }
+    }
+
+    /// Obtiene la IP/origen del cliente original asociado a un trabajo (A3-16)
+    pub fn get_job_client_ip(&self, id: u32) -> Option<String> {
+        self.get_job(id)
+            .and_then(|j| j.get_client_ip().map(ToString::to_string))
+    }
+
     /// Asigna el PID del sistema operativo a un trabajo en ejecución
     pub fn set_job_pid(&mut self, id: u32, pid: u32) -> bool {
         if let Some(job) = self.queue.iter_mut().find(|j| j.get_id() == id) {
@@ -193,6 +214,34 @@ impl Scheduler {
     pub fn start_next_job(&mut self, max_current: usize) -> Option<(u32, String)> {
         self.start_next_job_with_req(max_current)
             .map(|(id, cmd, _req_id)| (id, cmd))
+    }
+
+    /// Inicia el siguiente trabajo devolviendo `request_id` y `client_ip` originales (A3-16 / RNF-22)
+    pub fn start_next_job_with_context(
+        &mut self,
+        max_current: usize,
+    ) -> Option<(u32, String, Option<String>, Option<String>)> {
+        let running = self
+            .queue
+            .iter()
+            .filter(|job| matches!(job.get_state(), JobState::Running))
+            .count();
+        if running >= max_current {
+            return None;
+        }
+
+        let job = self
+            .queue
+            .iter_mut()
+            .find(|job| matches!(job.get_state(), JobState::Queued))?;
+        let id = job.get_id();
+        let command = job.get_command_line();
+        let req_id = job.get_request_id().map(ToString::to_string);
+        let client_ip = job.get_client_ip().map(ToString::to_string);
+
+        job.transition(JobEvent::CapacityAvailable);
+
+        Some((id, command, req_id, client_ip))
     }
 
     /// Inicia el siguiente trabajo devolviendo también su `request_id` original (RNF-22)

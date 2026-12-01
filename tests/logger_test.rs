@@ -45,3 +45,57 @@ fn escribe_eventos_jsonl_con_correlacion_y_sin_secretos() {
 
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn correlaciona_origen_solicitud_y_redacta_secretos() {
+    let dir = std::env::temp_dir().join(format!("speedyg_logger_a3_16_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+
+    let logger = EventLogger::new(dir.to_str().unwrap()).expect("Debe crear EventLogger");
+    let req_id = logger.next_request_id();
+    let origin = "192.168.1.42";
+
+    logger.warn_with_origin(
+        "tcp_connection_rejected",
+        None,
+        Some("10.0.0.99"),
+        None,
+        "Conexión TCP rechazada desde IP no autorizada 10.0.0.99",
+    );
+    logger.info_with_origin(
+        "request_received",
+        Some(&req_id),
+        Some(origin),
+        None,
+        "Solicitud recibida con SPEEDYG_TCP_ALLOWLIST=192.168.1.0/24 TOKEN=secreto123",
+    );
+    logger.info_with_origin(
+        "job_queued",
+        Some(&req_id),
+        Some(origin),
+        Some(12),
+        "Trabajo #12 encolado",
+    );
+    logger.info_with_origin(
+        "client_disconnected",
+        Some(&req_id),
+        Some(origin),
+        None,
+        "Cliente desconectado",
+    );
+
+    let content = fs::read_to_string(logger.path()).expect("Debe leer events.jsonl");
+    let lines: Vec<&str> = content.lines().collect();
+    assert_eq!(lines.len(), 4);
+
+    assert!(content.contains("\"client_ip\":\"192.168.1.42\""));
+    assert!(content.contains("\"client_ip\":\"10.0.0.99\""));
+    assert!(content.contains("\"event\":\"client_disconnected\""));
+    assert!(content.contains("\"job_id\":12"));
+    // RNF-15: nunca deben quedar secretos ni variables de entorno sin redactar
+    assert!(!content.contains("secreto123"));
+    assert!(!content.contains("192.168.1.0/24"));
+    assert!(content.contains("[REDACTED]"));
+
+    let _ = fs::remove_dir_all(&dir);
+}

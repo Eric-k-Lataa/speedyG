@@ -92,7 +92,7 @@ que el proyecto exige.
 
 - Garantía de consistencia: un trabajo solo puede estar en un estado válido a la vez
 - Minimiza la contención de hilos y el consumo de CPU/memoria bajo alta carga
-- Facilita la implementación de timeouts, reintentos y cancelaciones seguras
+- Facilita la implementación de timeouts y cancelaciones seguras
 
 **Negativas**
 
