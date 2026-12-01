@@ -224,8 +224,7 @@ async fn handle_client<S>(
                                     .rev()
                                     .filter_map(|line| serde_json::from_str(line).ok())
                                     .filter(|record: &serde_json::Value| {
-                                        record.get("level").and_then(|v| v.as_str())
-                                            == Some("WARN")
+                                        record.get("level").and_then(|v| v.as_str()) == Some("WARN")
                                     })
                                     .take(3)
                                     .collect();
