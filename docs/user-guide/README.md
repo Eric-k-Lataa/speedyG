@@ -255,3 +255,19 @@ Para cerrar el issue #83 hace falta que alguien ajeno al equipo siga **solo esta
 | Pasos donde se atoró | Algunas ocasiones olvido colocar el comando completo para enviar ordenes al Daemon o problemas con la g|
 | Correcciones aplicadas | Marcar la diferencia entre g y G. |
 
+
+## 12. Control de acceso TCP y bloqueo temporal (A3-09)
+
+Por seguridad, el listener TCP de `speedyG` restringe el origen de las conexiones remotas mediante una lista de redes autorizadas (`allowed_networks` / `--tcp-allowlist`) en formato IP o CIDR (IPv4 e IPv6):
+
+- **Sin `allowed_networks` configurada:** el servicio acepta únicamente conexiones provenientes de `localhost` (`127.0.0.1` / `::1`).
+- **Validación estricta al arrancar:** el demonio rechaza iniciar si se incluyen rangos públicos en `allowed_networks` (p. ej. `8.8.8.8/32` o `0.0.0.0/0`) o si se configura una interfaz no-loopback (`0.0.0.0` o IP LAN/VPN) sin una `allow-list` válida.
+- **Cierre inmediato:** cualquier conexión TCP desde una IP fuera de las subredes permitidas se cierra de inmediato antes de leer datos y se registra en `events.jsonl` sin volcar su contenido.
+
+### Política de bloqueo temporal
+
+Para mitigar intentos repetidos desde orígenes no autorizados:
+
+- **Umbral de rechazos (`max_rejected_attempts` / `SPEEDYG_MAX_REJECTED_ATTEMPTS`):** tras **5** intentos consecutivos rechazados desde una misma IP (valor por defecto), el servicio bloquea temporalmente dicha dirección.
+- **Duración del bloqueo (`block_duration_secs` / `SPEEDYG_BLOCK_DURATION_SECS`):** durante **60 segundos** (valor por defecto), cualquier nueva conexión desde la IP bloqueada se descarta de inmediato (`tcp_connection_blocked`).
+- **Restablecimiento:** una vez transcurrida la ventana de bloqueo, el contador de intentos rechazados de esa IP se reinicia a cero en su siguiente conexión.

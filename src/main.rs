@@ -1,4 +1,4 @@
-use speedyG::config::Config;
+use speedyG::config::{Config, IpNetwork};
 use speedyG::executor::Executor;
 use speedyG::logger::EventLogger;
 use speedyG::parser::parse_with_limits;
@@ -6,16 +6,17 @@ use speedyG::persistence::{cargar_scheduler, guardar_scheduler};
 use speedyG::protocol::parse_and_validate_header;
 use speedyG::scheduler::{CancelOutcome, Scheduler};
 use speedyG::state_machine::JobState;
+use std::collections::HashMap;
 use std::fs;
 use std::net::{IpAddr, SocketAddr};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncWrite, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, UnixListener};
 use tokio::signal::unix::{signal, SignalKind};
 use tokio::sync::Semaphore;
-use tokio::time::{timeout, Duration};
+use tokio::time::timeout;
 use tracing::{error, info, warn};
 
 type SharedScheduler = Arc<Mutex<Scheduler>>;
@@ -33,11 +34,89 @@ fn persistir(sched: &Scheduler) {
     }
 }
 
-fn peer_allowed(peer: &SocketAddr, allowlist: &[IpAddr]) -> bool {
-    if allowlist.is_empty() {
-        return true;
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum AccessDecision {
+    Allowed,
+    Rejected {
+        attempts: u32,
+        newly_blocked: bool,
+        block_duration_secs: u64,
+    },
+    TemporarilyBlocked {
+        remaining_secs: u64,
+    },
+}
+
+#[derive(Debug, Clone)]
+struct IpAttemptState {
+    rejected_count: u32,
+    blocked_until: Option<Instant>,
+}
+
+struct TcpAccessGuard {
+    allowlist: Vec<IpNetwork>,
+    max_rejected_attempts: u32,
+    block_duration: Duration,
+    attempts: HashMap<IpAddr, IpAttemptState>,
+}
+
+impl TcpAccessGuard {
+    fn new(
+        allowlist: Vec<IpNetwork>,
+        max_rejected_attempts: u32,
+        block_duration_secs: u64,
+    ) -> Self {
+        Self {
+            allowlist,
+            max_rejected_attempts,
+            block_duration: Duration::from_secs(block_duration_secs),
+            attempts: HashMap::new(),
+        }
     }
-    allowlist.contains(&peer.ip())
+
+    fn is_ip_authorized(&self, ip: IpAddr) -> bool {
+        // A3-09: sin allow-list configurada, únicamente se acepta localhost
+        if self.allowlist.is_empty() {
+            return ip.is_loopback();
+        }
+        self.allowlist.iter().any(|net| net.contains(ip))
+    }
+
+    fn evaluate(&mut self, peer: &SocketAddr, now: Instant) -> AccessDecision {
+        let ip = peer.ip();
+
+        if let Some(state) = self.attempts.get_mut(&ip) {
+            if let Some(until) = state.blocked_until {
+                if now < until {
+                    let remaining_secs = until.saturating_duration_since(now).as_secs().max(1);
+                    return AccessDecision::TemporarilyBlocked { remaining_secs };
+                }
+                state.blocked_until = None;
+                state.rejected_count = 0;
+            }
+        }
+
+        if self.is_ip_authorized(ip) {
+            return AccessDecision::Allowed;
+        }
+
+        let state = self.attempts.entry(ip).or_insert(IpAttemptState {
+            rejected_count: 0,
+            blocked_until: None,
+        });
+        state.rejected_count += 1;
+
+        let newly_blocked = state.rejected_count >= self.max_rejected_attempts;
+        if newly_blocked {
+            state.blocked_until = Some(now + self.block_duration);
+        }
+
+        AccessDecision::Rejected {
+            attempts: state.rejected_count,
+            newly_blocked,
+            block_duration_secs: self.block_duration.as_secs(),
+        }
+    }
 }
 
 async fn read_message_line<R>(
@@ -880,6 +959,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         None
     };
 
+    let mut tcp_guard = TcpAccessGuard::new(
+        cfg.tcp_allowlist.clone(),
+        cfg.max_rejected_attempts,
+        cfg.block_duration_secs,
+    );
+
     // Scheduler compartido entre las conexiones. Se carga de SQLite/JSON.
     let mut sched = cargar_scheduler();
     sched.set_queue_cap(cfg.queue_cap);
@@ -934,10 +1019,46 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         continue;
                     }
                 };
-                if !peer_allowed(&peer_addr, &cfg.tcp_allowlist) {
-                    warn!("Conexión TCP rechazada por allow-list desde {}", peer_addr);
-                    drop(stream);
-                    continue;
+                // A3-09: validar IP de origen antes de leer datos y registrar rechazos sin volcar payload
+                match tcp_guard.evaluate(&peer_addr, Instant::now()) {
+                    AccessDecision::Allowed => {}
+                    AccessDecision::Rejected {
+                        attempts,
+                        newly_blocked,
+                        block_duration_secs,
+                    } => {
+                        let reason = if newly_blocked {
+                            format!(
+                                "Conexión TCP rechazada desde IP no autorizada {} (intento {}/{}); IP bloqueada temporalmente por {}s",
+                                peer_addr.ip(),
+                                attempts,
+                                cfg.max_rejected_attempts,
+                                block_duration_secs
+                            )
+                        } else {
+                            format!(
+                                "Conexión TCP rechazada desde IP no autorizada {} (intento {}/{})",
+                                peer_addr.ip(),
+                                attempts,
+                                cfg.max_rejected_attempts
+                            )
+                        };
+                        warn!("{}", reason);
+                        event_logger.warn("tcp_connection_rejected", None, None, &reason);
+                        drop(stream);
+                        continue;
+                    }
+                    AccessDecision::TemporarilyBlocked { remaining_secs } => {
+                        let reason = format!(
+                            "Conexión TCP rechazada desde IP bloqueada temporalmente {} ({}s restantes)",
+                            peer_addr.ip(),
+                            remaining_secs
+                        );
+                        warn!("{}", reason);
+                        event_logger.warn("tcp_connection_blocked", None, None, &reason);
+                        drop(stream);
+                        continue;
+                    }
                 }
                 if shutting_down.load(Ordering::SeqCst) {
                     let mut stream = stream;
@@ -1089,4 +1210,72 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     info!("Demonio speedyG detenido de forma limpia.");
     Ok(())
+}
+
+#[cfg(test)]
+mod tcp_access_tests {
+    use super::*;
+
+    #[test]
+    fn empty_allowlist_permits_only_localhost() {
+        let mut guard = TcpAccessGuard::new(Vec::new(), 3, 60);
+        let local: SocketAddr = "127.0.0.1:40000".parse().unwrap();
+        let lan: SocketAddr = "192.168.1.50:40001".parse().unwrap();
+        let now = Instant::now();
+
+        assert_eq!(guard.evaluate(&local, now), AccessDecision::Allowed);
+        assert!(matches!(
+            guard.evaluate(&lan, now),
+            AccessDecision::Rejected {
+                attempts: 1,
+                newly_blocked: false,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn blocks_ip_temporarily_after_max_rejected_attempts() {
+        let allow: Vec<IpNetwork> = vec!["192.168.1.0/24".parse().unwrap()];
+        let mut guard = TcpAccessGuard::new(allow, 3, 30);
+        let attacker: SocketAddr = "10.10.10.99:51234".parse().unwrap();
+        let t0 = Instant::now();
+
+        assert!(matches!(
+            guard.evaluate(&attacker, t0),
+            AccessDecision::Rejected {
+                attempts: 1,
+                newly_blocked: false,
+                ..
+            }
+        ));
+        assert!(matches!(
+            guard.evaluate(&attacker, t0 + Duration::from_secs(1)),
+            AccessDecision::Rejected {
+                attempts: 2,
+                newly_blocked: false,
+                ..
+            }
+        ));
+        assert!(matches!(
+            guard.evaluate(&attacker, t0 + Duration::from_secs(2)),
+            AccessDecision::Rejected {
+                attempts: 3,
+                newly_blocked: true,
+                block_duration_secs: 30
+            }
+        ));
+        assert!(matches!(
+            guard.evaluate(&attacker, t0 + Duration::from_secs(5)),
+            AccessDecision::TemporarilyBlocked { .. }
+        ));
+        assert!(matches!(
+            guard.evaluate(&attacker, t0 + Duration::from_secs(33)),
+            AccessDecision::Rejected {
+                attempts: 1,
+                newly_blocked: false,
+                ..
+            }
+        ));
+    }
 }

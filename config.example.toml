@@ -82,3 +82,39 @@ data_dir = "/tmp/speedyg-data"
 #
 #   SPEEDYG_QUEUE_CAP=0 cargo run --bin speedyG
 #   # Error de configuración: Config: 'queue-cap' debe ser mayor que 0.
+
+# Habilita o deshabilita el listener TCP.
+# SPEEDYG_TCP_ENABLED=true
+# Equivalente CLI: --tcp-enabled true | --disable-tcp
+tcp_enabled = true
+
+# Dirección IP donde escucha el listener TCP. Por defecto solo localhost (127.0.0.1).
+# Si se configura una interfaz no-loopback (p. ej. 0.0.0.0 o IP LAN/VPN),
+# es obligatorio configurar allowed_networks / tcp_allowlist.
+# SPEEDYG_TCP_HOST=127.0.0.1
+# Equivalente CLI: --tcp-host 127.0.0.1
+tcp_host = "127.0.0.1"
+
+# Puerto TCP del demonio.
+# SPEEDYG_TCP_PORT=7878
+# Equivalente CLI: --tcp-port 7878
+tcp_port = 7878
+
+# Lista separada por comas de IPs o subredes CIDR privadas/VPN autorizadas (A3-09).
+# Si está vacía, únicamente se aceptan conexiones desde localhost (127.0.0.1 / ::1).
+# Se rechaza al arrancar cualquier rango público (p. ej. 8.8.8.8/32 o 0.0.0.0/0).
+# SPEEDYG_ALLOWED_NETWORKS="127.0.0.1/32,192.168.0.0/16,100.64.0.0/10"
+# Equivalente CLI: --allowed-networks "127.0.0.1/32,192.168.0.0/16" (alias: --tcp-allowlist)
+allowed_networks = ""
+
+# Política de bloqueo temporal ante intentos TCP rechazados desde una misma IP (A3-09):
+# Tras N intentos consecutivos desde una IP fuera de allowed_networks, la IP queda
+# bloqueada temporalmente durante `block_duration_secs` segundos y cada rechazo se
+# registra en events.jsonl sin leer datos de la conexión.
+# SPEEDYG_MAX_REJECTED_ATTEMPTS=5
+# Equivalente CLI: --max-rejected-attempts 5
+max_rejected_attempts = 5
+
+# SPEEDYG_BLOCK_DURATION_SECS=60
+# Equivalente CLI: --block-duration-secs 60
+block_duration_secs = 60
