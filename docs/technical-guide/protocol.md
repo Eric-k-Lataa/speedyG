@@ -205,6 +205,7 @@ El demonio identifica los siguientes comandos como operaciones internas:
 - `health`
 - `cancel`
 - `help`
+- `output`
 
 Estos comandos tienen validaciones específicas y no se envían al ejecutor como programas externos
 
@@ -795,6 +796,75 @@ No recibe argumentos.
 Comandos speedyG disponibles: health, help, list, status [id], cancel <id>
 ```
 
+### 5.7. Recuperación de salida (output)
+
+La operación `output` permite recuperar de forma explícita y separada los flujos `stdout` y `stderr` de un trabajo, soportando salidas grandes mediante fragmentación cuando superan el tamaño máximo de un mensaje.
+
+**Sintaxis en la CLI:**
+
+```bash
+speedyg output <id> [stdout|stderr]
+```
+
+El identificador debe ser un número entero sin signo (`u32`). El segundo argumento es opcional y permite solicitar únicamente `stdout` o `stderr`.
+
+**Ejemplos:**
+
+```bash
+speedyg output 1
+speedyg output 1 stdout
+speedyg output 1 stderr
+```
+
+**Resultados posibles:**
+
+**a) Recuperar ambos flujos por separado (`speedyg output 1`)**
+
+**Salida mostrada al usuario:**
+
+```text
+job_id=1
+state=succeeded
+output_truncated=false
+=== STDOUT ===
+hola
+=== STDERR ===
+```
+
+*(Si la salida superó el límite configurado, se añade la marca `[salida truncada por max_output_bytes]`).*
+
+**b) Recuperar un flujo específico (`speedyg output 1 stdout` o `speedyg output 1 stderr`)**
+
+**Salida mostrada al usuario:**
+
+```text
+hola
+```
+
+**c) Trabajo sin salida disponible todavía**
+
+Si el trabajo se encuentra en estado `queued` o `running` y aún no ha generado salida:
+
+```text
+Error: El trabajo #1 aún no tiene salida disponible (estado: queued)
+```
+
+**d) El trabajo no existe**
+
+```text
+Error: Job #1 no encontrado
+```
+
+**e) Errores de sintaxis en los argumentos**
+
+- Si falta el identificador o se envían más de dos argumentos:
+  `Error de sintaxis: output requiere <id> y opcionalmente [stdout|stderr]`
+- Si el identificador no es un entero positivo válido:
+  `Error de sintaxis: El ID de output debe ser un entero positivo`
+- Si el segundo argumento no es `stdout` ni `stderr`:
+  `Error de sintaxis: El segundo argumento de output debe ser 'stdout' o 'stderr'`
+
+
 ### 6. Manejo de errores
 
 El demonio identifica los errores que pueden producirse durante la recepción, validación y procesamiento de las peticiones
@@ -818,6 +888,9 @@ Se producen cuando una petición contiene argumentos incorrectos o no cumple con
 | `speedyg list extra` | `Error de sintaxis: list no recibe argumentos` |
 | `speedyg status abc` | `Error de sintaxis: El argumento de status debe ser un ID entero o un estado válido (queued, running, succeeded, failed, canceled, interrupted)` |
 | `speedyg help extra` | `Error de sintaxis: help no recibe argumentos` |
+| `speedyg output` | `Error de sintaxis: output requiere <id> y opcionalmente [stdout|stderr]` |
+| `speedyg output abc` | `Error de sintaxis: El ID de output debe ser un entero positivo` |
+| `speedyg output 1 foo` | `Error de sintaxis: El segundo argumento de output debe ser 'stdout' o 'stderr'` |
 
 #### 6.2. Errores por límites del mensaje y argumentos
 
@@ -850,6 +923,7 @@ Se producen cuando un trabajo no existe, ya terminó o no puede agregarse a la c
 | Se consulta un ID inexistente | `Error: Job #1 no encontrado` |
 | Se intenta cancelar un trabajo inexistente | `Error: No se puede cancelar el Job #1: no encontrado (no existe un trabajo con ese ID). Usa 'status' para ver los IDs disponibles` |
 | Se intenta cancelar un trabajo que ya terminó | `Error: No se puede cancelar el Job #1: ya está terminado (estado: Succeeded). Consulta 'status 1' para ver su resultado` |
+| Se consulta la salida de un trabajo que aún no tiene datos | `Error: El trabajo #1 aún no tiene salida disponible (estado: queued)` |
 
 La capacidad de la cola corresponde únicamente a los trabajos en espera; no incluye los trabajos que están en ejecución.
 

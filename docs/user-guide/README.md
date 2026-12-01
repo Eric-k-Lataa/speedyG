@@ -96,6 +96,35 @@ El equipo cliente debe encontrarse en la red permitida y utilizar la dirección 
 
 Se recomienda no exponer el servicio directamente a Internet.
 
+#### Uso del cliente CLI en modo remoto (TCP)
+
+Para ejecutar cualquiera de las operaciones desde otro equipo, pasa las opciones de conexión **antes** del comando (`--host` y `--port`), o define las variables de entorno `SPEEDYG_HOST` y `SPEEDYG_PORT`:
+
+```bash
+# Enviar un trabajo remoto
+speedyg --host 192.168.1.10 --port 7878 echo hola
+
+# Consultar estado o filtrar por estado
+speedyg --host 192.168.1.10 --port 7878 status 7
+speedyg --host 192.168.1.10 --port 7878 list running
+
+# Recuperar stdout y stderr por separado
+speedyg --host 192.168.1.10 --port 7878 output 7 stdout
+speedyg --host 192.168.1.10 --port 7878 output 7 stderr
+
+# Cancelar un trabajo remoto
+speedyg --host 192.168.1.10 --port 7878 cancel 7
+```
+
+También puedes fijar la dirección una sola vez en tu sesión mediante variables de entorno:
+
+```bash
+export SPEEDYG_HOST=192.168.1.10
+export SPEEDYG_PORT=7878
+speedyg status
+```
+
+Las respuestas y los mensajes de error son idénticos a los obtenidos en modo local mediante socket Unix.
 
 ## 4. Enviar un trabajo
 
@@ -134,6 +163,21 @@ speedyg list
 
 Muestra el ID y el estado de cada trabajo registrado.
 
+### Consultar la salida de un trabajo (`output`)
+
+Para recuperar explícitamente `stdout` y `stderr` de un trabajo:
+
+```bash
+# Ver ambos flujos separados (=== STDOUT === y === STDERR ===)
+speedyg output 7
+
+# Ver únicamente stdout o stderr
+speedyg output 7 stdout
+speedyg output 7 stderr
+```
+
+Si el trabajo aún está en cola (`queued`) o ejecutándose (`running`) sin haber generado salida, el servicio responde indicando que todavía no hay salida disponible.
+
 ## 7. Cancelar un trabajo
 
 ```bash
@@ -169,6 +213,8 @@ Los estados `Succeeded`, `Failed`, `Canceled` e `Interrupted` son **finales**: n
 | No se puede conectar | error de conexión al socket | El servicio no está corriendo, o el socket no existe | Inicia el servicio (sección 3) |
 | Job inexistente | mensaje de "no existe" | Job no encontrado | Revisa el ID con `status` |
 | Cancelar un job ya terminado | mensaje de "ya terminó" | No hay nada que cancelar | Consulta su estado |
+| Trabajo sin salida todavía | `Error: El trabajo #N aún no tiene salida disponible (estado: <estado>)` | El trabajo está en cola o iniciando y no tiene salida aún | Espera a que avance y vuelve a ejecutar `output` |
+| Conexión remota rechazada | `Error de conexión: El servidor cerró la conexión sin responder. Acción sugerida: verifique que su IP esté autorizada en tcp_allowlist.` | La IP del cliente no está autorizada en el servidor TCP | Pide al administrador agregar tu IP a `tcp_allowlist` |
 
 
 ## 9. Problemas frecuentes
