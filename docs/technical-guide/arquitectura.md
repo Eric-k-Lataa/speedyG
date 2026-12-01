@@ -21,6 +21,7 @@ flowchart TD
     PERSIST[Persistencia]
 
     CLI <-->|Socket Unix| DAEMON
+    CLI <-->|TCP| DAEMON
     DAEMON <--> PARSER
     PARSER --> SCHED
     DAEMON --> QUEUE
@@ -71,8 +72,8 @@ flowchart TD
 
 | Componente | Responsabilidad |
 |---|---|
-| Daemon | Mantener el servicio activo, recibir solicitudes mediante el socket Unix y coordinar su procesamiento |
-| Cliente CLI | Enviar solicitudes y consultar resultados mediante el socket Unix |
+| Daemon | Mantener el servicio activo, recibir solicitudes mediante sockets Unix y conexiones TCP, y coordinar su procesamiento |
+| Cliente CLI | Enviar solicitudes y consultar resultados mediante sockets Unix o conexiones TCP |
 | Parser | Validar la sintaxis y separar el comando de sus argumentos |
 | Cola | Mantener los trabajos pendientes de ejecución |
 | Scheduler | Asignar trabajos a la ejecución respetando el límite de concurrencia |
@@ -96,13 +97,15 @@ Cuando el servicio se reinicia, los trabajos que estaban en `RUNNING`deben cambi
 
 ## 6. Comunicación e IPC 
 
-El cliente se comunica con el servidor mediante un socket Unix.
+## 6. Comunicación e IPC
 
-La estrategia interna de coordinación entre el servidor, el scheduler y los procesos deben mantener consistente el estado  de los trabajos y evitar que varias operaciones modifiquen el mismo estado de manera incompatible
+El cliente se comunica con el demonio mediante un socket Unix o una conexión TCP.
 
-La elección entre un Mutex compartido y un unico task propietario del estado con canales MPSC queda pendiente de la decisión A2-02
+La coordinación interna entre el servidor y el scheduler utiliza un `Mutex` compartido para proteger el estado de los trabajos y evitar modificaciones incompatibles.
 
-También queda pendiente definir en A2-02 la estrategia definitiva de creación de procesos, gestión de grupos de procesos (PGID) y recolección de procesos hijos
+La ejecución de programas externos se realiza mediante procesos hijos. El executor gestiona su creación y el supervisor controla su ejecución, cancelación y finalización.
+
+Los procesos se organizan en grupos de procesos (PGID), lo que permite dirigir las señales de cancelación al grupo correspondiente.
 
 ## 7. Señales y supervisión de procesos
 
@@ -145,7 +148,6 @@ El cierre del servicio debe coordinar la recepción de nuevas solicitudes, la su
 - `SIGKILL` termina un proceso sin permitirle realizar su cierre ordenado.
 - Conservar el historial indefinidamente puede aumentar el consumo de almacenamiento.
 - La recuperación tras un reinicio depende de la estrategia de persistencia implementada.
-- La coordinación interna, la estrategia definitiva de creación de procesos y la gestión de PGID deben concretarse en A2-02.
 
 ## 11. Relación con otras decisiones
 

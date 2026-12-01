@@ -191,7 +191,7 @@ Para habilitar conexiones TCP desde otras interfaces distintas de loopback, es o
 
 - **Recuperación:** Durante el inicio del daemon, la recuperación sigue el orden SQLite → JSON → Scheduler vacío. Si no es posible recuperar la información de ninguno de los dos formatos, se inicializa un planificador vacío.
 
-- **Trazabilidad:** El daemon utiliza `tracing` para registrar eventos, advertencias y errores durante su ejecución.
+- **Trazabilidad:** El daemon utiliza `tracing` para registrar eventos, advertencias y errores durante su ejecución. Además, mantiene una bitácora de eventos en formato JSONL (`events.jsonl`), donde se registran eventos relevantes del servicio, como el inicio y cierre del daemon, recepción y rechazo de solicitudes, y creación, ejecución y finalización de trabajos. Cada registro incluye una marca de tiempo, nivel, tipo de evento y, cuando corresponde, identificadores de solicitud o trabajo.
 
 ## 8. Límites Conocidos
 

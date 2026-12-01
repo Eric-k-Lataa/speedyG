@@ -38,6 +38,11 @@ cargo install --path .
 ```
 Los ejecutables quedan instalados en ~/.cargo/bin. Asegúrate de que este directorio esté incluido en tu variable PATH.
 
+Con cargo build:
+
+```bash
+cargo build 
+```
 Se generan dos programas en `target/debug/`:
 
 | Programa | Qué es |
@@ -47,43 +52,39 @@ Se generan dos programas en `target/debug/`:
 
 > Ojo con las mayúsculas: `speedyG` (servicio) y `speedyg` (cliente) son programas distintos.
 
+
 ## 3. Iniciar el servicio
 
 En una terminal:
 
-```bash
-speedyG
-```
+    speedyG
 
 Debes ver una línea parecida a: `Demonio speedyG escuchando en /tmp/speedyg.sock`. **Deja esa terminal abierta**; para detener el servicio presiona `Ctrl+C`.
 
 Comprueba que responde (en otra terminal):
 
-```bash
-speedyg health
-```
+    speedyg health
 
 Resultado esperado: una respuesta de varias líneas con el resumen de salud del servicio; la primera línea es `status=active`:
 
-```text
-status=active
-service_version=<versión>
-uptime_seconds=<segundos desde el arranque>
-running=<trabajos en ejecución>
-queued=<trabajos en cola>
-queue_capacity=<capacidad máxima de la cola>
-```
+    status=active
+    service_version=<versión>
+    uptime_seconds=<segundos desde el arranque>
+    running=<trabajos en ejecución>
+    queued=<trabajos en cola>
+    queue_capacity=<capacidad máxima de la cola>
+    recent_errors=<ultimos 3 errores>
+    recent_errors_status=<errores encontrados>
 
-Para consultar los comandos disponibles: 
-```bash
-speedyg help
-```
+Para consultar los comandos disponibles:
+
+    speedyg help
 
 ### Conexión desde otro equipo
 
-SpeedyG también contempla conexiones mediante TCP para permitir que otros equipos de una red privada o VPN utilicen el servicio.
+speedyG también permite conexiones mediante TCP para que otros equipos de una red privada o VPN puedan utilizar el servicio.
 
-Para habilitarlas, el administrador debe configurar:
+Por defecto, TCP está habilitado, pero escucha en `127.0.0.1`, por lo que solamente acepta conexiones locales. Para permitir conexiones desde otros equipos, el administrador debe configurar:
 
 - `tcp_enabled`: habilita el servicio TCP.
 - `tcp_host`: dirección IP de escucha. Por defecto, `127.0.0.1`.
@@ -92,39 +93,47 @@ Para habilitarlas, el administrador debe configurar:
 
 Cuando `tcp_host` utiliza una dirección distinta de `127.0.0.1`, es obligatorio configurar `tcp_allowlist` con las direcciones IP autorizadas.
 
-El equipo cliente debe encontrarse en la red permitida y utilizar la dirección y el puerto configurados en el servicio.
+Por ejemplo, para permitir conexiones desde otros equipos, configura las siguientes variables en el equipo donde se ejecuta el servicio:
+
+    export SPEEDYG_TCP_ENABLED=true
+    export SPEEDYG_TCP_HOST=0.0.0.0
+    export SPEEDYG_TCP_PORT=7878
+    export SPEEDYG_TCP_ALLOWLIST=192.168.1.20,192.168.1.21
+
+    speedyG
+
+Sustituye las direcciones IP de ejemplo por las de los equipos autorizados. La dirección `0.0.0.0` permite escuchar en todas las interfaces de red, pero las conexiones siguen restringidas por `tcp_allowlist`.
+
+El equipo cliente debe encontrarse en la red permitida y utilizar la dirección IP y el puerto configurados en el servicio.
 
 Se recomienda no exponer el servicio directamente a Internet.
 
 #### Uso del cliente CLI en modo remoto (TCP)
 
-Para ejecutar cualquiera de las operaciones desde otro equipo, pasa las opciones de conexión **antes** del comando (`--host` y `--port`), o define las variables de entorno `SPEEDYG_HOST` y `SPEEDYG_PORT`:
+Para ejecutar operaciones desde otro equipo, pasa las opciones de conexión **antes** del comando (`--host` y `--port`), o define las variables de entorno `SPEEDYG_HOST` y `SPEEDYG_PORT`:
 
-```bash
-# Enviar un trabajo remoto
-speedyg --host 192.168.1.10 --port 7878 echo hola
+    # Enviar un trabajo remoto
+    speedyg --host 192.168.1.10 --port 7878 echo hola
 
-# Consultar estado o filtrar por estado
-speedyg --host 192.168.1.10 --port 7878 status 7
-speedyg --host 192.168.1.10 --port 7878 list running
+    # Consultar estado
+    speedyg --host 192.168.1.10 --port 7878 status 7
 
-# Recuperar stdout y stderr por separado
-speedyg --host 192.168.1.10 --port 7878 output 7 stdout
-speedyg --host 192.168.1.10 --port 7878 output 7 stderr
+    # Filtrar trabajos por estado
+    speedyg --host 192.168.1.10 --port 7878 status running
 
-# Cancelar un trabajo remoto
-speedyg --host 192.168.1.10 --port 7878 cancel 7
-```
+    # Recuperar stdout y stderr por separado
+    speedyg --host 192.168.1.10 --port 7878 output 7 stdout
+    speedyg --host 192.168.1.10 --port 7878 output 7 stderr
 
-También puedes fijar la dirección una sola vez en tu sesión mediante variables de entorno:
+    # Cancelar un trabajo remoto
+    speedyg --host 192.168.1.10 --port 7878 cancel 7
 
-```bash
-export SPEEDYG_HOST=192.168.1.10
-export SPEEDYG_PORT=7878
-speedyg status
-```
+También puedes configurar la dirección del servidor una sola vez para la sesión actual:
 
-Las respuestas y los mensajes de error son idénticos a los obtenidos en modo local mediante socket Unix.
+    export SPEEDYG_HOST=192.168.1.10
+    export SPEEDYG_PORT=7878
+
+Las respuestas y los mensajes de error son equivalentes a los obtenidos en modo local mediante socket Unix.
 
 ## 4. Enviar un trabajo
 
@@ -185,7 +194,7 @@ speedyg cancel 8
 ```
 
 - Si el trabajo está **en cola**, se marca como cancelado, y aunque termine, el resultado es ignorado.
-- Si dos personas cancelan a la vez, ambas reciben una respuesta clara y el trabajo queda en un único estado final. No se puede cancelar algo ya cancelado por otra terminal
+- Si dos personas cancelan a la vez, ambas reciben una respuesta clara y el trabajo queda en un único estado final. No se puede cancelar algo ya cancelado por otra terminal.
 
 ### Estados posibles
 
@@ -216,17 +225,33 @@ Los estados `Succeeded`, `Failed`, `Canceled` e `Interrupted` son **finales**: n
 | Trabajo sin salida todavía | `Error: El trabajo #N aún no tiene salida disponible (estado: <estado>)` | El trabajo está en cola o iniciando y no tiene salida aún | Espera a que avance y vuelve a ejecutar `output` |
 | Conexión remota rechazada | `Error de conexión: El servidor cerró la conexión sin responder. Acción sugerida: verifique que su IP esté autorizada en tcp_allowlist.` | La IP del cliente no está autorizada en el servidor TCP | Pide al administrador agregar tu IP a `tcp_allowlist` |
 
+## 9. Consultar la bitácora de eventos
 
-## 9. Problemas frecuentes
+speedyG registra eventos operativos y errores en una bitácora estructurada en formato JSONL (un registro JSON por línea).
+
+La ubicación predeterminada es:
+
+```bash
+/tmp/speedyg-data/events.jsonl
+```
+El archivo se crea automáticamente dentro del directorio configurado mediante data_dir.
+
+Para consultar su contenido:
+```bash
+cat /tmp/speedyg-data/events.jsonl
+```
+
+## 10. Problemas frecuentes
 
 | Problema | Causa probable | Solución |
 | --- | --- | --- |
 | `Address already in use` o el servicio no arranca | Puede existir otra instancia del servicio o un socket residual | Comprueba si hay otro servicio (`pgrep -a speedyG`). Si no está ejecutándose, elimina el socket residual (`rm /tmp/speedyg.sock`) e intenta iniciar nuevamente |
 | El cliente no conecta | Servicio detenido | Inicia el servicio |
 | Un trabajo se queda en `Queued` | Se alcanzó el límite de concurrencia | Espera a que termine alguno o súbe en la configuración |
+| Un trabajo no entra ni en `Queued` | Se alcanzó el límite de cola | Espera a que se libere alguno o súbe en la configuración |
 | El comando `speedyg` no se reconoce | Los ejecutables no están instalados o `~/.cargo/bin` no está en `PATH` | Ejecuta `cargo install --path .` desde el repositorio y verifica la variable `PATH` |
 
-## 10. Cerrar y recuperar el servicio
+## 11. Cerrar y recuperar el servicio
 
 Para detener el servicio de forma controlada, presiona `Ctrl+C` en la terminal donde se está ejecutando.
 
@@ -243,7 +268,7 @@ Para recuperar el servicio, vuelve a iniciarlo:
 speedyG
 ```
 
-## 11. Prueba con una persona ajena (RNF-23)
+## 12. Prueba con una persona ajena (RNF-23)
 
 Para cerrar el issue #83 hace falta que alguien ajeno al equipo siga **solo esta guía**. Anota aquí el resultado:
 
