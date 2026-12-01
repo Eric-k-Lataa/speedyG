@@ -217,6 +217,8 @@ SpeedyG contempla las siguientes amenazas y medidas de mitigación:
 
 El servicio no debe exponerse directamente a redes públicas. El uso de una VPN o red privada restringe el alcance de las conexiones, pero no sustituye un mecanismo de autenticación de clientes.
 
+El análisis completo (activos, actores, superficie de ataque, amenazas, mínimo privilegio y riesgos residuales) está en [`threat-model.md`](threat-model.md).
+
 ## 10. Ejecución de Pruebas de Verificación
 
 Previo a la integración de cambios, se recomienda ejecutar las comprobaciones estándar del proyecto:

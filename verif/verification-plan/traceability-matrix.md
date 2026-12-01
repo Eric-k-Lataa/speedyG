@@ -52,7 +52,7 @@
 | RNF-13 | Acceso remoto limitado a localhost, subred privada o VPN | Crítica | Prueba | TC-011 | `bind-privado.txt`, `network.txt`, `acceso-denegado.txt` (run `20261201-010011-7812`, 2026-12-01) | PASS | OBS-01 (IP pública en allow-list) corregida en código; la corrida PASS conserva el comportamiento anterior |
 | RNF-14 | Validar longitud y formato de mensajes de red | Alta | Prueba | TC-012 | `invalid-*.resp`, `proto-*.resp`, `daemon.log` (run `20261129-191206-8478`, 2026-11-29) | PASS | N/A |
 | RNF-15 | Registros sin secretos | Alta | Inspección | TC-005 (`events.jsonl`); revisión de `daemon.log` y código (propuesto) | grep + revisión documentada en TC-005 §9 (run `20261128-180939-46875`, 2026-11-28) | PASS (parcial) | `events.jsonl` revisado; faltan `daemon.log`, código y confirmación humana |
-| RNF-16 | Mínimo privilegio y modelo de amenazas básico | Alta | Inspección | documento de amenazas (propuesto) | documento | Pendiente | — |
+| RNF-16 | Mínimo privilegio y modelo de amenazas básico | Alta | Inspección | `docs/technical-guide/threat-model.md` (A3-15, issue #125) | documento + `id.txt` (TC-014, run `20261128-230022-33649`) | PASS (parcial) | Documento redactado, sin revisor independiente. Faltan `stat` del socket y del directorio de datos, y el uid del daemon (threat-model §8.3). Riesgos R-04 a R-10 |
 | RNF-17 | Módulos con responsabilidades identificables | Alta | Inspección | revisión de `src/` | estructura del repositorio | PASS | N/A |
 | RNF-18 | Interfaces públicas y decisiones documentadas | Alta | Inspección | ADR + guías | documentos | PASS | N/A |
 | RNF-19 | Compilar sin advertencias nuevas | Alta | Prueba | TC-014 | `build.log`, `warnings.txt`, `clippy.log` | PASS | N/A |
@@ -70,7 +70,7 @@
 | RNF-31 | Recuperación distingue pendientes, terminados e interrumpidos | Crítica | Prueba | TC-007, TC-022 | estados antes/después | BLOCKED | Falta 022 |
 | RNF-32 | Compatibilidad de versión del protocolo | Alta | Prueba | TC-023 | `M-01.resp` … `M-09.resp` + `daemon.log` | PASS | N/A |
 | RNF-33 | Liberación de memoria, procesos, archivos y sockets bajo estrés | Alta | Prueba | TC-024 | fds + procesos + memoria | Pendiente | — |
-| RNF-34 | Decisiones de seguridad/consistencia con análisis de riesgo y prueba | Alta | Inspección | ADR + registro de riesgos (propuesto) | documentos | Pendiente | — |
+| RNF-34 | Decisiones de seguridad/consistencia con análisis de riesgo y prueba | Alta | Inspección | ADR-06 + `threat-model.md` + `project-management/risk register.md` | documentos | PASS (parcial) | Cada amenaza enlaza su TC; T-02 no tiene TC y T-05 depende de TC-025 (KNOWN-FAIL). Sin revisor independiente |
 
 ## Cobertura por caso
 
@@ -109,6 +109,6 @@ TC-013 (run `20261201-025631-15133`) y TC-015 (run `20261201-023742-12149`) ya t
 
 1. **RNF-06** (500 registros): el plan oficial no define caso. Se propone cubrirlo dentro de TC-007.
 2. **RF-14, RNF-22** (bitácora): el plan oficial no define caso. Se evalúan `events.jsonl` dentro de TC-005 (PASS, 2026-11-28).
-3. **RNF-15** se evalúa en TC-005 sobre `events.jsonl`; faltan `daemon.log`, el código y la confirmación humana de la revisión. **RNF-16, RNF-17, RNF-18, RNF-34**: son de inspección documental; falta decidir qué documento sirve de evidencia.
+3. **RNF-15** se evalúa en TC-005 sobre `events.jsonl`; faltan `daemon.log`, el código y la confirmación humana de la revisión. **RNF-16 y RNF-34** usan `docs/technical-guide/threat-model.md` y el registro de riesgos como evidencia (A3-15); **RNF-17 y RNF-18**: son de inspección documental, falta decidir qué documento sirve de evidencia.
 4. **RNF-19, RNF-20**: se cubren con TC-014 (`make build`, `make clippy`, `make test`; `make verify` definido y documentado).
 5. **TC-019** ya tiene redactor y ejecución (PASS, run `20261201-020555-9635`); falta un verificador independiente.
