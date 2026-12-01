@@ -214,6 +214,31 @@ async fn handle_client<S>(
             Ok(cmd) => match cmd.program.as_str() {
                 "health" => {
                     let uptime_seconds = service_started_at.elapsed().as_secs();
+
+                    // Consultar los últimos 3 errores de la bitácora.
+                    let (recent_errors, errors_status) =
+                        match fs::read_to_string(event_logger.path()) {
+                            Ok(content) => {
+                                let errors: Vec<serde_json::Value> = content
+                                    .lines()
+                                    .rev()
+                                    .filter_map(|line| serde_json::from_str(line).ok())
+                                    .filter(|record: &serde_json::Value| {
+                                        record.get("level").and_then(|v| v.as_str())
+                                            == Some("WARN")
+                                    })
+                                    .take(3)
+                                    .collect();
+
+                                (
+                                    serde_json::to_string(&errors)
+                                        .unwrap_or_else(|_| "[]".to_string()),
+                                    "available".to_string(),
+                                )
+                            }
+                            Err(e) => ("[]".to_string(), format!("unavailable: {}", e)),
+                        };
+
                     let sched = lock(&scheduler);
                     let running = sched.filter_jobs_by_state("running").len();
                     let queued = sched.filter_jobs_by_state("queued").len();
@@ -223,12 +248,16 @@ async fn handle_client<S>(
                          uptime_seconds={}\n\
                          running={}\n\
                          queued={}\n\
-                         queue_capacity={}\n",
+                         queue_capacity={}\n\
+			 recent_errors={}\n\
+         		 recent_errors_status={}\n",
                         env!("CARGO_PKG_VERSION"),
                         uptime_seconds,
                         running,
                         queued,
-                        sched.get_queue_cap()
+                        sched.get_queue_cap(),
+                        recent_errors,
+                        errors_status
                     )
                 }
                 "help" => "Comandos disponibles: health, help, status [id], cancel <id>, list\n"
