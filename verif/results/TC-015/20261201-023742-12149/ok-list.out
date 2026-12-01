@@ -1,0 +1,3 @@
+--- Historial ---
+Job #1: echo codigo_cero [Succeeded] (exit code: 0)
+Job #2: false [Failed(1)] (exit code: 1)

@@ -1,0 +1,25 @@
+[2m2026-12-01T08:37:02.114899Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m127.0.0.1 [3mtcp_port[0m[2m=[0m40087 [3mqueue_cap[0m[2m=[0m4 [3mmax_current[0m[2m=[0m2 [3mgrace_ms[0m[2m=[0m3000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-013-20261201-023655-11475-data-jYSWIA
+[2m2026-12-01T08:37:02.115109Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock
+[2m2026-12-01T08:37:02.115167Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 127.0.0.1:40087
+[2m2026-12-01T08:37:02.115194Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-12-01T08:37:02.115212Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-12-01T08:37:03.184972Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 ejecutando: echo config_ok
+[2m2026-12-01T08:37:03.186978Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #1 terminó con código 0
+[2m2026-12-01T08:37:06.280258Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 ejecutando: false
+[2m2026-12-01T08:37:06.283191Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #2 terminó con código 1
+[2m2026-12-01T08:37:06.316069Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ejecutando: sleep 3201
+[2m2026-12-01T08:37:06.327960Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 ejecutando: sleep 3202
+[2m2026-12-01T08:37:07.447376Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #5 cancelado
+[2m2026-12-01T08:37:07.450532Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #6 cancelado
+[2m2026-12-01T08:37:07.453686Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 cancelado
+[2m2026-12-01T08:37:07.453780Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m11949 [3mpgid[0m[2m=[0m-11949 [3mgrace_ms[0m[2m=[0m3000
+[2m2026-12-01T08:37:07.454258Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #3 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T08:37:07.457653Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 cancelado
+[2m2026-12-01T08:37:07.457727Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Enviando SIGTERM al grupo de procesos [3mpid[0m[2m=[0m11969 [3mpgid[0m[2m=[0m-11969 [3mgrace_ms[0m[2m=[0m3000
+[2m2026-12-01T08:37:07.458028Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Job #4 ya estaba cancelado; cerrando ciclo tras wait_child
+[2m2026-12-01T08:37:07.480271Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m11949 [3mpgid[0m[2m=[0m-11949
+[2m2026-12-01T08:37:07.482675Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T08:37:07.482701Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T08:37:07.483754Z[0m [32m INFO[0m [2mspeedyG::executor[0m[2m:[0m Grupo de procesos terminado tras SIGTERM [3mpid[0m[2m=[0m11969 [3mpgid[0m[2m=[0m-11969
+[2m2026-12-01T08:37:07.585500Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-013-20261201-023655-11475-zEQNKj.sock eliminado correctamente.
+[2m2026-12-01T08:37:07.585855Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

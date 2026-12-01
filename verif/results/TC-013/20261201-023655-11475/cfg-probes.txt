@@ -1,0 +1,7 @@
+inv-queue-env: rc=1 args=--tcp-enabled false
+inv-current: rc=1 args=--max-current 0 --tcp-enabled false
+inv-port: rc=1 args=--tcp-enabled true --tcp-port abc
+inv-host: rc=1 args=--tcp-enabled true --tcp-host no-es-una-ip --tcp-port 7999
+inv-public: rc=1 args=--tcp-enabled true --tcp-host 0.0.0.0 --tcp-port 7999
+defaults: rc=124 args=--tcp-enabled false
+precedence: rc=124 args=--queue-cap 7 --tcp-enabled false
