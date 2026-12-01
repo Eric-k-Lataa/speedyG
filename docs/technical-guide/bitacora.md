@@ -34,6 +34,8 @@ El demonio `speedyG` registra de forma persistente los eventos operativos y tran
 | `job_canceled` | `INFO` | `request_id`, `job_id` | Solicitud de cancelación aceptada (el `request_id` corresponde a la petición `cancel`). |
 | `job_canceled_completed` | `INFO` | `request_id`, `job_id` | Cierre definitivo del trabajo cancelado tras recolectar el proceso hijo (conserva el `request_id` original de envío). |
 | `job_escalation_sigkill` | `WARN` | `job_id` | Escalado forzoso a `SIGKILL` tras vencer `grace_ms` luego de enviar `SIGTERM`. |
+| `tcp_connection_rejected` | `WARN` | `timestamp`, `level`, `event`, `message` | Conexión TCP cerrada antes de leer payload por provenir de una IP fuera de `allowed_networks` (incluye IP, conteo de intentos y aviso si activa bloqueo temporal). |
+| `tcp_connection_blocked` | `WARN` | `timestamp`, `level`, `event`, `message` | Conexión TCP descartada de inmediato por provenir de una IP con bloqueo temporal activo (incluye IP y segundos restantes). |
 
 ## Ejemplo de traza correlacionada
 
