@@ -152,8 +152,32 @@ pub fn guardar_en(
     Ok(())
 }
 
+fn aislar_sqlite_corrupto(ruta_db: &Path) {
+    if ruta_db.exists() {
+        let mut respaldo = ruta_db.as_os_str().to_os_string();
+        respaldo.push(".corrupt");
+        let ruta_corrupt = PathBuf::from(respaldo);
+        if let Err(err) = fs::rename(ruta_db, &ruta_corrupt) {
+            warn!(
+                "No se pudo renombrar SQLite corrupto ({} -> {}): {}; intentando eliminar",
+                ruta_db.display(),
+                ruta_corrupt.display(),
+                err
+            );
+            let _ = fs::remove_file(ruta_db);
+        }
+    }
+    for sufijo in ["-wal", "-shm"] {
+        let mut aux = ruta_db.as_os_str().to_os_string();
+        aux.push(sufijo);
+        let _ = fs::remove_file(PathBuf::from(aux));
+    }
+}
+
 /// Orden de carga: SQLite -> JSON -> Scheduler nuevo.
 pub fn cargar_desde(ruta_db: &Path, ruta_json: &Path) -> Scheduler {
+    let mut sqlite_corrupto = false;
+
     match cargar_sqlite(ruta_db) {
         Ok(Some(sched)) => {
             info!(
@@ -165,14 +189,18 @@ pub fn cargar_desde(ruta_db: &Path, ruta_json: &Path) -> Scheduler {
             return sched;
         }
         Ok(None) => info!("SQLite sin datos previos; se intentará el respaldo JSON"),
-        Err(e) => warn!(
-            "No se pudo leer SQLite ({}): {}; se intentará JSON",
-            ruta_db.display(),
-            e
-        ),
+        Err(e) => {
+            warn!(
+                "No se pudo leer SQLite ({}): {}; se aislará y se intentará JSON",
+                ruta_db.display(),
+                e
+            );
+            sqlite_corrupto = true;
+            aislar_sqlite_corrupto(ruta_db);
+        }
     }
 
-    match cargar_json(ruta_json) {
+    let sched = match cargar_json(ruta_json) {
         Ok(Some(sched)) => {
             info!(
                 "Scheduler recuperado desde JSON ({}): {} en cola, {} en historial",
@@ -194,7 +222,24 @@ pub fn cargar_desde(ruta_db: &Path, ruta_json: &Path) -> Scheduler {
             );
             Scheduler::new()
         }
+    };
+
+    if sqlite_corrupto {
+        if let Err(e) = guardar_en(&sched, ruta_db, ruta_json) {
+            error!(
+                "No se pudo reconstruir SQLite ({}) tras recuperación desde JSON: {}",
+                ruta_db.display(),
+                e
+            );
+        } else {
+            info!(
+                "Base SQLite ({}) reconstruida correctamente tras recuperación",
+                ruta_db.display()
+            );
+        }
     }
+
+    sched
 }
 
 // SQLite
