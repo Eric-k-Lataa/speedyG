@@ -15,8 +15,8 @@ SCRIPTS_DIR="$REPO_ROOT/verif/scripts"
 # Si un TC listado pasa, se avisa para retirarlo de la lista.
 # La lista debe quedar vacía antes de etiquetar v1.0.0.
 KNOWN_FAILS=(
-    "TC-020|pendiente de implementación en PR/issue #64"
     "TC-022|bug de persistencia, issue #147"
+    "TC-025|final BOSS, try to do it in record time"
 )
 
 # Casos que requieren un recurso externo que el CI no tiene (formato "TC|motivo").
@@ -94,7 +94,9 @@ run_tc "TC-009"
 run_tc "TC-010"
 run_tc "TC-011"
 run_tc "TC-012"
+run_tc "TC-013"
 run_tc "TC-014"
+run_tc "TC-015"
 run_tc "TC-016"
 run_tc "TC-017"
 run_tc "TC-018"
@@ -104,6 +106,7 @@ run_tc "TC-021"
 run_tc "TC-022"
 run_tc "TC-023"
 run_tc "TC-024"
+run_tc "TC-025"
 
 # ── Resumen global ────────────────────────────────────────────────────────────
 echo ""

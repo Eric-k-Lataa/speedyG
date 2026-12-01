@@ -25,7 +25,7 @@
 | RF-21 | Protocolo delimitado, tolera lecturas/escrituras parciales | Alta | Prueba | TC-012 | `probes.txt`, `*.resp`, `daemon.log` (run `20261129-191206-8478`, 2026-11-29) | PASS | N/A |
 | RF-22 | Desconexión de cliente sin afectar servicio ni trabajos | Alta | Prueba | TC-012, TC-019 | `job-after.txt`, `daemon.log` (TC-012, run `20261129-191206-8478`, 2026-11-29); `long-final.txt`, `close-wait.txt`, `daemon-clean.log` (TC-019, run `20261201-020555-9635`, 2026-12-01) | PASS | N/A |
 | RF-23 | Rechazar y registrar solicitudes que excedan límites | Crítica | Prueba | TC-016, TC-005 | rejection.txt + daemon.log; `events.jsonl` (`request_rejected`, run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
-| RF-24 | Resumen de salud: activo, en ejecución, en cola, errores | Alta | Prueba | TC-013 | salida de `health` | Pendiente | — |
+| RF-24 | Resumen de salud: activo, en ejecución, en cola, errores | Alta | Prueba | TC-013 | `health-idle.txt`, `health-after-failure.txt`, `health-load.txt`, `health-tcp.txt`, `health-end.txt` (run `20261201-025631-15133`, 2026-12-01) | PASS | OBS-01 (TC-013): `recent_errors` solo incluye registros `WARN` |
 | RF-25 | Rechazo explícito con cola llena, sin bloquear ni perder trabajos | Crítica | Prueba | TC-016 | rejection.txt + status antes/después | PASS | N/A |
 | RF-26 | Cancelaciones concurrentes con estado final coherente | Crítica | Prueba | TC-017 | respuestas + estado final | PASS | N/A |
 | RF-27 | Solicitud duplicada sin estados contradictorios | Crítica | Prueba | TC-018 | respuestas + status | PASS | N/A |
@@ -57,9 +57,9 @@
 | RNF-18 | Interfaces públicas y decisiones documentadas | Alta | Inspección | ADR + guías | documentos | PASS | N/A |
 | RNF-19 | Compilar sin advertencias nuevas | Alta | Prueba | TC-014 | `build.log`, `warnings.txt`, `clippy.log` | PASS | N/A |
 | RNF-20 | Pruebas con un único comando documentado | Alta | Prueba | TC-014 | `commands.txt` (`make verify` definido y documentado) + `test.log` | PASS | N/A |
-| RNF-21 | Errores con operación, causa y acción sugerida | Alta | Prueba | TC-015, TC-016 | mensajes capturados | BLOCKED | Falta TC-015 |
+| RNF-21 | Errores con operación, causa y acción sugerida | Alta | Prueba | TC-015, TC-016 | `*.err`, `exits.txt` (TC-015, run `20261201-023742-12149`, 2026-12-01); mensajes capturados (TC-016) | PASS | N/A |
 | RNF-22 | Bitácora que correlaciona solicitud con trabajo | Alta | Prueba | TC-005 | `events.jsonl` + `events-extracto.txt` (run `20261128-180939-46875`, 2026-11-28) | PASS | N/A |
-| RNF-23 | Guía de usuario suficiente sin asistencia | Alta | Prueba/Demo | TC-015 | prueba con un usuario ajeno | Pendiente | — |
+| RNF-23 | Guía de usuario suficiente sin asistencia | Alta | Prueba/Demo | TC-015 | sección «Prueba con una persona ajena» de `docs/user-guide/README.md` + G1 a G8 (run `20261201-023742-12149`, 2026-12-01) | PASS (parcial) | OBS-02 (TC-015): el registro de la persona ajena está fechado `30-10-2026`; confirmar |
 | RNF-24 | Protocolo con mensajes fragmentados y solicitudes secuenciales | Alta | Prueba | TC-012 | `frag-*.resp`, `seq-*.resp`, `probes.txt` (run `20261129-191206-8478`, 2026-11-29) | PASS | N/A |
 | RNF-25 | Liberar sockets y procesos hijos al cerrar | Alta | Prueba | TC-009 | ps + ss + log | Pendiente | — |
 | RNF-26 | Demostración solo en red privada o VPN | Crítica | Inspección/Demo | TC-010, TC-011 | `network.txt` + `environment.txt` (TC-010, run `20261130-235455-4726`, 2026-11-30); `bind-privado.txt` + `network.txt` (TC-011, run `20261201-010011-7812`, 2026-12-01) | PASS | N/A |
@@ -88,7 +88,9 @@
 | TC-010 | Flujo remoto completo en LAN/VPN | RF-18, RF-19, RNF-26 | `TC-010.sh` | PASS |
 | TC-011 | Restricción de red | RF-20, RNF-12, RNF-13 | `TC-011.sh` | PASS |
 | TC-012 | Fragmentación y desconexión | RF-21, RF-22, RNF-14, RNF-24 | `TC-012.sh` | PASS |
+| TC-013 | Configuración y salud | RF-16, RF-24 | `TC-013.sh` | PASS |
 | TC-014 | Construcción reproducible desde clon limpio | RNF-01, RNF-02, RNF-03, RNF-19, RNF-20 | `TC-014.sh` | PASS |
+| TC-015 | Usabilidad documental | RF-17, RNF-21, RNF-23 | `TC-015.sh` | PASS |
 | TC-016 | Saturación de cola y rechazo explícito | RF-23, RF-25, RNF-21, RNF-29 | `TC-016.sh` | PASS |
 | TC-017 | Cancelaciones concurrentes | RF-26, RNF-27 | `TC-017.sh` | PASS |
 | TC-018 | Solicitud duplicada | RF-27, RNF-27 | `TC-018.sh` | PASS |
@@ -99,7 +101,7 @@
 | TC-023 | Compatibilidad de protocolo | RNF-32 | `TC-023.sh` | PASS |
 | TC-024 | Liberación de recursos bajo carga | RNF-33 | `TC-024.sh` | PASS |
 
-Los TC-013 y TC-015 aparecen en la matriz pero aún no tienen resultado de ejecución. Hay que confirmar con el equipo cuáles entran en este avance.
+TC-013 (run `20261201-025631-15133`) y TC-015 (run `20261201-023742-12149`) ya tienen ejecución en PASS; falta un verificador independiente. En TC-013, la primera corrida (`20261201-023655-11475`) terminó en BLOCKED por la comprobación E2 del script, corregida después.
 
 `PASS (CI)` indica que el caso pasó en la ejecución de CI (run-id `20261127-184647-18977`, commit `d865e6a`, `ubuntu-latest`). TC-014 queda pendiente de ejecutarse sobre la etiqueta `v1.0.0-rc1` y de la reproducción por un integrante distinto del autor.
 
