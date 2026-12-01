@@ -51,6 +51,7 @@ speedyG/
 │   ├── config.rs
 │   ├── executor.rs
 │   ├── lib.rs
+│   ├── logger.rs
 │   ├── main.rs
 │   ├── parser.rs
 │   ├── persistence.rs
@@ -125,7 +126,7 @@ make build
 
 | Binario | Función |
 |---|---|
-| `speedyG` | Demonio. Escucha en un socket Unix. |
+| `speedyG` | Demonio. Escucha mediante socket Unix y TCP |
 | `speedyg` | Cliente CLI. Envía órdenes al demonio. |
 
 `--locked` obliga a usar exactamente las versiones de [`Cargo.lock`](Cargo.lock), que está versionado.
@@ -189,7 +190,7 @@ Todas las dependencias directas están en [`Cargo.toml`](Cargo.toml) y sus versi
 
 | Crate | Uso en el proyecto |
 |---|---|
-| `tokio` (`full`) | Runtime asíncrono: socket Unix del demonio, ejecución de procesos en segundo plano, temporizadores y manejo de señales. |
+| `tokio` (`full`) | Runtime asíncrono: comunicación mediante sockets Unix y TCP, ejecución de procesos en segundo plano, temporizadores y manejo de señales. |
 | `tracing` | Mensajes de registro (logs) estructurados del demonio. |
 | `tracing-subscriber` | Formateo y salida de los logs de `tracing`. |
 | `serde` (`derive`) | Serialización de las estructuras de trabajos y del planificador. |
@@ -213,7 +214,7 @@ git push origin v1.0.0-rc1
 ## Estado del proyecto
 
 - Estructura base: `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `Makefile`, `src/`, `tests/`, `verif/`, `docs/`, `project-management/`.
-- Módulos en `src/`: `main.rs`, `lib.rs`, `parser.rs`, `persistence.rs`, `state_machine.rs`, `scheduler.rs`, `executor.rs`, `config.rs`.
+- Módulos en `src/`: `main.rs`, `lib.rs`, `parser.rs`, `protocol.rs`, `persistence.rs`, `state_machine.rs`, `scheduler.rs`, `executor.rs`, `config.rs`, `logger.rs`.
 - ADR documentados: lenguaje, arquitectura, persistencia, cancelación/escalamiento/duplicados/saturación, concurrencia, protocolo de red, retención de resultados y limite de recursos (ver [`docs/decisions/`](docs/decisions/README.md)).
 - Se implementaron la ejecución y administración de trabajos mediante una máquina de estados, con cola FIFO, límite de trabajos en espera, concurrencia máxima, manejo de solicitudes duplicadas y cancelación con escalamiento de señales (`SIGTERM` y `SIGKILL`).
 - Se implementaron el protocolo de comunicación, el versionado, la delimitación de mensajes, los límites de tamaño de solicitudes, las consultas de salud, las respuestas de error y los mecanismos de conexión mediante sockets Unix y TCP definidos para el servicio.

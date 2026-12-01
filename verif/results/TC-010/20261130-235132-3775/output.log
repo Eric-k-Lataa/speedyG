@@ -1,0 +1,48 @@
+========================================
+TC-010  —  run 20261130-235132-3775
+========================================
+tc_id=TC-010
+run_id=20261130-235132-3775
+date=2026-11-30 23:51:32 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=Makena
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=erick
+commit=d9c0cf05c9a8f5f96021309a10d1af39bdb7bde1
+socket=/tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock
+data_dir=/tmp/speedyg-TC-010-20261130-235132-3775-data-4aYf2G
+db=/tmp/speedyg-TC-010-20261130-235132-3775-data-4aYf2G/speedyg.db
+json=/tmp/speedyg-TC-010-20261130-235132-3775-data-4aYf2G/scheduler.json
+daemon_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyG
+client_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyg
+========================================
+
+[0] Entorno remoto
+
+[1] Arranque del daemon
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --tcp-enabled true --tcp-host 192.168.1.26 --tcp-port 21999 --tcp-allowlist 172.20.164.89
+[INFO] Socket: /tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock
+[INFO] PID del daemon: 3837
+[PASS] Daemon disponible (PID 3837).
+[PASS] Configuración efectiva del daemon: tcp_enabled=true tcp_host=192.168.1.26 tcp_port=21999
+[PASS] [1a] daemon.log registra la escucha TCP en 192.168.1.26:21999
+[PASS] [1b] daemon.log registra la escucha en el Unix socket
+
+[2] Red privada / VPN (RNF-26)
+[PASS] [2a] La IP de escucha (192.168.1.26) es privada/VPN
+[PASS] [2b] La IP del cliente (172.20.164.89) es privada/VPN y es la única autorizada
+[PASS] [2c] El puerto 21999 escucha solo en 192.168.1.26 (no en 0.0.0.0, '*' ni '[::]')
+
+[3] health remoto
+[BLOCKED] el cliente remoto no alcanza 192.168.1.26:21999 (listener TCP no disponible o red bloqueada; ver health.err)
+
+========================================
+RESULTADO: BLOCKED
+PASS: 7  FAIL: 0  BLOCKED: 1
+========================================
+
+[INFO] Deteniendo daemon PID 3837...

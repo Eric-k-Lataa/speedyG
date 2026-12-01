@@ -1,0 +1,7 @@
+IGUAL: status del trabajo remoto #1
+IGUAL: status del trabajo cancelado #2
+IGUAL: status del trabajo local #3
+IGUAL: list
+IGUAL: status canceled (filtro por estado)
+IGUAL: mensaje de error de 'status 999999'
+IGUAL: respuesta de cancelar un trabajo ya cancelado

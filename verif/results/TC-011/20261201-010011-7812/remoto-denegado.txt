@@ -1,0 +1,3 @@
+# health remoto con allow-list=10.254.254.253 (cliente 192.168.1.21)
+rc=3
+Error de conexión al leer respuesta del demonio (Connection reset by peer (os error 104)). Acción sugerida: verifique si su IP está en tcp_allowlist.

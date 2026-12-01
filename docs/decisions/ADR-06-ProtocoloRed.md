@@ -114,4 +114,4 @@ Esta decisión se toma porque permite cumplir los criterios del Hito 3 de forma 
 - `+RNF-34` : Documenta el uso de túnel SSH para el transporte TCP y registra el riesgo de exposición sin TLS en el ADR
 
 ### Evidencia y prototipo de referencia
-- Estado actual del repositorio: daemon en `src/main.rs` escuchando en `/tmp/speedyg.sock` con lectura única de 1024 bytes, cliente CLI en `src/bin/speedyg.rs`, lógica de análisis en `src/parser.rs` y prototipos JSON existentes en el proyecto.
+Estado del repositorio al momento de tomar la decisión: daemon en src/main.rs escuchando en /tmp/speedyg.sock con lectura única de 1024 bytes, cliente CLI en src/bin/speedyg.rs, lógica de análisis en src/parser.rs y prototipos JSON existentes en el proyecto.

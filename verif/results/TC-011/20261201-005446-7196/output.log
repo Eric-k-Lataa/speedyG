@@ -1,0 +1,95 @@
+========================================
+TC-011  —  run 20261201-005446-7196
+========================================
+tc_id=TC-011
+run_id=20261201-005446-7196
+date=2026-12-01 00:54:46 CST
+os=Linux
+kernel=6.12.117+deb13-amd64
+arch=x86_64
+hostname=Makena
+rust=rustc 1.98.1 (48a229cea 2026-09-01)
+cargo=cargo 1.98.1 (797e8a9bc 2026-08-05)
+branch=erick
+commit=d0a9d763398af121d4fd83b7882e8ead18ccd461
+socket=/tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+data_dir=/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq
+db=/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq/speedyg.db
+json=/tmp/speedyg-TC-011-20261201-005446-7196-data-dKmvyq/scheduler.json
+daemon_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyG
+client_bin=/home/elataa/Documents/Workspace/speedyG/target/debug/speedyg
+========================================
+
+[0] Herramientas y topología
+[INFO] IP privada del servidor: 192.168.1.26; allow-list excluyente: 10.254.254.253
+
+[1] Configuración por defecto (RNF-12)
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --tcp-enabled true --tcp-port 22652
+[INFO] Socket: /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[INFO] PID del daemon: 7257
+[PASS] Daemon disponible (PID 7257).
+[PASS] Configuración efectiva del daemon: tcp_enabled=true tcp_port=22652
+[PASS] [1a] Sin --tcp-host, el host por defecto es loopback (127.0.0.1)
+[PASS] [1b] El puerto 22652 escucha solo en 127.0.0.1 (escucha en: 127.0.0.1:22652)
+[PASS] [1c] No hay listener en 0.0.0.0, '*' ni '[::]' para el puerto 22652
+[PASS] [1d] Loopback sin allow-list puede usar el servicio por TCP (código 0)
+
+[2] Configuraciones sin allow-list fuera de loopback
+[PASS] [2a] tcp_host=0.0.0.0 (todas las interfaces): el daemon rechaza la configuración sin allow-list (código 1)
+[PASS] [2a] tcp_host=0.0.0.0 (todas las interfaces): sin listener TCP ni socket Unix tras el rechazo
+[PASS] [2b] tcp_host=:: (todas las interfaces IPv6): el daemon rechaza la configuración sin allow-list (código 1)
+[PASS] [2b] tcp_host=:: (todas las interfaces IPv6): sin listener TCP ni socket Unix tras el rechazo
+[PASS] [2c] tcp_host=8.8.8.8 (IP pública): el daemon rechaza la configuración sin allow-list (código 1)
+[PASS] [2c] tcp_host=8.8.8.8 (IP pública): sin listener TCP ni socket Unix tras el rechazo
+[PASS] [2d] tcp_host=0.0.0.0 por SPEEDYG_TCP_HOST: el daemon rechaza la configuración sin allow-list (código 1)
+[PASS] [2d] tcp_host=0.0.0.0 por SPEEDYG_TCP_HOST: sin listener TCP ni socket Unix tras el rechazo
+[PASS] [2e] tcp_host=192.168.1.26 (IP privada, sin allow-list): el daemon rechaza la configuración sin allow-list (código 1)
+[PASS] [2e] tcp_host=192.168.1.26 (IP privada, sin allow-list): sin listener TCP ni socket Unix tras el rechazo
+[INFO] El daemon acepta una IP pública en la allow-list: no valida el rango de las IPs autorizadas. (ver observaciones.txt)
+
+[3] Cliente fuera de la allow-list
+
+[INFO] Deteniendo daemon PID 7257...
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --tcp-enabled true --tcp-host 192.168.1.26 --tcp-port 22325 --tcp-allowlist 10.254.254.253
+[INFO] Socket: /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[INFO] PID del daemon: 7475
+[PASS] Daemon disponible (PID 7475).
+[PASS] Configuración efectiva del daemon: tcp_enabled=true tcp_host=192.168.1.26 tcp_port=22325
+[PASS] [3a] El puerto 22325 escucha solo en 192.168.1.26 (escucha en: 192.168.1.26:22325)
+[PASS] [3b] La IP de escucha (192.168.1.26) y la allow-list (10.254.254.253) son privadas/VPN
+[PASS] [3c] El puerto no responde en loopback: solo escucha en la IP privada (código 3)
+[PASS] [3d] 'health' desde una IP no autorizada se rechaza sin respuesta (código 3)
+[PASS] [3e] El envío desde una IP no autorizada se rechaza y no crea ningún trabajo (código 3)
+[PASS] [3f] daemon.log registra el rechazo por allow-list desde 192.168.1.26
+[PASS] [3g] El daemon sigue operativo para el acceso local por Unix socket tras los rechazos
+
+[4] Cliente dentro de la allow-list
+
+[INFO] Deteniendo daemon PID 7475...
+
+[INFO] Iniciando daemon: /home/elataa/Documents/Workspace/speedyG/target/debug/speedyG --tcp-enabled true --tcp-host 192.168.1.26 --tcp-port 21549 --tcp-allowlist 192.168.1.26
+[INFO] Socket: /tmp/speedyg-TC-011-20261201-005446-7196-wqiicS.sock
+[INFO] PID del daemon: 7608
+[PASS] Daemon disponible (PID 7608).
+[PASS] Configuración efectiva del daemon: tcp_enabled=true tcp_host=192.168.1.26 tcp_port=21549
+[PASS] [4a] El puerto 21549 escucha solo en 192.168.1.26 (escucha en: 192.168.1.26:21549)
+[PASS] [4b] 'health' desde la IP autorizada responde status=active (código 0)
+[PASS] [4c] El envío desde la IP autorizada se acepta (id: 1, código 0)
+[PASS] [4d] El trabajo enviado desde la IP autorizada termina en Succeeded
+[PASS] [4e] No hubo rechazos por allow-list con el cliente autorizado
+
+[5] Cliente remoto
+[BLOCKED] [5] el cliente 'speedyg' no existe en erickfra@192.168.1.21; defina TC011_REMOTE_BIN
+
+[6] daemon.log y duración
+[PASS] [6a] daemon.log no contiene errores críticos (ERROR, panicked)
+[PASS] [6b] El caso se completó en menos de 90 s (10 s)
+
+========================================
+RESULTADO: BLOCKED
+PASS: 34  FAIL: 0  BLOCKED: 1
+========================================
+
+[INFO] Deteniendo daemon PID 7608...

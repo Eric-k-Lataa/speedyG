@@ -1,0 +1,1 @@
+Error al cargar configuración: Config: 'tcp_host' (192.168.1.26) no es loopback y requiere una allow-list configurada (A3-09)

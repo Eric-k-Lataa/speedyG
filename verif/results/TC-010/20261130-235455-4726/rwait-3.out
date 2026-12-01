@@ -1,0 +1,7 @@
+Job #3: echo local_ok [Succeeded] (exit code: 0)
+  ├─ Recibido:  2026-12-01 05:55:07 UTC
+  ├─ Iniciado:  2026-12-01 05:55:07 UTC
+  └─ Finalizado: 2026-12-01 05:55:07 UTC
+  [stdout]:
+    │ local_ok
+

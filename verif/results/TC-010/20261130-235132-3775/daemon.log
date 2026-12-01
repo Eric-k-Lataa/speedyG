@@ -1,0 +1,14 @@
+[2m2026-12-01T05:51:34.899354Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Configuración cargada [3msocket_path[0m[2m=[0m/tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock [3mtcp_enabled[0m[2m=[0mtrue [3mtcp_host[0m[2m=[0m192.168.1.26 [3mtcp_port[0m[2m=[0m21999 [3mqueue_cap[0m[2m=[0m3 [3mmax_current[0m[2m=[0m3 [3mgrace_ms[0m[2m=[0m5000 [3mdata_dir[0m[2m=[0m/tmp/speedyg-TC-010-20261130-235132-3775-data-4aYf2G
+[2m2026-12-01T05:51:34.899658Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando en /tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock
+[2m2026-12-01T05:51:34.899746Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG escuchando por TCP en 192.168.1.26:21999
+[2m2026-12-01T05:51:34.899786Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m SQLite sin datos previos; se intentará el respaldo JSON
+[2m2026-12-01T05:51:34.899816Z[0m [32m INFO[0m [2mspeedyG::persistence[0m[2m:[0m No hay datos previos; se inicia un Scheduler vacío
+[2m2026-12-01T05:51:37.188401Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.21:58612
+[2m2026-12-01T05:51:38.677222Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.21:58608
+[2m2026-12-01T05:51:40.245362Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.21:58610
+[2m2026-12-01T05:51:41.793057Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.21:58618
+[2m2026-12-01T05:51:43.300323Z[0m [33m WARN[0m [2mspeedyG[0m[2m:[0m Conexión TCP rechazada por allow-list desde 192.168.1.21:58626
+[2m2026-12-01T05:51:44.361603Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Recibida señal SIGTERM. Iniciando apagado limpio...
+[2m2026-12-01T05:51:44.361670Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Ejecutando rutina de limpieza de cierre...
+[2m2026-12-01T05:51:44.465509Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Archivo de socket /tmp/speedyg-TC-010-20261130-235132-3775-FPFGSQ.sock eliminado correctamente.
+[2m2026-12-01T05:51:44.465839Z[0m [32m INFO[0m [2mspeedyG[0m[2m:[0m Demonio speedyG detenido de forma limpia.

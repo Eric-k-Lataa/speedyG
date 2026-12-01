@@ -1,0 +1,2 @@
+tcp_host=192.168.1.26 tcp_port=21470 allowlist=10.254.254.253
+listener_en_puerto=192.168.1.26:21470
