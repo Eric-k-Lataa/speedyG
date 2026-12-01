@@ -159,6 +159,7 @@ where
 #[allow(clippy::too_many_arguments)]
 async fn handle_client<S>(
     stream: S,
+    client_ip: String,
     scheduler: SharedScheduler,
     event_logger: EventLogger,
     service_started_at: Instant,
@@ -186,18 +187,50 @@ async fn handle_client<S>(
 
         let raw_msg = match read_res {
             Ok(Ok(Some(msg))) => msg,
-            Ok(Ok(None)) => return,
+            Ok(Ok(None)) => {
+                event_logger.info_with_origin(
+                    "client_disconnected",
+                    None,
+                    Some(&client_ip),
+                    None,
+                    "Cliente desconectado (fin de flujo)",
+                );
+                return;
+            }
             Ok(Err(err_msg)) => {
                 warn!("Solicitud rechazada: {}", err_msg.trim());
-                event_logger.warn("request_rejected", None, None, err_msg.trim());
+                event_logger.warn_with_origin(
+                    "request_rejected",
+                    None,
+                    Some(&client_ip),
+                    None,
+                    err_msg.trim(),
+                );
                 let _ = reader.get_mut().write_all(err_msg.as_bytes()).await;
                 let _ = reader.get_mut().shutdown().await;
+                event_logger.info_with_origin(
+                    "client_disconnected",
+                    None,
+                    Some(&client_ip),
+                    None,
+                    "Cliente desconectado tras solicitud rechazada",
+                );
                 return;
             }
             Err(_) => {
                 warn!(
                     "Conexión cerrada por inactividad tras {}s",
                     idle_timeout_secs
+                );
+                event_logger.warn_with_origin(
+                    "client_disconnected",
+                    None,
+                    Some(&client_ip),
+                    None,
+                    &format!(
+                        "Conexión cerrada por inactividad tras {}s",
+                        idle_timeout_secs
+                    ),
                 );
                 let msg = "Error: conexión cerrada por inactividad.\n";
                 let _ = reader.get_mut().write_all(msg.as_bytes()).await;
@@ -207,9 +240,10 @@ async fn handle_client<S>(
         };
 
         let req_id = event_logger.next_request_id();
-        event_logger.info(
+        event_logger.info_with_origin(
             "request_received",
             Some(&req_id),
+            Some(&client_ip),
             None,
             "Solicitud recibida",
         );
@@ -222,9 +256,10 @@ async fn handle_client<S>(
 
         if input_str.is_empty() {
             warn!("Solicitud rechazada: mensaje vacio");
-            event_logger.warn(
+            event_logger.warn_with_origin(
                 "request_rejected",
                 Some(&req_id),
+                Some(&client_ip),
                 None,
                 "Solicitud rechazada: mensaje vacio",
             );
@@ -238,9 +273,10 @@ async fn handle_client<S>(
 
         if input_str.chars().any(|c| c.is_control()) {
             warn!("Solicitud rechazada: contiene caracteres de control");
-            event_logger.warn(
+            event_logger.warn_with_origin(
                 "request_rejected",
                 Some(&req_id),
+                Some(&client_ip),
                 None,
                 "Solicitud rechazada: contiene caracteres de control",
             );
@@ -256,9 +292,10 @@ async fn handle_client<S>(
             Ok(cmd_line) => cmd_line,
             Err(err_msg) => {
                 warn!("Solicitud rechazada por protocolo: {}", err_msg);
-                event_logger.warn(
+                event_logger.warn_with_origin(
                     "request_rejected",
                     Some(&req_id),
+                    Some(&client_ip),
                     None,
                     &format!("Solicitud rechazada por protocolo: {}", err_msg),
                 );
@@ -629,6 +666,7 @@ async fn try_spawn_client<S>(
 
     tokio::spawn(handle_client(
         stream,
+        peer_label,
         scheduler,
         event_logger,
         service_started_at,
@@ -650,6 +688,7 @@ fn lanzar_job(
     event_logger: EventLogger,
     job_id: u32,
     job_request_id: Option<String>,
+    job_client_ip: Option<String>,
     full_command: String,
     max_current: usize,
     max_output_bytes: usize,
@@ -657,6 +696,7 @@ fn lanzar_job(
 ) {
     tokio::spawn(async move {
         let orig_req = job_request_id.as_deref();
+        let orig_ip = job_client_ip.as_deref();
 
         // Verificar que el Job siga en estado Running antes de ejecutarlo
         {
@@ -669,9 +709,10 @@ fn lanzar_job(
                     "Job #{} ya no está en ejecución (¿cancelado?); no se ejecuta",
                     job_id
                 );
-                event_logger.info(
+                event_logger.info_with_origin(
                     "job_canceled_completed",
                     orig_req,
+                    orig_ip,
                     Some(job_id),
                     &format!(
                         "Ciclo cerrado: trabajo #{} cancelado antes de iniciar ejecución",
@@ -684,9 +725,10 @@ fn lanzar_job(
 
         // Ejecutar y obtener pid
         info!("Job #{} ejecutando: {}", job_id, full_command);
-        event_logger.info(
+        event_logger.info_with_origin(
             "job_started",
             orig_req,
+            orig_ip,
             Some(job_id),
             &format!("Iniciando ejecución de trabajo #{}", job_id),
         );
@@ -695,9 +737,10 @@ fn lanzar_job(
         let (child, pid_opt) = match Executor::spawn_cmd(&full_command) {
             Ok(res) => res,
             Err(e) => {
-                event_logger.error(
+                event_logger.error_with_origin(
                     "job_error",
                     orig_req,
+                    orig_ip,
                     Some(job_id),
                     &format!("Error al iniciar proceso del trabajo #{}: {}", job_id, e),
                 );
@@ -728,9 +771,10 @@ fn lanzar_job(
             if let Some(pid) = pid_opt {
                 let escalated = Executor::kill_process_group(pid, 100).await;
                 if escalated {
-                    event_logger.warn(
+                    event_logger.warn_with_origin(
                         "job_escalation_sigkill",
                         orig_req,
+                        orig_ip,
                         Some(job_id),
                         &format!(
                             "Trabajo #{} escalado a SIGKILL durante cancelación en spawn",
@@ -740,9 +784,10 @@ fn lanzar_job(
                 }
             }
             let _ = Executor::wait_child(child, max_output_bytes).await;
-            event_logger.info(
+            event_logger.info_with_origin(
                 "job_canceled_completed",
                 orig_req,
+                orig_ip,
                 Some(job_id),
                 &format!(
                     "Ciclo cerrado: trabajo #{} terminado tras cancelación durante spawn",
@@ -756,9 +801,10 @@ fn lanzar_job(
         let exec_result = Executor::wait_child(child, max_output_bytes).await;
 
         if exec_result.output_truncated {
-            event_logger.warn(
+            event_logger.warn_with_origin(
                 "job_output_truncated",
                 orig_req,
+                orig_ip,
                 Some(job_id),
                 &format!(
                     "Salida del trabajo #{} truncada al alcanzar el límite máximo",
@@ -779,9 +825,10 @@ fn lanzar_job(
                     "Job #{} ya estaba cancelado; cerrando ciclo tras wait_child",
                     job_id
                 );
-                event_logger.info(
+                event_logger.info_with_origin(
                     "job_canceled_completed",
                     orig_req,
+                    orig_ip,
                     Some(job_id),
                     &format!(
                         "Ciclo cerrado: trabajo #{} finalizado tras cancelación (exit_code={})",
@@ -802,9 +849,10 @@ fn lanzar_job(
                     job_id, exec_result.exit_code
                 );
                 if exec_result.exit_code == 0 {
-                    event_logger.info(
+                    event_logger.info_with_origin(
                         "job_finished",
                         orig_req,
+                        orig_ip,
                         Some(job_id),
                         &format!(
                             "Trabajo #{} finalizado con exit_code={}",
@@ -812,9 +860,10 @@ fn lanzar_job(
                         ),
                     );
                 } else if exec_result.exit_code > 128 {
-                    event_logger.error(
+                    event_logger.error_with_origin(
                         "job_error",
                         orig_req,
+                        orig_ip,
                         Some(job_id),
                         &format!(
                             "Trabajo #{} terminado por señal (exit_code={})",
@@ -822,9 +871,10 @@ fn lanzar_job(
                         ),
                     );
                 } else {
-                    event_logger.warn(
+                    event_logger.warn_with_origin(
                         "job_error",
                         orig_req,
+                        orig_ip,
                         Some(job_id),
                         &format!(
                             "Trabajo #{} finalizado con error (exit_code={})",
@@ -877,19 +927,20 @@ fn despachar(
     loop {
         let siguiente = {
             let mut sched = lock(&scheduler);
-            let siguiente = sched.start_next_job_with_req(max_current);
+            let siguiente = sched.start_next_job_with_context(max_current);
             if siguiente.is_some() {
                 persistir(&sched);
             }
             siguiente
         };
         match siguiente {
-            Some((job_id, full_command, job_request_id)) => {
+            Some((job_id, full_command, job_request_id, job_client_ip)) => {
                 lanzar_job(
                     Arc::clone(&scheduler),
                     event_logger.clone(),
                     job_id,
                     job_request_id,
+                    job_client_ip,
                     full_command,
                     max_current,
                     max_output_bytes,
@@ -1044,7 +1095,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             )
                         };
                         warn!("{}", reason);
-                        event_logger.warn("tcp_connection_rejected", None, None, &reason);
+                        let peer_ip_str = peer_addr.ip().to_string();
+                    event_logger.warn_with_origin("tcp_connection_rejected", None, Some(&peer_ip_str), None, &reason);
                         drop(stream);
                         continue;
                     }
@@ -1055,7 +1107,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             remaining_secs
                         );
                         warn!("{}", reason);
-                        event_logger.warn("tcp_connection_blocked", None, None, &reason);
+                        let peer_ip_str = peer_addr.ip().to_string();
+                    event_logger.warn_with_origin("tcp_connection_blocked", None, Some(&peer_ip_str), None, &reason);
                         drop(stream);
                         continue;
                     }
@@ -1071,7 +1124,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
                 try_spawn_client(
                     stream,
-                    peer_addr.to_string(),
+                    peer_addr.ip().to_string(),
                     &client_semaphore,
                     cfg.max_concurrent_clients,
                     Arc::clone(&scheduler),
